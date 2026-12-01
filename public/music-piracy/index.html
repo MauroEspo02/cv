@@ -94,6 +94,18 @@ h1{margin:0;color:var(--ink);font-weight:800;letter-spacing:-.035em;line-height:
   font-size:clamp(1.3rem,3.4vw,1.75rem);font-variant-numeric:tabular-nums}
 .figures span{display:block;color:var(--muted);font-size:.8rem;line-height:1.35;margin-top:.2rem}
 
+/* sintesi */
+.brief{margin:clamp(2.6rem,6vh,3.8rem) 0 0;padding:1.6rem 1.7rem;border-radius:1.1rem;
+  border:1.5px solid var(--rule);background:var(--lav)}
+.brief h2{margin:0 0 1rem;font-size:.78rem;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--accent);font-weight:700}
+.brief ol{margin:0;padding:0;list-style:none;counter-reset:b;display:grid;gap:.9rem}
+.brief li{counter-increment:b;position:relative;padding-left:2.1rem;color:var(--ink);
+  font-size:.99rem;line-height:1.55}
+.brief li::before{content:counter(b);position:absolute;left:0;top:.05rem;width:1.5rem;height:1.5rem;
+  border-radius:50%;background:var(--accent);color:var(--on-accent);
+  font-size:.78rem;font-weight:800;display:grid;place-items:center}
+
 /* corpo */
 main{padding-bottom:1rem}
 section{margin-top:clamp(3rem,7vh,4.5rem)}
@@ -113,10 +125,36 @@ ul.points li{position:relative;padding-left:1.3rem;color:var(--ink);font-weight:
 ul.points li::before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:.45rem;
   border-radius:50%;background:var(--accent)}
 
-/* grafici */
+/* grafici: disegnati qui dentro, cosi' usano il font e i colori del sito */
 figure{margin:2.2rem 0}
-figure img{display:block;width:100%;height:auto;border:1.5px solid var(--rule);
-  border-radius:.9rem;background:#fff}
+.chart{display:block;width:100%;height:auto;font-family:var(--font)}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .axis{stroke:var(--muted);stroke-width:1.5}
+.chart .ax{fill:var(--muted);font-size:13px;font-weight:600}
+.chart .end{text-anchor:end}
+.chart .yr{fill:var(--muted);font-size:13px;font-weight:600;text-anchor:middle}
+.chart .tot{fill:var(--ink);font-size:12.5px;font-weight:700;text-anchor:middle}
+.chart .leg{fill:var(--ink);font-size:14px;font-weight:600}
+.chart .unit{fill:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.chart .lbl{font-size:14px;font-weight:700}
+.chart .linec{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.c-phys{--c:#E8503C} .c-strm{--c:#2F4BE0} .c-down{--c:#17A890}
+.c-perf{--c:#C8569E} .c-sync{--c:#D79A12}
+.c-eu{--c:#2F4BE0} .c-it{--c:#E8761B}
+:root[data-theme="dark"] .c-phys{--c:#FF7A63} :root[data-theme="dark"] .c-strm{--c:#7B8DFF}
+:root[data-theme="dark"] .c-down{--c:#3BD6BC} :root[data-theme="dark"] .c-perf{--c:#F08CCB}
+:root[data-theme="dark"] .c-sync{--c:#F0BC4A} :root[data-theme="dark"] .c-eu{--c:#7B8DFF}
+:root[data-theme="dark"] .c-it{--c:#FFA35C}
+.fillc{fill:var(--c)} .linec{stroke:var(--c)} .lbl{fill:var(--c)}
+/* su schermo stretto le scritte minute spariscono, altrimenti non si leggono */
+@media (max-width:760px){
+  .chart .tot,.chart .yr.opt{display:none}
+  .chart .ax,.chart .yr{font-size:21px}
+  .chart .leg{font-size:19px}
+  .chart .lg2{transform:translateX(7.4px)} .chart .lg3{transform:translateX(19.6px)}
+  .chart .lg4{transform:translateX(31.8px)} .chart .lg5{transform:translateX(54.2px)}
+  .chart .unit{font-size:16px}
+}
 figcaption{margin-top:.7rem;font-size:.84rem;line-height:1.5;color:var(--muted)}
 figcaption b{color:var(--ink);font-weight:700}
 
@@ -183,6 +221,18 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);outline-o
 <main id="start" tabindex="-1">
 <div class="wrap">
 
+  <section class="brief" aria-labelledby="brief-h">
+    <h2 id="brief-h">In brief</h2>
+    <ol>
+      <li>Streaming has not ended piracy. In 2023, 29% of listeners still used illegal or unauthorized means, rising to 43% among those aged 16 to 24, and the practices have diversified: stream ripping, compromised accounts, modified clients.</li>
+      <li>Price alone does not explain the choice. Cost, perceived risk, quality of the offering, personalization and psychological factors interact; a subscription is also a recurring commitment, not only an expense.</li>
+      <li>Deterrence works when the risk feels credible and salient. After HADOPI, French iTunes sales were about 22.5% higher for singles and 25% for albums; in Sweden, the effect of IPRED faded within six months as enforcement proved slow.</li>
+      <li>A competitive legal offer diverts demand away from piracy, although streaming also displaces part of traditional legal purchases: in U.S. data, 1,000 additional streams correspond to about 2.1 fewer track-equivalent sales.</li>
+      <li>Among behavioural levers, raising the value of the legal alternative is the most promising: in Sinha and Mandel's experiment the propensity to pirate falls from 5.49 to 4.01 as functionality improves. Correcting social norms can backfire — among men who underestimated piracy, the intention to pirate rose by about 3.7 points.</li>
+      <li>The priority is therefore to make legal consumption part of the user's identity rather than only repressing the illegal one, and to test interventions on actual behaviour rather than on stated intentions.</li>
+    </ol>
+  </section>
+
   <section>
     <h2><span class="n">Section 1</span>Motivation: why music piracy still matters (so much) in the digital era</h2>
     <ul class="points">
@@ -208,8 +258,188 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);outline-o
 
 <div class="wide">
   <figure>
-    <img src="fig1.png" width="1000" height="615" loading="lazy" decoding="async"
-         alt="Stacked bar chart of global recorded music revenues from 1999 to 2024: physical sales fall from 21.9 to 4.8 billion dollars while streaming rises to 20.4 billion, lifting the total back to 29.6 billion.">
+    <svg viewBox="0 0 1000 480" role="img" aria-labelledby="f1t" class="chart">
+    <title id="f1t">Global recorded music revenues by format, 1999 to 2024, in billions of US dollars</title>
+    <g class="lgi lg1"><circle cx="57" cy="18" r="5" class="c-phys fillc"/>    <text x="68" y="22" class="leg">Physical</text></g>
+    <g class="lgi lg2"><circle cx="152.6" cy="18" r="5" class="c-strm fillc"/>    <text x="163.6" y="22" class="leg">Streaming</text></g>
+    <g class="lgi lg3"><circle cx="255.39999999999998" cy="18" r="5" class="c-down fillc"/>    <text x="266.4" y="22" class="leg">Downloads</text></g>
+    <g class="lgi lg4"><circle cx="358.2" cy="18" r="5" class="c-perf fillc"/>    <text x="369.2" y="22" class="leg">Performance rights</text></g>
+    <g class="lgi lg5"><circle cx="525.8" cy="18" r="5" class="c-sync fillc"/>    <text x="536.8" y="22" class="leg">Synchronisation</text></g>
+    <line x1="52" x2="984" y1="428.0" y2="428.0" class="grid"/>
+    <text x="42" y="432.0" class="ax end">0</text>
+    <line x1="52" x2="984" y1="365.7" y2="365.7" class="grid"/>
+    <text x="42" y="369.7" class="ax end">5</text>
+    <line x1="52" x2="984" y1="303.3" y2="303.3" class="grid"/>
+    <text x="42" y="307.3" class="ax end">10</text>
+    <line x1="52" x2="984" y1="241.0" y2="241.0" class="grid"/>
+    <text x="42" y="245.0" class="ax end">15</text>
+    <line x1="52" x2="984" y1="178.7" y2="178.7" class="grid"/>
+    <text x="42" y="182.7" class="ax end">20</text>
+    <line x1="52" x2="984" y1="116.3" y2="116.3" class="grid"/>
+    <text x="42" y="120.3" class="ax end">25</text>
+    <line x1="52" x2="984" y1="54.0" y2="54.0" class="grid"/>
+    <text x="42" y="58.0" class="ax end">30</text>
+    <rect x="56.7" y="155.0" width="26.5" height="273.02" class="c-phys fillc"/>
+    <text x="69.9" y="148.0" class="tot">21.9</text>
+    <text x="69.9" y="448" class="yr">1999</text>
+    <rect x="92.5" y="171.2" width="26.5" height="256.81" class="c-phys fillc"/>
+    <text x="105.8" y="164.2" class="tot">20.6</text>
+    <text x="105.8" y="448" class="yr opt">2000</text>
+    <rect x="128.4" y="163.7" width="26.5" height="264.29" class="c-phys fillc"/>
+    <rect x="128.4" y="156.2" width="26.5" height="7.48" class="c-perf fillc"/>
+    <text x="141.6" y="149.2" class="tot">21.8</text>
+    <text x="141.6" y="448" class="yr opt">2001</text>
+    <rect x="164.2" y="182.4" width="26.5" height="245.59" class="c-phys fillc"/>
+    <rect x="164.2" y="173.7" width="26.5" height="8.73" class="c-perf fillc"/>
+    <text x="177.5" y="166.7" class="tot">20.4</text>
+    <text x="177.5" y="448" class="yr opt">2002</text>
+    <rect x="200.0" y="201.1" width="26.5" height="226.89" class="c-phys fillc"/>
+    <rect x="200.0" y="192.4" width="26.5" height="8.73" class="c-perf fillc"/>
+    <text x="213.3" y="185.4" class="tot">18.9</text>
+    <text x="213.3" y="448" class="yr opt">2003</text>
+    <rect x="235.9" y="207.3" width="26.5" height="220.66" class="c-phys fillc"/>
+    <rect x="235.9" y="203.6" width="26.5" height="3.74" class="c-down fillc"/>
+    <rect x="235.9" y="192.4" width="26.5" height="11.22" class="c-perf fillc"/>
+    <text x="249.2" y="185.4" class="tot">18.9</text>
+    <text x="249.2" y="448" class="yr opt">2004</text>
+    <rect x="271.7" y="222.3" width="26.5" height="205.70" class="c-phys fillc"/>
+    <rect x="271.7" y="221.1" width="26.5" height="1.25" class="c-strm fillc"/>
+    <rect x="271.7" y="209.8" width="26.5" height="11.22" class="c-down fillc"/>
+    <rect x="271.7" y="198.6" width="26.5" height="11.22" class="c-perf fillc"/>
+    <text x="285.0" y="191.6" class="tot">18.4</text>
+    <text x="285.0" y="448" class="yr">2005</text>
+    <rect x="307.6" y="242.2" width="26.5" height="185.75" class="c-phys fillc"/>
+    <rect x="307.6" y="241.0" width="26.5" height="1.25" class="c-strm fillc"/>
+    <rect x="307.6" y="218.6" width="26.5" height="22.44" class="c-down fillc"/>
+    <rect x="307.6" y="207.3" width="26.5" height="11.22" class="c-perf fillc"/>
+    <text x="320.8" y="200.3" class="tot">17.8</text>
+    <text x="320.8" y="448" class="yr opt">2006</text>
+    <rect x="343.4" y="268.4" width="26.5" height="159.57" class="c-phys fillc"/>
+    <rect x="343.4" y="265.9" width="26.5" height="2.49" class="c-strm fillc"/>
+    <rect x="343.4" y="234.8" width="26.5" height="31.17" class="c-down fillc"/>
+    <rect x="343.4" y="221.1" width="26.5" height="13.71" class="c-perf fillc"/>
+    <text x="356.7" y="214.1" class="tot">16.6</text>
+    <text x="356.7" y="448" class="yr opt">2007</text>
+    <rect x="379.3" y="294.6" width="26.5" height="133.39" class="c-phys fillc"/>
+    <rect x="379.3" y="290.9" width="26.5" height="3.74" class="c-strm fillc"/>
+    <rect x="379.3" y="252.2" width="26.5" height="38.65" class="c-down fillc"/>
+    <rect x="379.3" y="238.5" width="26.5" height="13.71" class="c-perf fillc"/>
+    <text x="392.5" y="231.5" class="tot">15.3</text>
+    <text x="392.5" y="448" class="yr opt">2008</text>
+    <rect x="415.1" y="310.8" width="26.5" height="117.19" class="c-phys fillc"/>
+    <rect x="415.1" y="305.8" width="26.5" height="4.99" class="c-strm fillc"/>
+    <rect x="415.1" y="263.4" width="26.5" height="42.39" class="c-down fillc"/>
+    <rect x="415.1" y="248.5" width="26.5" height="14.96" class="c-perf fillc"/>
+    <text x="428.4" y="241.5" class="tot">14.3</text>
+    <text x="428.4" y="448" class="yr opt">2009</text>
+    <rect x="451.0" y="328.3" width="26.5" height="99.73" class="c-phys fillc"/>
+    <rect x="451.0" y="323.3" width="26.5" height="4.99" class="c-strm fillc"/>
+    <rect x="451.0" y="278.4" width="26.5" height="44.88" class="c-down fillc"/>
+    <rect x="451.0" y="262.2" width="26.5" height="16.21" class="c-perf fillc"/>
+    <rect x="451.0" y="258.5" width="26.5" height="3.74" class="c-sync fillc"/>
+    <text x="464.2" y="251.5" class="tot">13.6</text>
+    <text x="464.2" y="448" class="yr">2010</text>
+    <rect x="486.8" y="337.0" width="26.5" height="91.01" class="c-phys fillc"/>
+    <rect x="486.8" y="329.5" width="26.5" height="7.48" class="c-strm fillc"/>
+    <rect x="486.8" y="279.6" width="26.5" height="49.87" class="c-down fillc"/>
+    <rect x="486.8" y="263.4" width="26.5" height="16.21" class="c-perf fillc"/>
+    <rect x="486.8" y="259.7" width="26.5" height="3.74" class="c-sync fillc"/>
+    <text x="500.1" y="252.7" class="tot">13.5</text>
+    <text x="500.1" y="448" class="yr opt">2011</text>
+    <rect x="522.7" y="345.7" width="26.5" height="82.28" class="c-phys fillc"/>
+    <rect x="522.7" y="334.5" width="26.5" height="11.22" class="c-strm fillc"/>
+    <rect x="522.7" y="282.1" width="26.5" height="52.36" class="c-down fillc"/>
+    <rect x="522.7" y="263.4" width="26.5" height="18.70" class="c-perf fillc"/>
+    <rect x="522.7" y="259.7" width="26.5" height="3.74" class="c-sync fillc"/>
+    <text x="535.9" y="252.7" class="tot">13.5</text>
+    <text x="535.9" y="448" class="yr opt">2012</text>
+    <rect x="558.5" y="354.4" width="26.5" height="73.55" class="c-phys fillc"/>
+    <rect x="558.5" y="338.2" width="26.5" height="16.21" class="c-strm fillc"/>
+    <rect x="558.5" y="287.1" width="26.5" height="51.11" class="c-down fillc"/>
+    <rect x="558.5" y="265.9" width="26.5" height="21.19" class="c-perf fillc"/>
+    <rect x="558.5" y="262.2" width="26.5" height="3.74" class="c-sync fillc"/>
+    <text x="571.8" y="255.2" class="tot">13.3</text>
+    <text x="571.8" y="448" class="yr opt">2013</text>
+    <rect x="594.4" y="363.2" width="26.5" height="64.83" class="c-phys fillc"/>
+    <rect x="594.4" y="340.7" width="26.5" height="22.44" class="c-strm fillc"/>
+    <rect x="594.4" y="293.4" width="26.5" height="47.37" class="c-down fillc"/>
+    <rect x="594.4" y="272.2" width="26.5" height="21.19" class="c-perf fillc"/>
+    <rect x="594.4" y="268.4" width="26.5" height="3.74" class="c-sync fillc"/>
+    <text x="607.6" y="261.4" class="tot">12.9</text>
+    <text x="607.6" y="448" class="yr opt">2014</text>
+    <rect x="630.2" y="365.7" width="26.5" height="62.33" class="c-phys fillc"/>
+    <rect x="630.2" y="333.3" width="26.5" height="32.41" class="c-strm fillc"/>
+    <rect x="630.2" y="288.4" width="26.5" height="44.88" class="c-down fillc"/>
+    <rect x="630.2" y="265.9" width="26.5" height="22.44" class="c-perf fillc"/>
+    <rect x="630.2" y="262.2" width="26.5" height="3.74" class="c-sync fillc"/>
+    <text x="643.5" y="255.2" class="tot">13.3</text>
+    <text x="643.5" y="448" class="yr">2015</text>
+    <rect x="666.0" y="368.2" width="26.5" height="59.84" class="c-phys fillc"/>
+    <rect x="666.0" y="313.3" width="26.5" height="54.85" class="c-strm fillc"/>
+    <rect x="666.0" y="275.9" width="26.5" height="37.40" class="c-down fillc"/>
+    <rect x="666.0" y="249.7" width="26.5" height="26.18" class="c-perf fillc"/>
+    <rect x="666.0" y="246.0" width="26.5" height="3.74" class="c-sync fillc"/>
+    <text x="679.3" y="239.0" class="tot">14.5</text>
+    <text x="679.3" y="448" class="yr opt">2016</text>
+    <rect x="701.9" y="371.9" width="26.5" height="56.10" class="c-phys fillc"/>
+    <rect x="701.9" y="294.6" width="26.5" height="77.29" class="c-strm fillc"/>
+    <rect x="701.9" y="264.7" width="26.5" height="29.92" class="c-down fillc"/>
+    <rect x="701.9" y="237.3" width="26.5" height="27.43" class="c-perf fillc"/>
+    <rect x="701.9" y="232.3" width="26.5" height="4.99" class="c-sync fillc"/>
+    <text x="715.2" y="225.3" class="tot">15.6</text>
+    <text x="715.2" y="448" class="yr opt">2017</text>
+    <rect x="737.7" y="378.1" width="26.5" height="49.87" class="c-phys fillc"/>
+    <rect x="737.7" y="269.7" width="26.5" height="108.46" class="c-strm fillc"/>
+    <rect x="737.7" y="249.7" width="26.5" height="19.95" class="c-down fillc"/>
+    <rect x="737.7" y="218.6" width="26.5" height="31.17" class="c-perf fillc"/>
+    <rect x="737.7" y="213.6" width="26.5" height="4.99" class="c-sync fillc"/>
+    <text x="751.0" y="206.6" class="tot">17.2</text>
+    <text x="751.0" y="448" class="yr opt">2018</text>
+    <rect x="773.6" y="381.9" width="26.5" height="46.13" class="c-phys fillc"/>
+    <rect x="773.6" y="249.7" width="26.5" height="132.15" class="c-strm fillc"/>
+    <rect x="773.6" y="232.3" width="26.5" height="17.45" class="c-down fillc"/>
+    <rect x="773.6" y="202.4" width="26.5" height="29.92" class="c-perf fillc"/>
+    <rect x="773.6" y="197.4" width="26.5" height="4.99" class="c-sync fillc"/>
+    <text x="786.8" y="190.4" class="tot">18.5</text>
+    <text x="786.8" y="448" class="yr opt">2019</text>
+    <rect x="809.4" y="383.1" width="26.5" height="44.88" class="c-phys fillc"/>
+    <rect x="809.4" y="226.0" width="26.5" height="157.08" class="c-strm fillc"/>
+    <rect x="809.4" y="212.3" width="26.5" height="13.71" class="c-down fillc"/>
+    <rect x="809.4" y="186.1" width="26.5" height="26.18" class="c-perf fillc"/>
+    <rect x="809.4" y="181.2" width="26.5" height="4.99" class="c-sync fillc"/>
+    <text x="822.7" y="174.2" class="tot">19.8</text>
+    <text x="822.7" y="448" class="yr">2020</text>
+    <rect x="845.3" y="375.6" width="26.5" height="52.36" class="c-phys fillc"/>
+    <rect x="845.3" y="182.4" width="26.5" height="193.23" class="c-strm fillc"/>
+    <rect x="845.3" y="169.9" width="26.5" height="12.47" class="c-down fillc"/>
+    <rect x="845.3" y="141.3" width="26.5" height="28.67" class="c-perf fillc"/>
+    <rect x="845.3" y="135.0" width="26.5" height="6.23" class="c-sync fillc"/>
+    <text x="858.5" y="128.0" class="tot">23.5</text>
+    <text x="858.5" y="448" class="yr opt">2021</text>
+    <rect x="881.1" y="373.1" width="26.5" height="54.85" class="c-phys fillc"/>
+    <rect x="881.1" y="157.5" width="26.5" height="215.67" class="c-strm fillc"/>
+    <rect x="881.1" y="146.3" width="26.5" height="11.22" class="c-down fillc"/>
+    <rect x="881.1" y="115.1" width="26.5" height="31.17" class="c-perf fillc"/>
+    <rect x="881.1" y="107.6" width="26.5" height="7.48" class="c-sync fillc"/>
+    <text x="894.4" y="100.6" class="tot">25.6</text>
+    <text x="894.4" y="448" class="yr opt">2022</text>
+    <rect x="917.0" y="365.7" width="26.5" height="62.33" class="c-phys fillc"/>
+    <rect x="917.0" y="128.8" width="26.5" height="236.87" class="c-strm fillc"/>
+    <rect x="917.0" y="117.6" width="26.5" height="11.22" class="c-down fillc"/>
+    <rect x="917.0" y="83.9" width="26.5" height="33.66" class="c-perf fillc"/>
+    <rect x="917.0" y="76.4" width="26.5" height="7.48" class="c-sync fillc"/>
+    <text x="930.2" y="69.4" class="tot">28.2</text>
+    <text x="930.2" y="448" class="yr opt">2023</text>
+    <rect x="952.8" y="368.2" width="26.5" height="59.84" class="c-phys fillc"/>
+    <rect x="952.8" y="113.8" width="26.5" height="254.32" class="c-strm fillc"/>
+    <rect x="952.8" y="103.9" width="26.5" height="9.97" class="c-down fillc"/>
+    <rect x="952.8" y="67.7" width="26.5" height="36.15" class="c-perf fillc"/>
+    <rect x="952.8" y="60.2" width="26.5" height="7.48" class="c-sync fillc"/>
+    <text x="966.1" y="53.2" class="tot">29.6</text>
+    <text x="966.1" y="448" class="yr">2024</text>
+    <line x1="52" x2="984" y1="428.0" y2="428.0" class="axis"/>
+    <text x="52" y="470" class="unit">USD billions</text>
+    </svg>
     <figcaption><b>Figure 1</b> — The transformation of the global music market in the digital era, 1999–2023. Source: IFPI (2024), Global Music Report: State of the Industry. Revenues expressed in USD billions.</figcaption>
   </figure>
 </div>
@@ -222,9 +452,37 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);outline-o
 
 <div class="wide">
   <figure>
-    <img src="fig2.png" width="1234" height="677" loading="lazy" decoding="async"
-         alt="Line chart of monthly accesses to pirated music per internet user, 2017 to 2023: the EU-27 average falls from 2.5 to about 0.6 and Italy from 1.8 to about 0.55, with a slight rise in 2023.">
-    <figcaption><b>Figure 2</b> — Monthly accesses to pirated music content per internet user, Italy and EU-27, 2017–2023. Source: EUIPO (2024), based on MUSO data.</figcaption>
+    <svg viewBox="0 0 1000 460" role="img" aria-labelledby="f2t" class="chart">
+    <title id="f2t">Monthly accesses to pirated music per internet user in Italy and the EU-27, 2017 to 2023</title>
+    <line x1="52" x2="984" y1="408.0" y2="408.0" class="grid"/>
+    <text x="42" y="412.0" class="ax end">0.0</text>
+    <line x1="52" x2="984" y1="338.4" y2="338.4" class="grid"/>
+    <text x="42" y="342.4" class="ax end">0.5</text>
+    <line x1="52" x2="984" y1="268.8" y2="268.8" class="grid"/>
+    <text x="42" y="272.8" class="ax end">1.0</text>
+    <line x1="52" x2="984" y1="199.2" y2="199.2" class="grid"/>
+    <text x="42" y="203.2" class="ax end">1.5</text>
+    <line x1="52" x2="984" y1="129.5" y2="129.5" class="grid"/>
+    <text x="42" y="133.5" class="ax end">2.0</text>
+    <line x1="52" x2="984" y1="59.9" y2="59.9" class="grid"/>
+    <text x="42" y="63.9" class="ax end">2.5</text>
+    <text x="52.0" y="428" class="yr">2017</text>
+    <text x="195.4" y="428" class="yr">2018</text>
+    <text x="338.8" y="428" class="yr">2019</text>
+    <text x="482.2" y="428" class="yr">2020</text>
+    <text x="625.5" y="428" class="yr">2021</text>
+    <text x="768.9" y="428" class="yr">2022</text>
+    <text x="912.3" y="428" class="yr">2023</text>
+    <path d="M52.0,59.9 L123.7,90.6 L195.4,121.2 L267.1,186.6 L338.8,229.8 L410.5,267.4 L482.2,305.0 L553.8,332.8 L625.5,332.8 L697.2,328.6 L768.9,334.2 L840.6,337.0 L912.3,331.4 L984.0,324.5" class="c-eu linec"/>
+    <circle cx="984.0" cy="324.5" r="4.5" class="c-eu fillc"/>
+    <text x="974.0" y="312.5" class="end lbl c-eu">EU-27 average 0.6</text>
+    <path d="M52.0,157.4 L123.7,165.7 L195.4,175.5 L267.1,190.8 L338.8,204.7 L410.5,234.0 L482.2,285.5 L553.8,323.1 L625.5,341.2 L697.2,339.8 L768.9,341.2 L840.6,344.0 L912.3,338.4 L984.0,331.4" class="c-it linec"/>
+    <circle cx="984.0" cy="331.4" r="4.5" class="c-it fillc"/>
+    <text x="974.0" y="351.4" class="end lbl c-it">Italy 0.55</text>
+    <line x1="52" x2="984" y1="408.0" y2="408.0" class="axis"/>
+    <text x="52" y="450" class="unit">Monthly accesses per internet user</text>
+    </svg>
+    <figcaption><b>Figure 2</b> — Monthly accesses to pirated music content per internet user, Italy and EU-27, 2017–2023. Source: EUIPO (2024), based on MUSO data. Series visually reconstructed from the official charts.</figcaption>
   </figure>
 </div>
 
