@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>(()=>{let t;try{t=localStorage.getItem("me-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B12" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Music piracy in the streaming era — Mauro Esposito</title>
+<meta name="description" content="Why music piracy persists in the streaming era: the role of prices, deterrence and choice architecture. Evidence from HADOPI, IPRED, streaming growth and behavioural experiments. A paper by Mauro Esposito.">
+<link rel="canonical" href="https://mauroesposito19.com/music-piracy/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mauroesposito19.com/music-piracy/">
+<meta property="og:site_name" content="Mauro Esposito">
+<meta property="og:title" content="Music piracy in the streaming era">
+<meta property="og:description" content="The role of prices, deterrence and choice architecture. 29% still use illegal channels — 43% among 16–24 year olds. What works, what backfires.">
+<meta property="og:image" content="https://mauroesposito19.com/music-piracy/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:author" content="Mauro Esposito">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Music piracy in the streaming era">
+<meta name="twitter:description" content="The role of prices, deterrence and choice architecture.">
+<meta name="twitter:image" content="https://mauroesposito19.com/music-piracy/card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --ink:#1A1A1F; --body:#30303A; --muted:#55555F;
+  --accent:#0000FE; --on-accent:#FFFFFF; --lav:#EDEDFF; --lav2:#D9D9FF;
+  --rule:#E6E6EC; --surface:#FFFFFF; --shadow:rgba(12,12,40,.1);
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0B0B12; --ink:#F6F6FA; --body:#D8D8E2; --muted:#9B9BA8;
+  --accent:#7272FF; --on-accent:#07070E; --lav:#17172B; --lav2:#242445;
+  --rule:#1E1E33; --surface:#0B0B12; --shadow:rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);
+  font-size:18px;line-height:1.68;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important} }
+
+.skip{position:fixed;z-index:200;top:.6rem;left:.6rem;transform:translateY(-200%);
+  background:var(--accent);color:var(--on-accent);border-radius:.6rem;padding:.7rem 1rem;
+  font:700 .85rem/1 var(--font);text-decoration:none}
+.skip:focus{transform:none}
+
+/* colonna di lettura */
+.wrap{width:min(100% - 2.4rem,42rem);margin-inline:auto}
+.wide{width:min(100% - 2.4rem,56rem);margin-inline:auto}
+@media (min-width:760px){ .wrap{width:min(100% - 4rem,42rem)} .wide{width:min(100% - 4rem,56rem)} }
+
+/* barra */
+.bar{position:fixed;top:max(.75rem,env(safe-area-inset-top));right:.75rem;z-index:40;
+  display:flex;gap:.15rem;align-items:center;padding:.3rem;background:var(--surface);
+  border:1.5px solid var(--rule);border-radius:999px;box-shadow:0 6px 24px var(--shadow)}
+.bar a,.bar button{appearance:none;border:0;background:none;cursor:pointer;color:var(--ink);
+  font:700 .8rem/1 var(--font);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;
+  padding:.6rem .75rem;border-radius:999px;display:inline-flex;align-items:center;gap:.35rem}
+.bar a:hover,.bar button:hover{background:var(--lav)}
+.bar svg{width:14px;height:14px;fill:currentColor;display:block}
+.bar .sun{display:none}
+:root[data-theme="dark"] .bar .sun{display:block}
+:root[data-theme="dark"] .bar .moon{display:none}
+
+/* barra di avanzamento della lettura */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
+
+/* testata */
+header.top{padding:clamp(5.5rem,13vh,8rem) 0 0}
+.eyebrow{margin:0 0 1.1rem;font-weight:700;font-size:.76rem;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--accent)}
+h1{margin:0;color:var(--ink);font-weight:800;letter-spacing:-.035em;line-height:1.04;
+  font-size:clamp(2.1rem,6vw,3.6rem);text-wrap:balance}
+.sub{margin:1rem 0 0;font-size:clamp(1.1rem,2.6vw,1.4rem);color:var(--muted);text-wrap:pretty}
+.by{margin:2rem 0 0;padding-top:1.2rem;border-top:1.5px solid var(--rule);
+  display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.88rem;color:var(--muted)}
+.by b{color:var(--ink);font-weight:700}
+
+/* numeri chiave */
+.figures{display:grid;gap:.6rem;grid-template-columns:repeat(2,1fr);margin:2.6rem 0 0;padding:0;list-style:none}
+@media (min-width:700px){ .figures{grid-template-columns:repeat(4,1fr)} }
+.figures li{border:1.5px solid var(--rule);border-radius:.9rem;padding:.9rem 1rem}
+.figures b{display:block;color:var(--accent);font-weight:800;letter-spacing:-.03em;
+  font-size:clamp(1.3rem,3.4vw,1.75rem);font-variant-numeric:tabular-nums}
+.figures span{display:block;color:var(--muted);font-size:.8rem;line-height:1.35;margin-top:.2rem}
+
+/* corpo */
+main{padding-bottom:1rem}
+section{margin-top:clamp(3rem,7vh,4.5rem)}
+h2{margin:0 0 1.2rem;color:var(--ink);font-weight:800;letter-spacing:-.02em;line-height:1.2;
+  font-size:clamp(1.3rem,3.2vw,1.7rem);text-wrap:balance;scroll-margin-top:5rem}
+h2 .n{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.45rem;font-weight:700}
+h3{margin:2.2rem 0 .8rem;color:var(--ink);font-weight:700;font-size:1.08rem;letter-spacing:-.01em}
+p{margin:0 0 1.15rem}
+p:last-child{margin-bottom:0}
+.lead{font-size:1.1rem;color:var(--ink)}
+
+/* elenchi in evidenza */
+ul.points{margin:0 0 1.6rem;padding:1.1rem 1.3rem;list-style:none;
+  background:var(--lav);border-radius:1rem;display:grid;gap:.55rem}
+ul.points li{position:relative;padding-left:1.3rem;color:var(--ink);font-weight:500;font-size:.98rem}
+ul.points li::before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:.45rem;
+  border-radius:50%;background:var(--accent)}
+
+/* grafici */
+figure{margin:2.2rem 0}
+figure img{display:block;width:100%;height:auto;border:1.5px solid var(--rule);
+  border-radius:.9rem;background:#fff}
+figcaption{margin-top:.7rem;font-size:.84rem;line-height:1.5;color:var(--muted)}
+figcaption b{color:var(--ink);font-weight:700}
+
+/* bibliografia */
+.biblio{margin:0;padding:0;list-style:none;font-size:.9rem;line-height:1.55}
+.biblio li{padding:.75rem 0;border-bottom:1.5px solid var(--rule);color:var(--muted)}
+.biblio li:last-child{border-bottom:0}
+.biblio b{color:var(--ink);font-weight:600}
+
+/* fondo */
+footer{margin:clamp(3.5rem,9vh,6rem) 0 clamp(3rem,8vh,5rem);padding-top:1.6rem;
+  border-top:1.5px solid var(--rule);display:flex;flex-wrap:wrap;gap:1rem;
+  justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted)}
+footer a{color:var(--accent);font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+
+@media print{
+  :root{--bg:#fff;--ink:#000;--body:#111;--muted:#444;--accent:#000;--rule:#bbb;--lav:#f1f1f1}
+  .bar,#bar,footer,.skip{display:none!important}
+  body{font-size:10.5pt;line-height:1.45}
+  .wrap,.wide{width:100%}
+  header.top{padding-top:0}
+  section{margin-top:14pt;break-inside:auto}
+  h2{break-after:avoid}
+  figure{break-inside:avoid}
+  figure img{border:.5pt solid #999}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to the content</a>
+<div id="bar" aria-hidden="true"></div>
+
+<div class="bar">
+  <a href="/">← Site</a>
+  <a href="/cv/">CV</a>
+  <button type="button" id="themeBtn" aria-label="Dark mode" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h3v1H3zM2 1h2v1H2zM1 2h2v1H1zM1 3h2v2H1zM1 5h2v1H1zM2 6h2v1H2zM3 7h3V6h1v1H6v1H3z"/></svg>
+    <svg class="sun" viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h2v1H3zM3 7h2v1H3zM0 3h1v2H0zM7 3h1v2H7zM1 1h1v1H1zM6 1h1v1H6zM1 6h1v1H1zM6 6h1v1H6zM3 2h2v1h1v2H5v1H3V5H2V3h1z"/></svg>
+  </button>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Behavioural economics · Paper</p>
+    <h1>Music piracy in the streaming era</h1>
+    <p class="sub">The role of prices, deterrence and choice architecture</p>
+    <div class="by">
+      <span><b>Mauro Esposito</b></span>
+      <span>Cultural and Territorial Economics</span>
+      <span>University of Turin &amp; Politecnico di Torino</span>
+      <span>~20 min read</span>
+    </div>
+    <ul class="figures">
+      <li><b>29%</b><span>used illegal channels to obtain music in 2023</span></li>
+      <li><b>43%</b><span>among listeners aged 16 to 24</span></li>
+      <li><b>$20.4bn</b><span>streaming revenue in 2024, the industry's main source</span></li>
+      <li><b>~2bn</b><span>annual accesses to unauthorised music in the EU-27</span></li>
+    </ul>
+  </div>
+</header>
+
+<main id="start" tabindex="-1">
+<div class="wrap">
+
+  <section>
+    <h2><span class="n">Section 1</span>Motivation: why music piracy still matters (so much) in the digital era</h2>
+    <ul class="points">
+      <li>Streaming makes legal music easier to access, yet piracy persists.</li>
+      <li>29% use illegal channels.</li>
+      <li>Piracy has diversified across multiple technologies and access methods.</li>
+      <li>Piracy can substitute for remunerated legal consumption.</li>
+    </ul>
+    <p class="lead">The spread of streaming has profoundly transformed music consumption, reducing search costs and making music easily accessible through platforms, websites and social media. Despite this growing availability, often free through legal channels, a substantial share of music consumption continues to take place through unauthorized means.</p>
+    <p>In 2023, 29% of respondents to IFPI's international survey reported using illegal or unauthorized means to listen to or obtain music. Among young people aged between 16 and 24, the share reached 43% (IFPI, 2023). This highlights the relevance of the phenomenon.</p>
+    <p>Moreover, the forms of music piracy have evolved. One of the most widespread practices is stream ripping, which allows users to extract an audio file from content available through streaming and store it on their device, making it accessible offline and without the need to maintain an active subscription (Danaher et al., 2014). This practice is accompanied by forms of unauthorized access to streaming services, such as the use of compromised or modified accounts, which allow users to listen to music without paying but often with limited functionality compared with the experience offered by legal services.</p>
+    <p>The growth of legal supply, including through free options, does not necessarily eliminate unauthorized consumption, because the choice depends not only on price, but also on the overall perceived cost and the user experience. 55% of IFPI respondents report using illegal channels to avoid paying for a subscription. The cost of a subscription represents not only a monetary expense, but also a recurring commitment; a fixed payment may be perceived as a constraint precisely because it must be incurred regardless of the actual use of the service, a mechanism defined as the flexibility effect (Krämer and Wiewiorra, 2012).</p>
+    <p>Free legal options also involve certain non-monetary costs, such as advertising, interruptions or limitations in functionality. Not surprisingly, IFPI (2023) identifies the absence of advertising as the main reason for subscribing to a paid streaming service. Unauthorized alternatives become attractive when they combine no payment, fewer constraints and functionality comparable to that offered by legal channels.</p>
+    <p>The economic impact of piracy therefore depends on the extent to which unauthorized consumption substitutes for remunerated legal consumption. An instance of pirated access does not necessarily correspond to a lost sale: the loss occurs only when, in the absence of the illegal alternative, the user would have purchased the content, subscribed to a service or used a remunerated legal channel.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">Section 2</span>More evidence of the problem: the music market has changed, but piracy persists</h2>
+    <p>The transformation of the music market over the past twenty-five years provides a first element for understanding the context in which piracy continues to persist.</p>
+    <p>As shown in Figure 1, the model based predominantly on the sale of physical formats went through a long period of decline, followed by a recovery in revenues driven primarily by streaming. In 2024, streaming generated approximately $20.4 billion, making it the main source of revenue for the recorded music industry. Legal music supply has therefore progressively reorganized around consumption models based on access to content.</p>
+  </section>
+</div>
+
+<div class="wide">
+  <figure>
+    <img src="fig1.png" width="1000" height="615" loading="lazy" decoding="async"
+         alt="Stacked bar chart of global recorded music revenues from 1999 to 2024: physical sales fall from 21.9 to 4.8 billion dollars while streaming rises to 20.4 billion, lifting the total back to 29.6 billion.">
+    <figcaption><b>Figure 1</b> — The transformation of the global music market in the digital era, 1999–2023. Source: IFPI (2024), Global Music Report: State of the Industry. Revenues expressed in USD billions.</figcaption>
+  </figure>
+</div>
+
+<div class="wrap">
+  <section style="margin-top:0">
+    <p>The increasing digitalization of music consumption has expanded the opportunities for unauthorized access, leaving room for practices capable of bypassing legal channels. Digital piracy has therefore remained a relevant phenomenon, particularly visible in the music market as well. Figure 2 shows that in the EU-27 these accesses declined significantly between 2017 and 2023, reaching approximately 0.6 monthly access per internet user by the end of the period, a level equal to about one quarter of the initial figure. In 2023, however, a slight increase can be observed compared with 2022, interrupting the previous downward trend (EUIPO, 2024).</p>
+  </section>
+</div>
+
+<div class="wide">
+  <figure>
+    <img src="fig2.png" width="1234" height="677" loading="lazy" decoding="async"
+         alt="Line chart of monthly accesses to pirated music per internet user, 2017 to 2023: the EU-27 average falls from 2.5 to about 0.6 and Italy from 1.8 to about 0.55, with a slight rise in 2023.">
+    <figcaption><b>Figure 2</b> — Monthly accesses to pirated music content per internet user, Italy and EU-27, 2017–2023. Source: EUIPO (2024), based on MUSO data.</figcaption>
+  </figure>
+</div>
+
+<div class="wrap">
+  <section style="margin-top:0">
+    <p>Despite the substantial decline recorded over the period considered, the phenomenon remains quantitatively significant. An average of 0.6 monthly accesses corresponds to approximately 7.2 accesses per user per year. Considering the roughly 300 million internet users in the EU-27 in 2023, this corresponds to an order of magnitude exceeding 2 billion annual accesses to unauthorized music content. The persistence of these volumes is particularly economically relevant when considering the potential substitution effect on legal consumption. Mazzei et al. (2025) estimate that one additional album equivalent consumed through illegal channels is associated with approximately 0.7 fewer album equivalents consumed legally. While acknowledging the limitations of interpreting this relationship causally, the result suggests that part of unauthorized consumption may indeed divert demand away from remunerated channels.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">Section 3</span>Policies based on traditional incentives</h2>
+    <p>Piracy has long been the target of countermeasures, but its effects are not unambiguous. In some cases, it can broaden the diffusion of a work or facilitate its discovery, while in others it can substitute for legal consumption and reduce the revenues accruing to artists and rights holders, thereby weakening incentives to produce new content. Traditional policies against music piracy are based on the idea that consumers compare the expected costs and benefits of the available alternatives and choose the one that provides the greatest utility. In the case of piracy, the decision depends not only on the monetary price, but also on the time required to access the content, the quality and degree of personalization of the service, as well as the perceived risk associated with the use of illegal channels.</p>
+    <ul class="points">
+      <li>Increase the expected cost of piracy.</li>
+      <li>Reduce the relative cost of legal consumption.</li>
+      <li>Increase the value of legal alternatives.</li>
+    </ul>
+    <p>A first strategy consists of increasing the expected cost of piracy by acting on the perceived probability of being detected or on the severity of the consequences. Graduated response systems, such as the HADOPI legislation introduced in France, involve a progressive sequence of warnings and the possibility of subsequent sanctions. The objective is to alter the user's economic calculation, by increasing the risk associated with illegal consumption, the legal channel becomes relatively more advantageous (Danaher et al., 2014). In the French case, it is important to note that the intervention also included information campaigns.</p>
+    <p>A second lever concerns the price of the legal alternative. If the main advantage of piracy is free access to content, reducing the cost of the authorized service narrows the gap between the two options. Subscriptions, free ad-supported tiers and bundled access models can in fact convert part of the consumption that might otherwise occur without payment into legal consumption. The growth of streaming illustrates precisely this possibility: at the aggregate level, greater use of streaming services is associated not only with a reduction in permanent sales, but also with a decline in unauthorized consumption (Aguiar and Waldfogel, 2018).</p>
+    <p>Finally, economic incentives can operate not only through price, but also through the relative value of the legal alternative. A service that is easy to use, characterized by high quality, broad content availability, personalization of experience and additional features, increases the benefits associated with the authorized option. Elements such as personal profiles, playlists, recommendations and social features can also strengthen the perceived value of the service and make illegal alternatives less attractive.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">Section 4</span>Do traditional policies work? Where and when?</h2>
+    <p>Empirical evidence suggests that traditional incentives can influence consumer behavior, but their effectiveness varies depending on the instrument used and, above all, on the duration of the intervention. A first positive result emerges from France. The introduction of the HADOPI law was accompanied by a sharp increase in public awareness of the risks associated with piracy and by a graduated system of warnings and potential sanctions. Compared with the trends observed in the European countries used as a control group, French iTunes sales were approximately 22.5% higher for singles and 25% higher for albums. The effect was also stronger in genres more exposed to piracy, where the relative increase reached approximately 30%, compared with 7% for less-pirated genres (Danaher et al., 2014). The Swedish experience illustrates even more clearly the problem of persistence over time. Following the introduction of the IPRED legislation in 2009, which made it easier to identify users involved in the unauthorized sharing of content, Internet traffic declined by 16% during the first six months, while music sales increased overall by 36% (Adermon and Liang, 2014). However, after approximately six months, Internet traffic and physical sales largely returned toward their previous levels. The authors link the weakening of the deterrent effect to the limited number of legal proceedings and their slow pace: over time, users may have revised downward their assessment of the actual risk of being sanctioned. Digital sales, by contrast, continued to grow even after Internet traffic recovered, suggesting that the reform may also have encouraged a more lasting transition toward legal digital services (Adermon and Liang, 2014).</p>
+    <p>The effectiveness of traditional incentives, however, does not operate solely through sanctions or deterrence campaigns. The availability of a competitive legal alternative can also influence consumption choices. Analyzing data from 21 countries, Aguiar and Waldfogel (2018) show that the growth of streaming is associated with a reduction in unauthorized consumption, suggesting that low-cost legal services or free ad-supported services can divert part of the demand away from piracy. At the same time, however, streaming also substitutes for part of traditional legal purchases: in the U.S. data, 1,000 additional streams are associated with approximately 2.1 fewer track-equivalent sales. This effect does not necessarily translate into an overall loss for the industry, because streaming also generates revenue. The authors estimate that, at the remuneration levels observed in 2015, the additional revenues generated by streaming were approximately sufficient to offset those lost from displaced sales.</p>
+    <p>The value of the legal offering also appears to be crucial. Across three experimental studies, Sinha and Mandel (2008) show that improving the functionality of the authorized service significantly reduces the propensity to pirate across the different consumer segments analyzed, whereas negative incentives based on increasing risk produce more heterogeneous effects. In one of the experiments, moving from low to moderate and then high functionality progressively reduces the stated propensity to pirate; by contrast, an increase in perceived risk does not produce a uniform effect across the entire sample and, for some more risk-tolerant consumers, may even generate the opposite response. In a market now dominated by streaming, however, the value of the legal alternative depends not only on technical quality or content availability. Personalization of the experience can also increase the perceived benefit of the service: individual profiles, playlists, recommendations, listening history and social features make the experience tailored to users' preferences and can increase the opportunity cost of leaving the legal platform. This aspect represents a contemporary extension of the mechanism identified by Sinha and Mandel, who directly test the role of service functionality, rather than personalization specifically.</p>
+    <p>Overall, traditional incentives can be effective, but not always in the same way and not necessarily in the long run. Deterrence appears to be more effective when the risk of being detected is new, credible and salient, whereas its strength may decline when enforcement is weak or delayed. Reducing the relative cost of legal consumption and increasing its value, through quality, ease of use and personalization, instead directly affects the attractiveness of the authorized alternative. It should nevertheless be kept in mind that much of this evidence comes from the era of digital downloads and cannot be automatically transferred to a market now dominated by streaming subscriptions.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">Section 5</span>Policies based on psychological incentives: choice architecture and nudges</h2>
+    <p>The moment of listening to a song represents one of the most intimate and least rational spaces of everyday experience: emotions, habits and immediate impulses may prevail over deliberate calculation, leading individuals to make choices that are difficult to explain through a fully rational logic. For this reason, understanding why an individual chooses whether or not to pirate cannot rely solely on prices, sanctions and economic convenience; it is also necessary to examine how the alternatives are perceived and how the context shapes the choice. The objective of choice architecture is therefore to modify the environment in which the decision is made, without removing the available alternatives or necessarily changing their price.</p>
+    <ul class="points">
+      <li>Personalization and identity.</li>
+      <li>Social norm correction.</li>
+      <li>Moral salience.</li>
+    </ul>
+    <p>A first behavioral policy leverages personalization and the identity associated with music consumption. Legal platforms can offer an experience that progressively becomes "one's own" through personal profiles, listening history, playlists, recommendations and content built around individual preferences. In behavioral terms, this digital endowment can generate a form of endowment effect, the more time users invest in building their profile and collections, the more leaving that platform may be perceived as a loss, consistently with the principle of loss aversion discussed by Jolls, Sunstein and Thaler (1998). This internal dimension is complemented by a social one. Features that allow users to share playlists, tastes and listening results also transform music consumption into a tool for self-presentation and belonging. Jolls, Sunstein and Thaler indeed emphasize how reputation, self-conception, pride and status can enter the individual utility function and how social norms can act as genuine behavioral incentives. Tools such as Spotify Wrapped provide a contemporary example, because they transform listening history into personalized and shareable content, linking platform use to the representation of one's musical identity (Annabell and Rasmussen, 2024).</p>
+    <p>A second behavioral policy targets perceived social norms. Individual decisions also depend on what people believe others are doing; if piracy is perceived as widespread, it may appear more normal and socially acceptable. This mechanism is particularly relevant when false consensus is at work, namely the tendency to project one's own behavior onto others and overestimate its prevalence. A social-norm intervention can therefore correct these perceptions by providing information about others' actual behavior or, more cautiously, by making the prevalence of the desired behavior salient, for example by communicating that most users rely on authorized music services. In behavioral terms, what individuals perceive as common (descriptive norms) and as socially approved (injunctive norms) can shape behavior even in the absence of direct monetary incentives (Cialdini, Reno and Kallgren, 1990).</p>
+    <p>A third behavioral policy targets the salience of the consequences of piracy for others. At the moment of choice, the benefit of illegal consumption is immediate and directly perceived by the user, whereas the loss of revenue suffered by artists and rights holders for each album or single consumed illegally is more distant, diffuse and less immediately perceptible to the user. Communication can therefore seek to bring these consequences back into the decision-making process, for example by highlighting the loss of revenue for artists or emphasizing the value of supporting music production. The message may become even more effective when the harm is not presented in abstract terms, but is directly linked to an artist with whom the user has already developed an emotional connection. In this case, the choice no longer concerns only "paying or not paying", but also the possibility of financially harming someone whose music the user listens to, follows and with whom part of their musical experience is identified. This type of message can activate not only prosocial considerations, but also mechanisms related to self-image; individuals may place value on the well-being of others, on their own moral self-image and on social reputation (Bénabou and Tirole, 2006). Making the relationship between one's own choice and the potential harm to the artist salient can therefore increase the perceived cost of piracy.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">Section 6</span>Do nudge policies work? Where and when?</h2>
+    <p>The available evidence shows that behavioral interventions can influence choice, but their effectiveness varies considerably depending on the mechanism used. For the first policy, the closest evidence comes from Sinha and Mandel (2008), who experimentally test whether making the legal alternative more attractive, functional and personalized can reduce the propensity to pirate. Among the characteristics of the legal offering, the authors consider ease of navigation, breadth of the catalogue and a recommendation system capable of remembering users' preferences. In the main experiment, 165 participants are exposed to legal services with increasing levels of functionality. The propensity to pirate is measured on a scale from 1 to 7, where higher values indicate a greater likelihood of choosing an illegal download. As the functionality of the legal service increases, the average score falls from 5.49 under low functionality to 4.58 under moderate functionality and 4.01 under high functionality, showing a progressive shift toward the legal alternative. By contrast, an increase in the perceived risk of being caught does not produce a significant effect across the overall sample. From this perspective, improving and personalizing the legal offering means increasing not only its functional value, but also its personal and social value. A pirate channel may replicate access to music, but it is unlikely to offer the same combination of listening history, recommendations, digital identity and community features accumulated over time. This digital endowment may also acquire value precisely because it is perceived as belonging to the user, invoking mechanisms such as the endowment effect and loss aversion.</p>
+    <p>More cautious results emerge from the second policy. Whitman and Cox (2025) test, on 684 participants, an intervention designed to correct perceptions of how widespread piracy is among people of the same age and gender. False consensus emerges clearly: those who engage more heavily in piracy also tend to overestimate its prevalence among others. Correcting this perception, however, does not significantly reduce the intention to pirate among those who initially overestimated the phenomenon. Even more interestingly, among men who underestimated it, discovering that piracy was more common than expected produces a boomerang effect: the intention to pirate increases by approximately 3.7 points compared with the control group. This result, however, does not imply that emotional involvement is irrelevant. The authors themselves acknowledge that effectiveness may also depend on how the message is presented and, on the person delivering it, noting that real-world campaigns can be directly supported by well-known artists. Interesting evidence comes from Hashim et al. (2014): in an experiment on music piracy, messages coming from a source with a social tie to the user are more effective in reducing piracy than those coming from a record label or an external regulator. Moral salience may therefore work better when the harm is not presented in abstract terms but is linked to a person toward whom the user already feels a connection. In the case of music, this suggests that a message directly associated with the artist being listened to may be more effective than a generic reference to the harm suffered by the music industry.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">Section 7</span>Conclusions</h2>
+    <h3>What do we learn?</h3>
+    <p>The persistence of music piracy in the streaming era shows that the choice between legal and illegal consumption cannot be explained by price alone. Cost, risk, quality of the offering, personalization and psychological factors interact in shaping consumer behavior. Traditional policies can be effective, but their effectiveness depends on the conditions under which they are implemented. Deterrence produces significant effects when the risk of being detected is credible and salient, but it may lose strength when enforcement appears weak. At the same time, making the legal alternative more accessible and competitive can divert consumption away from piracy, even though streaming may simultaneously substitute for other forms of legal consumption. Behavioral evidence also shows that not all psychological interventions work in the same way. Increasing the value of the legal alternative through functionality, personalization and continuity of the experience appears particularly promising. Social norms, by contrast, require greater caution: communicating how widespread piracy is can produce a boomerang effect and normalize the very behavior that the intervention seeks to reduce. Finally, the salience of the consequences for artists also appears to depend on who communicates the message and on the perceived connection with the recipient: a socially close source may be more effective than an impersonal message from a regulator or the industry. Overall, this suggests that the most promising policies are those capable of leveraging personalization, identity and users' self-expression. In a digital environment increasingly centered on individual experience and the construction of one's own identity.</p>
+    <h3>What should we do?</h3>
+    <p>An effective policy should first make the legal alternative not only accessible, but also difficult to replace. Affordable prices and flexible options remain essential, but in today's streaming market the competitive advantage may derive above all from personalization, continuity of the experience and digital identity. Profiles, playlists, recommendations, listening to history and social features increase the value accumulated by users and can turn legal consumption into part of their personal and social experience.</p>
+    <p>Deterrence should complement this strategy in a credible and proportionate way, rather than becoming the sole instrument of intervention. Similarly, nudges require more selective design: communications based on social norms should make the prevalence of legal consumption salient, without unintentionally normalizing piracy; messages about economic consequences may instead be more effective when the harm is linked directly to artists with whom users have already developed a connection, rather than being presented as an abstract loss for the music industry. The priority should therefore shift from simply repressing illegal behavior to building a legal experience that is economically convenient, personally meaningful and socially recognizable.</p>
+    <p>In a digital environment increasingly centered on personalization and self-representation, a policy may be more effective when it makes legal consumption part of the user's identity, rather than merely reminding users of what they should not do.</p>
+    <p>Finally, these interventions should be tested on actual behavior — switching to authorized services, remaining on the platform and reducing illegal access — rather than solely on stated intentions. The objective is not to eliminate every single instance of piracy, but to convert as much substitutable consumption as possible into remunerated legal consumption, without imposing disproportionate costs on users.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">References</span>Bibliography</h2>
+    <ul class="biblio">
+      <li><b>Adermon, A., Liang, C.-Y.</b> (2014), "Piracy and music sales: The effects of an anti-piracy law", Journal of Economic Behavior &amp; Organization, vol. 105, pp. 90–106.</li>
+      <li><b>Aguiar, L., Waldfogel, J.</b> (2018), "As streaming reaches flood stage, does it stimulate or depress music sales?", International Journal of Industrial Organization, vol. 57, pp. 278–307.</li>
+      <li><b>Annabell, T., Rasmussen, N. V.</b> (2024), "Spotify (Un)wrapped: How ordinary users critically reflect on Spotify's datafication of the self within creative workshops", Journal of Gender Studies, vol. 34, n. 8, pp. 1177–1193.</li>
+      <li><b>Bénabou, R., Tirole, J.</b> (2006), "Incentives and prosocial behavior", American Economic Review, vol. 96, n. 5, pp. 1652–1678.</li>
+      <li><b>Cialdini, R. B., Reno, R. R., Kallgren, C. A.</b> (1990), "A focus theory of normative conduct: Recycling the concept of norms to reduce littering in public places", Journal of Personality and Social Psychology, vol. 58, n. 6, pp. 1015–1026.</li>
+      <li><b>Danaher, B., Smith, M. D., Telang, R., Chen, S.</b> (2014), "The effect of graduated response anti-piracy laws on music sales: Evidence from an event study in France", The Journal of Industrial Economics, vol. 62, n. 3, pp. 541–553.</li>
+      <li><b>d'Astous, A., Colbert, F., Montpetit, D.</b> (2005), "Music piracy on the Web: How effective are anti-piracy arguments? Evidence from the theory of planned behaviour", Journal of Consumer Policy, vol. 28, pp. 289–310.</li>
+      <li><b>European Union Intellectual Property Office (EUIPO)</b> (2024), Online Copyright Infringement in the European Union: Films, Music, Publications, Software and TV (2017–2023), EUIPO.</li>
+      <li><b>Hashim, M. J., Kannan, K. N., Maximiano, S., Rees Ulmer, J.</b> (2014), "Digital piracy, teens, and the source of advice: An experimental study", Journal of Management Information Systems, vol. 31, n. 2, pp. 211–244.</li>
+      <li><b>International Federation of the Phonographic Industry (IFPI)</b> (2023), Engaging with Music 2023, IFPI.</li>
+      <li><b>International Federation of the Phonographic Industry (IFPI)</b> (2024), Global Music Report 2024: State of the Industry, IFPI.</li>
+      <li><b>Jolls, C., Sunstein, C. R., Thaler, R.</b> (1998), "A behavioral approach to law and economics", Stanford Law Review, vol. 50, n. 5, pp. 1471–1550.</li>
+      <li><b>Krämer, J., Wiewiorra, L.</b> (2012), "Beyond the flat rate bias: The flexibility effect in tariff choice", Telecommunications Policy, vol. 36, n. 1, pp. 29–39.</li>
+      <li><b>Mazzei, J., Martinelli, A., Nuvolari, A., Poort, J.</b> (2025), "Digital piracy in times of Covid-19", Journal of Cultural Economics, vol. 49, n. 4, pp. 717–745.</li>
+      <li><b>Sinha, R. K., Mandel, N.</b> (2008), "Preventing digital music piracy: The carrot or the stick?", Journal of Marketing, vol. 72, n. 1, pp. 1–15.</li>
+      <li><b>Whitman, K. M., Cox, J.</b> (2025), "The rising tide of piracy: The influence of social roles, risks and norms on illegal consumption", Frontiers in Behavioral Economics, vol. 4, art. 1631329.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Mauro Esposito · <a href="/">mauroesposito19.com</a></span>
+    <a href="/materiali/">More materials →</a>
+  </footer>
+</div>
+</main>
+
+<script>
+/* avanzamento della lettura */
+const bar = document.getElementById("bar");
+function progress(){
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + "%";
+}
+addEventListener("scroll", progress, { passive: true });
+addEventListener("resize", progress);
+progress();
+
+/* chiaro e scuro, condiviso con il resto del sito */
+const themeBtn = document.getElementById("themeBtn");
+function paintTheme(){
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+  themeBtn.setAttribute("aria-label", dark ? "Light mode" : "Dark mode");
+}
+themeBtn.addEventListener("click", () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("me-theme", t); } catch (e) {}
+  paintTheme();
+});
+paintTheme();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Music piracy in the streaming era",
+  "alternativeHeadline": "The role of prices, deterrence and choice architecture",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": "Mauro Esposito", "url": "https://mauroesposito19.com/" },
+  "about": ["music piracy", "streaming", "behavioural economics", "choice architecture", "cultural economics"],
+  "url": "https://mauroesposito19.com/music-piracy/",
+  "image": "https://mauroesposito19.com/music-piracy/card.png"
+}
+</script>
+</body>
+</html>

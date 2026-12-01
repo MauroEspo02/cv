@@ -14,6 +14,7 @@ territoriale con QGIS. Parla italiano (madrelingua), inglese (C1) e francese (A1
 - [Home](https://mauroesposito19.com/): chi è, percorso, progetti, lavori, competenze e passioni. Dalla home si aprono i pannelli ABOUT, PROGETTI, WORK, SKILLS e PASSIONS.
 - [Curriculum](https://mauroesposito19.com/cv/): CV in formato Europass con esperienza, formazione, competenze e lingue, in italiano e in inglese. Stampabile in PDF di due pagine.
 - [Materiali](https://mauroesposito19.com/materiali/): tesi, ricerche, mappe ed elaborati universitari da scaricare. Pagina in lavorazione.
+- [Music piracy in the streaming era](https://mauroesposito19.com/music-piracy/): paper di economia comportamentale sulla pirateria musicale, prezzi, deterrenza e architettura delle scelte. In inglese.
 
 ## Progetti
 
