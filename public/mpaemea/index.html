@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Special+Elite&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1A1A1F; --ink-2:#30303A; --ink-3:#6b6b78; --line:#E6E6EC;
@@ -500,7 +500,17 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
   .mh-arrow svg{width:12px;height:36px;transform:rotate(90deg);width:36px}
 }
 @media (prefers-reduced-motion:reduce){.mh-vis,.tada-word{opacity:1;transform:none}.mh-arrow path{stroke-dashoffset:0}}
-.outro .links{grid-column:1/-1;margin-top:40px;display:flex;flex-wrap:wrap;gap:12px}
+.pxbtn{--px:4px;position:relative;display:inline-flex;align-items:center;gap:12px;margin:var(--px);padding:16px 20px 15px;background:var(--green);color:#fff;text-decoration:none;font-family:"Press Start 2P",monospace;font-size:11px;line-height:1;letter-spacing:.02em;text-transform:uppercase;
+  box-shadow:0 calc(var(--px)*-1) 0 0 var(--ink),0 var(--px) 0 0 var(--ink),calc(var(--px)*-1) 0 0 0 var(--ink),var(--px) 0 0 0 var(--ink),
+             inset 0 calc(var(--px)*-1) 0 0 #00009a,inset var(--px) var(--px) 0 0 #5c5cff,
+             0 calc(var(--px)*2) 0 0 rgba(26,26,31,.22);transition:transform .08s steps(1),box-shadow .08s steps(1)}
+.pxbtn svg{width:12px;height:12px;fill:currentColor;shape-rendering:crispEdges;flex:none}
+.pxbtn:hover{background:#2020ff}
+.pxbtn:hover svg{animation:pxblink .6s steps(1) infinite}
+.pxbtn:active{transform:translateY(var(--px));box-shadow:0 calc(var(--px)*-1) 0 0 var(--ink),0 var(--px) 0 0 var(--ink),calc(var(--px)*-1) 0 0 0 var(--ink),var(--px) 0 0 0 var(--ink),inset 0 var(--px) 0 0 #00009a}
+.pxbtn:focus-visible{outline:2px dashed var(--ink);outline-offset:8px}
+@keyframes pxblink{50%{opacity:0}}
+.outro .links{grid-column:1/-1;margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);border-radius:999px;padding:13px 20px;text-decoration:none;font-weight:500;transition:background .2s,color .2s,transform .2s}
 .btn:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
 .btn.solid{background:var(--ink);color:#fff}
@@ -1111,6 +1121,7 @@ body.show-attn .alegend{opacity:1;transform:none}
     <div class="links rv">
       <a class="btn solid" data-hot="2" href="https://www.mauroesposito19.com">mauroesposito19.com <span aria-hidden="true">→</span></a>
       <a class="btn" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <a class="pxbtn" href="https://carditopoli.pages.dev/" target="_blank" rel="noopener" title="Carditopoli: my portfolio as a Game Boy-style game"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 1h1v1h1v1h1v1h1v1H5v1H4v1H3v1H2z"/></svg>Play Carditopoli</a>
     </div>
     <div class="made-how rv" id="madehow">
       <div class="mh-head"><span class="mh-k">The type on this page</span><h3>This "Thank you." was typed, <span class="ser">not typeset.</span></h3></div>
