@@ -43,6 +43,7 @@ svg{display:block}
 .toggles{display:flex;gap:8px}
 .tg{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .2s}
 .tg:hover{transform:translateY(-1px)}
+.tg[hidden]{display:none}
 .tg .dot{width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:background .2s,border-color .2s}
 .tg[aria-pressed="true"]{background:var(--ink);color:#fff}
 .tg[aria-pressed="true"] .dot{background:var(--lime);border-color:var(--lime)}
@@ -400,6 +401,7 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
 .btn:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
 .btn.solid{background:var(--ink);color:#fff}
 .btn.solid:hover{background:var(--green);border-color:var(--green)}
+.foot .made{flex-basis:100%}
 .foot{grid-column:1/-1;margin-top:80px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink-3)}
 
 
@@ -521,7 +523,7 @@ body.show-attn .alegend{opacity:1;transform:none}
   <div class="wrap">
     <div class="toggles">
       <button class="tg" id="tg-grid" aria-pressed="false"><span class="dot"></span>Grid</button>
-      <button class="tg" id="tg-attn" aria-pressed="false"><span class="dot"></span><span class="lbl-long">Attention&nbsp;</span>map</button>
+      <button class="tg" id="tg-attn" aria-pressed="false" hidden><span class="dot"></span><span class="lbl-long">Attention&nbsp;</span>map</button>
     </div>
   </div>
 </header>
@@ -554,7 +556,7 @@ body.show-attn .alegend{opacity:1;transform:none}
       <li><a href="#attention"><span class="n">04</span>Where the eye lands<span class="req">Method</span><span class="ar">→</span></a></li>
       <li><a href="#policy"><span class="n">05</span>Working with Policy &amp; Legal<span class="req">Liaison</span><span class="ar">→</span></a></li>
     </ul>
-    <div class="tip"><b>TIP</b>Switch on "Grid" and "Attention map" at the top: the whole page, not only the materials, shows where the eye is expected to land.</div>
+    <div class="tip"><b>TIP</b>Switch on "Grid" at the top: every piece on this page sits on the same 12-column grid.</div>
   </div>
 </section>
 
@@ -921,7 +923,7 @@ body.show-attn .alegend{opacity:1;transform:none}
       <a class="btn solid" data-hot="2" href="https://www.mauroesposito19.com">mauroesposito19.com <span aria-hidden="true">→</span></a>
       <a class="btn" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
-    <div class="foot"><span>Mauro Esposito · Cultural economist &amp; creative · Prepared for MPA EMEA, December 2026</span><span>Independent application project, not affiliated with or endorsed by the Motion Picture Association.</span></div>
+    <div class="foot"><span>Mauro Esposito · Cultural economist &amp; creative · Prepared for MPA EMEA, December 2026</span><span>Independent application project, not affiliated with or endorsed by the Motion Picture Association.</span><span class="made">Made from my Adobe Illustrator mockup of mauroesposito19.com, with every element built in Claude Code.</span></div>
   </div>
 </section>
 
@@ -1254,4 +1256,5 @@ body.show-attn .alegend{opacity:1;transform:none}
 })();
 </script>
 </body>
+<!-- Made from Mauro Esposito's Adobe Illustrator mockup of mauroesposito19.com, with every element built in Claude Code. -->
 </html>
