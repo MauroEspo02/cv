@@ -338,6 +338,28 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
 .mini.draft .row{display:flex;gap:3%;margin-top:auto}
 .mini.draft .row span{flex:1;font-family:var(--mono);font-size:2.6cqw;border:1px solid var(--line);padding:3%;text-align:center;border-radius:4px}
 .cmp .why{margin-top:14px;font-size:14px;color:var(--ink-2)}
+.compare-mail{margin-top:56px}
+.compare-mail .sub{grid-column:1/-1;font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.mail{background:#fff;line-height:1.4;color:var(--ink-2)}
+.mail .inbox{background:var(--paper-2);border-bottom:1px solid var(--line);padding:5% 6% 4.5%}
+.mail .inbox .lbl{font-size:max(9px,2.3cqw);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3%}
+.mail .from{display:flex;justify-content:space-between;gap:10px;font-size:max(11px,3cqw);color:var(--ink-2)}
+.mail .from b{color:var(--ink);font-weight:700}
+.mail .subj{font-size:max(13px,4.2cqw);font-weight:700;color:var(--ink);line-height:1.2;margin-top:2%}
+.mail .pre{font-size:max(11px,3cqw);color:var(--ink-3);margin-top:1.5%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail .body{padding:6%;font-size:max(11px,3.1cqw)}
+.mail .body p+p{margin-top:3.5%}
+.mail.m-draft .logo{display:flex;align-items:center;gap:3%;font-weight:800;color:var(--ink);font-size:max(12px,3.6cqw);margin-bottom:5%}
+.mail.m-draft .logo i{width:8cqw;height:8cqw;border-radius:50%;background:var(--ink-3)}
+.mail.m-draft .lnk{color:var(--green);text-decoration:underline}
+.mail.m-draft ul{list-style:none;margin-top:3.5%}
+.mail.m-draft ul li{color:var(--green);text-decoration:underline}
+.mail.m-draft .foot{margin-top:6%;padding-top:4%;border-top:1px solid var(--line);font-size:max(9px,2.4cqw);color:var(--ink-3)}
+.mail.m-final .kick{font-size:max(9px,2.4cqw);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.mail.m-final .k{font-size:22cqw;font-weight:800;letter-spacing:-.06em;line-height:.9;color:var(--green);margin-top:3%}
+.mail.m-final .t{font-size:max(14px,4.6cqw);font-weight:600;color:var(--ink);line-height:1.25;margin-top:3%}
+.mail.m-final .btn{display:inline-block;margin-top:6%;background:var(--ink);color:#fff;font-weight:700;font-size:max(12px,3.4cqw);padding:3.2% 6%;border-radius:999px}
+.mail.m-final .sig{margin-top:7%;padding-top:4%;border-top:1px solid var(--line);font-size:max(9px,2.5cqw);color:var(--ink-3);display:flex;justify-content:space-between;gap:10px}
 .method{row-gap:24px;margin-top:72px}
 .mcard{grid-column:span 3;border-top:2px solid var(--ink);padding-top:16px}
 .mcard .mono{color:var(--ink-3)}
@@ -751,7 +773,7 @@ body.show-attn .alegend{opacity:1;transform:none}
     <div class="grid sec-head rv">
       <div class="num"><b>04</b>Method</div>
       <h2 data-hot="1">Before anything goes out, <span class="ser">I check where the eye lands.</span></h2>
-      <p data-hot="2">Every piece on this page is built on a grid and checked with an attention map, following three studies on visual attention (below). Here is the same quotecard as a first draft and as the final version: the message did not change, the design did.</p>
+      <p data-hot="2">Every piece on this page is built on a grid and checked with an attention map, following three studies on visual attention (below). Here are a quotecard and an email, each as a first draft and as the final version: the message did not change, the design did.</p>
     </div>
 
     <div class="grid compare">
@@ -775,6 +797,48 @@ body.show-attn .alegend{opacity:1;transform:none}
           <div class="src" data-fix="3" data-w=".3"><span>Source: MPA EMEA, January 2026</span><span>#LocalStories</span></div>
         </div></div>
         <p class="why">The number becomes the headline and the single strongest peak. The sentence repeats it in words <span class="cite">(Borkin et al., 2016)</span>, the source sits quietly at the bottom.</p>
+      </div>
+    </div>
+
+    <div class="grid compare compare-mail">
+      <h3 class="sub rv">The same rule, in an email.</h3>
+      <div class="cmp rv">
+        <div class="tagline"><span class="pill">Draft</span><span>The news is buried in the third line</span></div>
+        <div class="piece"><div class="frame mail m-draft" data-attn='[[40,10,150,1],[40,30,150,2],[50,55,150,3],[40,78,140,4],[40,95,110,5]]' data-cols="4" data-always="1">
+          <div class="inbox">
+            <div class="lbl">Inbox</div>
+            <div class="from" data-fix="5" data-w=".5"><b>newsletter@mpa-emea</b><span>09:12</span></div>
+            <div class="subj" data-fix="1" data-w=".7">MPA EMEA Newsletter, December 2026, Issue 12</div>
+            <div class="pre">Dear colleagues, as the year comes to an end we would like to share some updates</div>
+          </div>
+          <div class="body">
+            <div class="logo"><i></i>MPA EMEA</div>
+            <p data-fix="2" data-w=".65">Dear colleagues, as the year comes to an end we would like to share some updates on the activities of our members across Europe.</p>
+            <p data-fix="3" data-w=".6">Among other things, our report shows that members financed or first released over 150 local-language films and series in Italy, as well as many in Germany, Poland and Spain.</p>
+            <ul data-fix="4" data-w=".55"><li>Read the full report</li><li>See our events calendar</li><li>Follow us on LinkedIn</li></ul>
+            <div class="foot">You are receiving this email because you subscribed. Unsubscribe · Privacy</div>
+          </div>
+        </div></div>
+        <p class="why">The subject only says "newsletter", and the number sits halfway through a paragraph. Three links of equal weight split the attention, so nothing stands out <span class="cite">(Itti et al., 1998)</span>.</p>
+      </div>
+      <div class="cmp final rv">
+        <div class="tagline"><span class="pill">Final</span><span>The subject line carries the news</span></div>
+        <div class="piece"><div class="frame mail m-final" data-attn='[[45,12,170,1],[25,42,200,2],[45,60,160,3],[25,78,130,4]]' data-cols="4" data-always="1">
+          <div class="inbox">
+            <div class="lbl">Inbox</div>
+            <div class="from"><b>Mauro Esposito · MPA EMEA</b><span>09:12</span></div>
+            <div class="subj" data-fix="1">150+ local films and series in Italy, backed by MPA members</div>
+            <div class="pre" data-fix="5" data-w=".35">The 2026 factsheet on one page</div>
+          </div>
+          <div class="body">
+            <div class="kick">Factsheet · Italy</div>
+            <div class="k" data-fix="2">150+</div>
+            <div class="t" data-fix="3" data-w=".65">local-language films and series financed or first released by MPA members in Italy.</div>
+            <span class="btn" data-fix="4" data-w=".55">Read the factsheet →</span>
+            <div class="sig"><span>Source: MPA EMEA, January 2026</span><span>Unsubscribe</span></div>
+          </div>
+        </div></div>
+        <p class="why">The number moves into the subject line, the first text read in the inbox <span class="cite">(Borkin et al., 2016)</span>. Inside, it becomes the strongest peak, and one button gives the eye a single place to end.</p>
       </div>
     </div>
 
