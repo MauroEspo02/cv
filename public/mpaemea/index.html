@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mauro Esposito · for MPA EMEA</title>
+<meta name="description" content="A small example of what I can do: communication materials prepared by Mauro Esposito for the MPA EMEA Communications Internship.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mauroesposito19.com/mpaemea/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1A1F; --ink-2:#30303A; --ink-3:#6b6b78; --line:#E6E6EC;
+  --paper:#ffffff; --paper-2:#F6F6FB; --green:#0000FE; --green-2:#EDEDFF; --lime:#D9D9FF; --blue-2:#7272FF;
+  --col:12; --gutter:24px; --max:1200px;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Figtree",system-ui,sans-serif;
+  --type:"Special Elite","Courier New",monospace; --serif:inherit;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit}
+svg{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.grid{display:grid;grid-template-columns:repeat(var(--col),minmax(0,1fr));column-gap:var(--gutter)}
+.mono{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.muted{color:var(--ink-2)}
+.ser{font-style:normal;color:var(--green)}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--green);transform-origin:left;transform:scaleX(0);z-index:60}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-family:var(--type);font-size:19px;text-decoration:none;white-space:nowrap}
+.brand small{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-left:10px;letter-spacing:.06em;text-transform:uppercase}
+.toggles{display:flex;gap:8px}
+.tg{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .2s}
+.tg:hover{transform:translateY(-1px)}
+.tg .dot{width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:background .2s,border-color .2s}
+.tg[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tg[aria-pressed="true"] .dot{background:var(--lime);border-color:var(--lime)}
+
+.side{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:30;display:none;flex-direction:column;gap:14px;list-style:none}
+.side a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.06em}
+.side a span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;white-space:nowrap;text-transform:uppercase}
+.side a i{width:18px;height:2px;background:var(--line);transition:width .3s var(--ease),background .3s}
+.side a:hover span,.side a.on span{opacity:1;transform:none}
+.side a.on{color:var(--ink)}
+.side a.on i{width:34px;background:var(--green)}
+@media (min-width:1360px){.side{display:flex}}
+
+/* overlays */
+.page-grid{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .3s}
+.page-grid .wrap,.page-grid .grid{height:100%}
+.page-grid .grid span{background:rgba(232,72,72,.06);border-left:1px solid rgba(232,72,72,.22);border-right:1px solid rgba(232,72,72,.22)}
+body.show-grid .page-grid{opacity:1}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,112px) 0 clamp(40px,6vw,80px);position:relative;border-bottom:1px solid var(--line)}
+.hero .label{grid-column:1/-1;margin-bottom:clamp(24px,4vw,40px);color:var(--ink-2);display:flex;align-items:center;gap:10px}
+.hero .label .live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(0,0,254,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(0,0,254,0)}100%{box-shadow:0 0 0 0 rgba(0,0,254,0)}}
+.hero h1{grid-column:1/11;font-size:clamp(44px,6.3vw,90px);line-height:.94;letter-spacing:-.04em;font-weight:800;align-self:center}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.1s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.2s}
+.hero h1 .ser{color:var(--green)}
+@keyframes rise{to{transform:none}}
+
+.card-zone{grid-column:9/-1;perspective:1000px;display:flex;align-items:center;justify-content:center;padding:20px 0}
+.bcard{width:100%;max-width:340px;aspect-ratio:85/55;background:#fdfdfb;border-radius:6px;position:relative;padding:9% 9% 8%;transform:rotate(-5deg);transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 1px 1px rgba(0,0,0,.06),0 10px 24px -8px rgba(0,0,0,.18),0 30px 60px -20px rgba(0,0,0,.18);opacity:0;animation:cardIn 1.2s .5s var(--ease) forwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) rotate(-12deg)}to{opacity:1;transform:rotate(-5deg)}}
+.bcard::before{content:"";position:absolute;inset:0;border-radius:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");pointer-events:none}
+.bcard .glare{position:absolute;inset:0;border-radius:6px;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.7),transparent 55%);mix-blend-mode:soft-light}
+.bcard .nm{font-family:var(--type);font-size:clamp(20px,2.2vw,27px);color:#1b1b1b;letter-spacing:.01em;text-shadow:.4px .3px 0 rgba(0,0,0,.35)}
+.bcard .rl{font-family:var(--type);font-size:clamp(10px,1vw,12px);color:#555;margin-top:6px}
+.bcard .here{position:absolute;right:8%;bottom:11%;width:24%;aspect-ratio:1;border:1.5px dashed #1b1b1b;border-radius:4px;display:grid;place-items:center;text-align:center;font-family:var(--type);font-size:clamp(9px,.9vw,11px);line-height:1.15;color:#1b1b1b}
+.bcard .here b{display:block;font-size:1.9em;line-height:1}
+.bcard .url{position:absolute;left:9%;bottom:13%;font-family:var(--type);font-size:clamp(9px,.9vw,11px);color:#555}
+.card-note{grid-column:9/-1;text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase;margin-top:-4px}
+
+.typed{grid-column:1/-1;margin-top:clamp(28px,4vw,48px);font-family:var(--type);font-size:clamp(19px,2.3vw,27px);min-height:1.4em}
+.typed{font-family:var(--sans)!important;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);opacity:0;animation:fadeUp 1s .7s var(--ease) forwards}
+.typed .nm2{font-family:var(--type);color:var(--ink)}
+.typed .ser{color:var(--green);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero .intro{grid-column:1/7;margin-top:40px;font-size:clamp(17px,1.5vw,19px);color:var(--ink-2)}
+.index{grid-column:8/-1;margin-top:40px;list-style:none;border-top:1px solid var(--ink)}
+.index li{border-bottom:1px solid var(--line)}
+.index a{display:grid;grid-template-columns:36px 1fr auto 18px;gap:12px;align-items:center;padding:12px 0;text-decoration:none;font-weight:500;transition:padding .25s var(--ease),color .2s}
+.index a:hover{padding-left:8px;color:var(--green)}
+.index .n{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.index .req{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.index .ar{transition:transform .25s var(--ease);opacity:.4}
+.index a:hover .ar{transform:translateX(4px);opacity:1}
+.tip{grid-column:1/-1;margin-top:32px;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--ink-2)}
+.tip b{font-family:var(--mono);font-size:11px;font-weight:500;background:var(--lime);color:var(--ink);padding:3px 8px;border-radius:4px;letter-spacing:.06em;flex:none}
+
+
+/* sections */
+section.block{padding:clamp(72px,10vw,136px) 0;border-bottom:1px solid var(--line)}
+section.tint{background:var(--paper-2)}
+.sec-head{margin-bottom:clamp(36px,5vw,64px)}
+.sec-head .num{grid-column:1/3;font-family:var(--mono);font-size:12px;color:var(--ink-3);padding-top:12px}
+.sec-head .num b{display:block;font-weight:800;font-size:clamp(40px,4.4vw,56px);line-height:.9;color:var(--green);letter-spacing:-.04em;margin-bottom:8px}
+.sec-head h2{grid-column:3/10;font-size:clamp(32px,4.6vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.sec-head h2 .ser{color:var(--green);}
+.sec-head .req{grid-column:3/10;margin-top:18px;color:var(--green);border-left:2px solid var(--green);padding-left:12px}
+.sec-head p{grid-column:3/10;margin-top:16px;color:var(--ink-2);font-size:clamp(16px,1.4vw,18px)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* frames */
+.piece{position:relative}
+.frame{position:relative;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);container-type:inline-size;transition:transform .4s var(--ease),box-shadow .4s}
+.piece:hover .frame{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 24px 48px -24px rgba(0,0,0,.25)}
+.cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.cap b{color:var(--ink);font-weight:500}
+.pgrid{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:5}
+body.show-grid .pgrid{opacity:1}
+.pgrid{background-image:repeating-linear-gradient(to bottom,rgba(232,72,72,.1) 0 1px,transparent 1px 8px)}
+.pgrid .cols{position:absolute;inset:0 6%;display:grid;grid-template-columns:repeat(var(--pc,6),1fr);column-gap:4%}
+.pgrid .cols span{background:rgba(232,72,72,.07);border-left:1px solid rgba(232,72,72,.38);border-right:1px solid rgba(232,72,72,.38)}
+.attn-note{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .4s,margin .4s;font-size:13px;color:var(--ink-2);border-left:2px solid #ff5c00;padding-left:10px}
+body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:none}
+
+/* posts */
+.posts{align-items:start;row-gap:48px}
+.posts .piece:nth-child(1){grid-column:1/6;margin-top:56px}
+.posts .piece:nth-child(2){grid-column:7/-1}
+.post{padding:20px 22px 14px;font-size:15px;line-height:1.45}
+.post .hd{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:var(--type);font-size:17px;flex:none}
+.post .who b{display:block;font-size:15px}
+.post .who span{color:var(--ink-3);font-size:13px}
+.post .plat{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.post p+p{margin-top:10px}
+.post .tags{color:var(--green);font-weight:500}
+.post .media{margin:14px 0 12px;border-radius:12px;overflow:hidden;background:var(--green);color:#fff;position:relative}
+.post .bar{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.04em}
+.chars{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:8px}
+.chars svg{width:16px;height:16px}
+
+/* typographic map */
+.tmap{position:relative;aspect-ratio:16/10;font-family:var(--type);color:rgba(255,255,255,.55)}
+.post.li .tmap{aspect-ratio:1.91/1}
+.tmap .pl{position:absolute;font-size:max(9px,2.6cqw);white-space:nowrap;transform:translate(-50%,-50%)}
+.tmap .pl.hot{color:var(--lime)}
+.tmap .pl.hot::before{content:"";position:absolute;left:50%;top:-10px;width:7px;height:7px;border-radius:50%;background:var(--lime);transform:translateX(-50%);box-shadow:0 0 0 4px rgba(114,114,255,.25)}
+.tmap svg{position:absolute;inset:0;width:100%;height:100%}
+.tmap .route{stroke-dasharray:4 5;animation:dash 20s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-200}}
+.tmap .ttl{position:absolute;left:6%;bottom:9%;font-family:var(--sans);color:#fff;font-weight:800;font-size:max(17px,5.4cqw);line-height:1.02;letter-spacing:-.02em;max-width:62%}
+.tmap .ttl .ser{font-weight:400;color:var(--lime)}
+.tmap .tag{position:absolute;left:6%;top:9%;font-family:var(--mono);font-size:max(9px,1.9cqw);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+
+/* gantt */
+.gantt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);scrollbar-width:thin}
+.gantt{min-width:780px;position:relative}
+.g-row{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--line);min-height:46px;align-items:center;transition:background .2s}
+.g-row:not(.g-head):hover{background:var(--paper-2)}
+.g-row:last-child{border-bottom:0}
+.g-row .g-l{font-size:14px;font-weight:500;padding:8px 12px 8px 0;line-height:1.2}
+.g-row .g-l small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);font-weight:400;letter-spacing:.03em;margin-top:3px}
+.g-row .g-t{position:relative;height:100%;min-height:46px}
+.g-head{font-family:var(--mono);font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;min-height:38px}
+.g-head .g-t span{position:absolute;top:50%;transform:translateY(-50%);padding-left:6px}
+.g-lines{position:absolute;top:0;bottom:0;left:220px;right:0;pointer-events:none}
+.g-lines i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.g-bar{position:absolute;top:50%;height:18px;margin-top:-9px;border-radius:4px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease)}
+.g-bar.tbc{background:repeating-linear-gradient(135deg,var(--ink) 0 6px,#5a5f5c 6px 9px)}
+.g-bar.ctx{background:var(--green-2);border:1px solid var(--green)}
+.g-bar.pick{background:var(--green)}
+.g-bar.point{width:12px!important;height:12px;margin-top:-6px;border-radius:50%;transform:scale(0)}
+.gantt.in .g-bar{transform:none}
+.g-pick{position:absolute;top:0;bottom:0;background:rgba(114,114,255,.16);border-left:2px solid var(--green);border-right:2px solid var(--green);pointer-events:none;opacity:0;transition:opacity .6s 1s}
+.gantt.in .g-pick{opacity:1}
+.g-pick b{position:absolute;bottom:6px;left:6px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--green);color:#fff;padding:3px 6px;border-radius:3px;white-space:nowrap}
+.g-under{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:14px}
+.g-legend{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:11px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+.g-legend i{display:inline-block;width:18px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:6px;background:var(--ink)}
+.g-legend i.tbc{background:repeating-linear-gradient(135deg,var(--ink) 0 4px,#666 4px 6px)}
+.g-legend i.ctx{background:var(--green-2);border:1px solid var(--green)}
+.g-legend i.pick{background:var(--green)}
+.swipe{display:none;font-family:var(--mono);font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+
+.decide{margin-top:56px;row-gap:24px}
+.opt{grid-column:span 4;border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff;transition:transform .35s var(--ease)}
+.opt:hover{transform:translateY(-3px)}
+.opt.win{border-color:var(--green);background:var(--green-2)}
+.opt h3{font-size:22px;letter-spacing:-.02em;margin:6px 0 16px}
+.opt dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}
+.opt dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);padding-top:2px}
+.meter{display:inline-flex;gap:3px;vertical-align:middle;margin-right:8px}
+.meter i{width:14px;height:6px;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--ink)}
+.opt.win .meter i.on{background:var(--green)}
+.verdict{margin-top:18px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.opt.win .verdict{color:var(--green);font-weight:500}
+.opt.win .verdict::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}
+.plan{grid-column:span 4;border-radius:16px;padding:24px;background:var(--ink);color:#fff}
+.plan h3{font-size:22px;margin:6px 0 16px;letter-spacing:-.02em}
+.plan ol{list-style:none;display:grid;gap:0;font-size:14px;position:relative}
+.plan li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:10px 0;border-top:1px solid #2b2f2d}
+.plan li b{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--lime);padding-top:2px}
+.plan .fine{margin-top:14px;font-size:12px;color:#a9b0ac}
+
+/* materials */
+.mats{row-gap:64px;align-items:start}
+.m-fact{grid-column:1/8}
+.m-quote{grid-column:9/-1;margin-top:80px}
+.m-graph{grid-column:1/8}
+.m-video{grid-column:9/-1}
+
+.factsheet{aspect-ratio:1/1.2;padding:7% 7% 6%;display:flex;flex-direction:column}
+.fs-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:max(9px,1.6cqw);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.fs-title{font-size:8.6cqw;line-height:1;letter-spacing:-.035em;font-weight:800;margin-top:6%}
+.fs-title .ser{color:var(--green);}
+.fs-big{display:flex;align-items:baseline;gap:4%;margin-top:6%;border-top:2px solid var(--ink);padding-top:4%}
+.fs-big .k{font-size:17cqw;font-weight:800;letter-spacing:-.055em;line-height:.9;color:var(--green)}
+.fs-big .t{font-size:max(12px,3.3cqw);line-height:1.3}
+.fs-countries{display:grid;grid-template-columns:repeat(4,1fr);gap:3%;margin-top:6%}
+.fs-c{border:1px solid var(--line);border-radius:10px;padding:10% 8%;text-align:center}
+.fs-c .cc{font-family:var(--mono);font-size:max(9px,1.8cqw);color:var(--ink-3);letter-spacing:.08em}
+.fs-c .v{font-size:6.4cqw;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.fs-c .bars{display:flex;gap:2px;justify-content:center;margin-top:8px;height:22px;align-items:flex-end}
+.fs-c .bars i{width:4px;background:var(--green);border-radius:1px;transform-origin:bottom;transform:scaleY(0);transition:transform .6s var(--ease)}
+.in .fs-c .bars i{transform:none}
+.fs-case{display:grid;grid-template-columns:auto 1fr;gap:4%;align-items:center;margin-top:auto;background:var(--green);color:#fff;border-radius:12px;padding:5% 6%}
+.fs-case .k{font-size:7.6cqw;font-weight:800;letter-spacing:-.035em;line-height:1}
+.fs-case .t{font-size:max(11px,2.9cqw);line-height:1.35}
+.fs-src{margin-top:4%;font-size:max(9.5px,1.75cqw);color:var(--ink-3);line-height:1.4}
+
+.quotecard{aspect-ratio:1/1;background:var(--green);color:#fff;padding:9%;display:flex;flex-direction:column}
+.quotecard .top{font-family:var(--mono);font-size:max(9px,2.6cqw);letter-spacing:.08em;text-transform:uppercase;opacity:.75;display:flex;justify-content:space-between}
+.quotecard .k{font-size:31cqw;white-space:nowrap;font-weight:800;letter-spacing:-.065em;line-height:.85;margin-top:auto;color:var(--lime)}
+.quotecard .t{font-size:max(16px,6cqw);line-height:1.18;letter-spacing:-.015em;font-weight:500;margin-top:6%}
+.quotecard .t .ser{color:var(--lime)}
+.quotecard .src{margin-top:7%;padding-top:5%;border-top:1px solid rgba(255,255,255,.3);font-size:max(10px,2.7cqw);opacity:.75;display:flex;justify-content:space-between;gap:10px}
+
+.graph{aspect-ratio:1.65/1;padding:6% 7%;display:flex;flex-direction:column}
+.graph .gt{font-size:max(20px,6cqw);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.graph .gt .ser{color:var(--green);}
+.graph .gs{font-size:max(12px,2.6cqw);color:var(--ink-2);margin-top:6px}
+.hb{margin-top:auto;display:grid;gap:5%}
+.hb-row{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:12px}
+.hb-row .c{font-weight:600;font-size:max(13px,2.4cqw)}
+.hb-track{position:relative;height:max(22px,5.2cqw);background:var(--paper-2);border-radius:4px}
+.hb-fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:4px;width:0;transition:width 1.2s var(--ease)}
+.hb-fill.ext{background:repeating-linear-gradient(135deg,var(--green) 0 6px,#5c5cff 6px 9px)}
+.hb-fill.de{background:var(--green);transition-delay:.2s}
+.hb-val{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:max(11px,1.9cqw);font-weight:500;white-space:nowrap;padding-left:8px;left:0;opacity:0;transition:left 1.2s var(--ease),opacity .5s .8s}
+.in .hb-val{opacity:1}
+.graph .axis{display:grid;grid-template-columns:76px 1fr;gap:12px;margin-top:3%}
+.graph .axis div{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.graph .src{margin-top:4%;font-size:max(9.5px,1.75cqw);color:var(--ink-3)}
+
+.video{aspect-ratio:9/16;max-height:660px;margin:0 auto;background:#0B0B12;color:#fff;position:relative;overflow:hidden}
+.scene{position:absolute;inset:0;padding:12% 10%;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .5s}
+.scene.on{opacity:1}
+.scene .s-lab{font-family:var(--sans);font-weight:700;font-size:max(10px,3cqw);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-2);margin-bottom:6%}
+.scene .s-big{font-size:24cqw;font-weight:800;letter-spacing:-.055em;line-height:.9;transform:scale(.92);transition:transform 3s ease-out}
+.scene.on .s-big{transform:scale(1)}
+.scene .s-txt{font-size:7.4cqw;line-height:1.22;margin-top:6%;font-weight:500}
+.scene .s-txt .ser{color:var(--lime);}
+.scene .w{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.scene.on .w{opacity:1;transform:none}
+.scene.green{background:var(--green)}
+.scene.lime{background:var(--green-2);color:var(--ink)}
+.scene.lime .s-lab{color:var(--green)}
+.scene.green .s-lab{color:var(--lime)}
+.scene.lime .ser{color:var(--green)}
+.pie{width:58%;aspect-ratio:1;margin:4% 0 0}
+.pie circle{transition:stroke-dashoffset 1.2s var(--ease)}
+.cc-badge{position:absolute;top:5%;right:6%;font-family:var(--mono);font-size:max(9px,2.4cqw);border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:2px 5px;z-index:3;opacity:.8}
+.v-ui{position:absolute;left:0;right:0;bottom:0;padding:5% 6%;display:flex;align-items:center;gap:10px;z-index:4;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+.v-btn{width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.v-prog{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.v-prog i{height:3px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden;position:relative}
+.v-prog i b{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.v-time{font-family:var(--mono);font-size:11px;min-width:34px;text-align:right}
+
+/* method */
+.compare{row-gap:32px;align-items:start}
+.cmp{grid-column:span 6}
+.cmp .tagline{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cmp .tagline .pill{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid var(--ink-3);color:var(--ink-2)}
+.cmp.final .tagline .pill{background:var(--green);border-color:var(--green);color:#fff}
+.cmp .tagline span:last-child{font-size:14px;color:var(--ink-2)}
+.mini{aspect-ratio:1/1}
+.mini.draft{background:#fff;padding:7%;display:flex;flex-direction:column;gap:3%}
+.mini.draft .logo{display:flex;align-items:center;gap:3%;font-weight:800;font-size:7cqw;letter-spacing:-.02em}
+.mini.draft .logo i{width:13cqw;height:13cqw;border-radius:50%;background:var(--ink-3)}
+.mini.draft .h{font-size:6cqw;font-weight:600;line-height:1.15;color:var(--ink)}
+.mini.draft .n{font-size:9cqw;font-weight:800;color:var(--green)}
+.mini.draft .b{font-size:3.3cqw;line-height:1.35;color:var(--ink-2)}
+.mini.draft .row{display:flex;gap:3%;margin-top:auto}
+.mini.draft .row span{flex:1;font-family:var(--mono);font-size:2.6cqw;border:1px solid var(--line);padding:3%;text-align:center;border-radius:4px}
+.cmp .why{margin-top:14px;font-size:14px;color:var(--ink-2)}
+.method{row-gap:24px;margin-top:72px}
+.mcard{grid-column:span 3;border-top:2px solid var(--ink);padding-top:16px}
+.mcard .mono{color:var(--ink-3)}
+.mcard h3{font-size:18px;margin:8px 0 8px;letter-spacing:-.01em}
+.mcard p{font-size:15px;color:var(--ink-2)}
+.tobii{grid-column:1/-1;margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px}
+.eye{width:64px;height:40px}
+.eye .pupil{animation:look 4s ease-in-out infinite}
+@keyframes look{0%,100%{transform:translateX(0)}30%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
+
+/* policy */
+.pl .big{grid-column:3/11;font-size:clamp(24px,3vw,38px);line-height:1.2;letter-spacing:-.025em;font-weight:500}
+.pl .big em{font-style:normal;color:var(--green)}
+.pl .big .ser{color:var(--green)}
+.stats{grid-column:3/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin-top:56px}
+.stat{border-top:2px solid var(--ink);padding-top:14px}
+.stat .k{font-size:clamp(40px,5vw,64px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.stat .t{font-size:15px;color:var(--ink-2);margin-top:8px}
+.flow{grid-column:3/-1;margin-top:64px;position:relative}
+.flow svg.line{position:absolute;left:0;right:0;top:9px;width:100%;height:4px;overflow:visible}
+.flow svg.line line{stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 1.6s var(--ease)}
+.flow.in svg.line line{stroke-dashoffset:0}
+.habits{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);position:relative}
+.habit .node{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--green);margin-bottom:18px;position:relative;z-index:1;transform:scale(0);transition:transform .5s var(--ease)}
+.flow.in .habit .node{transform:none}
+.flow.in .habit:nth-child(2) .node{transition-delay:.5s}
+.flow.in .habit:nth-child(3) .node{transition-delay:1s;background:var(--green)}
+.habit h3{font-size:19px;margin-bottom:6px;letter-spacing:-.01em}
+.habit p{font-size:15px;color:var(--ink-2)}
+.habit .mono{color:var(--green);display:block;margin-bottom:8px}
+
+/* outro */
+.outro{padding:clamp(80px,11vw,150px) 0 48px;position:relative}
+.outro .t{grid-column:1/-1;font-family:var(--type);font-size:clamp(44px,7.4vw,104px);line-height:1;min-height:1.1em}
+.outro p{grid-column:1/8;margin-top:24px;color:var(--ink-2);font-size:clamp(17px,1.5vw,20px)}
+.outro .links{grid-column:1/-1;margin-top:40px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);border-radius:999px;padding:13px 20px;text-decoration:none;font-weight:500;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:var(--green);border-color:var(--green)}
+.foot{grid-column:1/-1;margin-top:80px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink-3)}
+
+
+
+/* labels in the style of mauroesposito19.com */
+.brand small,.side a,.card-note,.index .req,.tip b,.sec-head .num,.cap,.post .plat,.g-head,.g-pick b,.g-legend,.swipe,.opt dt,.verdict,.plan li b,.fs-top,.quotecard .top,.cmp .tagline .pill,.fs-c .cc{font-weight:700;letter-spacing:.14em}
+.cap b{font-weight:800}
+/* post media from the paper */
+.pm{position:relative;padding:7% 7% 6%;color:#fff;background:var(--green)}
+.pm .k{font-size:22cqw;font-weight:800;letter-spacing:-.05em;line-height:.9}
+.pm .t{font-size:max(13px,4cqw);font-weight:600;line-height:1.25;margin-top:3%;max-width:80%}
+.pm .sub{display:flex;gap:4%;margin-top:6%;align-items:baseline;border-top:1px solid rgba(255,255,255,.3);padding-top:4%}
+.pm .sub b{font-size:9cqw;font-weight:800;letter-spacing:-.03em;color:var(--lime)}
+.pm .sub span{font-size:max(11px,3cqw);opacity:.9}
+.pm .tag{font-size:max(9px,2.2cqw);font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin-bottom:5%}
+.pm .src{font-size:max(9px,2cqw);opacity:.7;margin-top:4%}
+.pm.chart{background:var(--green-2);color:var(--ink)}
+.pm.chart .tag{color:var(--green);opacity:1}
+.pm .ttl{font-size:max(15px,4.6cqw);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.bars3{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;align-items:end;height:38cqw;margin-top:5%;border-bottom:2px solid var(--ink)}
+.bars3 div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bars3 i{display:block;width:100%;background:var(--green);border-radius:6px 6px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--ease)}
+.in .bars3 i{transform:none}
+.bars3 b{font-size:max(13px,4.2cqw);font-weight:800;margin-bottom:6px}
+.bars3 i.lo{background:#9a9aff}
+.bars3 i.mid{background:#5c5cff}
+.lab3{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;text-align:center;font-size:max(10px,2.5cqw);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:3%}
+
+
+/* research behind the map */
+.papers{row-gap:24px;margin-top:72px}
+.papers-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.papers-head h3{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.papers-head p{font-size:14px;color:var(--ink-2);max-width:34em}
+.paper{grid-column:span 4;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s}
+.paper:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(0,0,0,.25)}
+.paper .venue{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.paper h4{font-size:18px;line-height:1.2;letter-spacing:-.01em;margin:10px 0 4px}
+.paper .auth{font-size:13px;color:var(--ink-3)}
+.paper .stat{display:flex;align-items:baseline;gap:10px;margin:18px 0 6px;border-top:1px solid var(--line);padding-top:16px}
+.paper .stat b{white-space:nowrap;flex:none;font-size:clamp(28px,2.6vw,38px);font-weight:800;letter-spacing:-.04em;color:var(--green);line-height:1}
+.paper .stat span{font-size:13px;color:var(--ink-2);line-height:1.3}
+.paper .find{font-size:14px;color:var(--ink-2)}
+.paper .use{margin-top:auto;padding-top:16px;font-size:14px}
+.paper .use em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:4px}
+.paper a.doi{margin-top:14px;font-size:12px;color:var(--ink-3);text-decoration:none;border-top:1px dashed var(--line);padding-top:10px}
+.paper a.doi:hover{color:var(--green)}
+.cite{color:var(--ink-3);white-space:nowrap}
+@media (max-width:960px){.paper{grid-column:1/-1}}
+
+/* eye-tracking style attention map */
+.alayer{position:absolute;top:0;left:0;pointer-events:none;z-index:45;opacity:0;transition:opacity .45s}
+body.show-attn .alayer.global,.alayer.always{opacity:1}
+.frame .alayer{z-index:6}
+.alayer canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+.alayer svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.fxm{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#1A1A1F;border:2.5px solid #fff;display:grid;place-items:center;font:600 12px/1 var(--sans);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.show-attn .rv{opacity:1!important;transform:none!important;transition:none!important}
+.alegend{position:fixed;left:20px;bottom:20px;z-index:55;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.25);font-size:12px;color:var(--ink-2);width:250px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s}
+body.show-attn .alegend{opacity:1;transform:none}
+.alegend b{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.alegend .ramp{height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(255,220,0,.25),rgba(255,140,0,.6),#ff4800)}
+.alegend .rl{display:flex;justify-content:space-between;margin:4px 0 8px;font-size:11px}
+.alegend .row{display:flex;align-items:center;gap:8px;line-height:1.3}
+.alegend .row i{flex:none;width:20px;height:20px;border-radius:50%;background:#1A1A1F;border:2px solid #fff;box-shadow:0 0 0 1px #1A1A1F;display:grid;place-items:center;font:600 10px/1 var(--sans);font-style:normal;color:#fff}
+.alegend .fine{margin-top:6px;font-size:11px;color:var(--ink-3)}
+@media (max-width:600px){.alegend{left:12px;right:12px;bottom:12px;width:auto}}
+
+/* responsive */
+@media (max-width:960px){
+  :root{--col:6;--gutter:16px}
+  .hero h1{grid-column:1/-1}
+  .card-zone,.card-note{grid-column:1/-1}
+  .card-zone{padding:32px 0 8px}
+  .hero .intro,.index{grid-column:1/-1}
+  .sec-head .num{grid-column:1/-1;padding:0 0 12px}
+  .sec-head .num b{display:block;font-weight:800;font-size:clamp(40px,4.4vw,56px);line-height:.9;color:var(--green);letter-spacing:-.04em;margin-bottom:8px}
+  .sec-head h2,.sec-head .req,.sec-head p{grid-column:1/-1}
+  .posts .piece:nth-child(1),.posts .piece:nth-child(2){grid-column:1/-1;margin-top:0}
+  .m-fact,.m-quote,.m-graph,.m-video{grid-column:1/-1;margin-top:0}
+  .opt,.plan{grid-column:1/-1}
+  .cmp{grid-column:1/-1}
+  .mcard{grid-column:span 3}
+  .pl .big,.stats,.flow{grid-column:1/-1}
+  .outro p{grid-column:1/-1}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .brand small{display:none}
+  .tg{padding:6px 10px}
+  .tg .lbl-long{display:none}
+  .mcard{grid-column:1/-1}
+  .stats{grid-template-columns:1fr;gap:28px}
+  .habits{grid-template-columns:1fr;gap:28px}
+  .flow svg.line{display:none}
+  .tobii{grid-template-columns:1fr}
+  .video{max-height:none}
+  .post{padding:16px 16px 12px}
+  .factsheet,.graph{aspect-ratio:auto}
+  .fs-case{margin-top:6%}
+  .graph .hb{margin-top:8%}
+  .swipe{display:block}
+  .bcard{max-width:300px}
+}
+@media (hover:none){.piece:hover .frame{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .ln>span{transform:none}
+  .bcard{opacity:1}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="page-grid" aria-hidden="true"><div class="wrap"><div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">Mauro Esposito<small>for MPA EMEA</small></a>
+    <div class="toggles">
+      <button class="tg" id="tg-grid" aria-pressed="false"><span class="dot"></span>Grid</button>
+      <button class="tg" id="tg-attn" aria-pressed="false"><span class="dot"></span><span class="lbl-long">Attention&nbsp;</span>map</button>
+    </div>
+  </div>
+</header>
+
+<ul class="side" id="side">
+  <li><a href="#posts"><span>Research → post</span><i></i>01</a></li>
+  <li><a href="#timing"><span>Timing</span><i></i>02</a></li>
+  <li><a href="#materials"><span>Materials</span><i></i>03</a></li>
+  <li><a href="#attention"><span>Method</span><i></i>04</a></li>
+  <li><a href="#policy"><span>Liaison</span><i></i>05</a></li>
+</ul>
+
+<div class="alegend" aria-hidden="true"><b>Attention map</b><div class="ramp"></div><div class="rl"><span>Less</span><span>More attention</span></div><div class="row"><i>1</i><span>Fixation, numbered in reading order</span></div><div class="fine">Predicted from size, contrast and reading patterns, after Itti et al. (1998), Borkin et al. (2016) and Bylinskii et al. (2017).</div></div>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap grid">
+    <div class="label mono"><span class="live"></span>Communications Internship · MPA EMEA · Brussels · February 2027</div>
+    <h1 data-hot="1">
+      <span class="ln"><span>MPA EMEA,</span></span>
+      <span class="ln"><span>a small example</span></span>
+      <span class="ln"><span>of what <span class="ser">I can do.</span></span></span>
+    </h1>
+    <p class="intro" data-hot="2">I prepared this page for our interview. Each section answers one line of the role description with something real: a post planned from my research, the timing decision behind it, and the materials the role asks for.</p>
+    <ul class="index" data-hot="3">
+      <li><a href="#posts"><span class="n">01</span>From research to post<span class="req">LinkedIn · X</span><span class="ar">→</span></a></li>
+      <li><a href="#timing"><span class="n">02</span>Picking the right week<span class="req">Planning</span><span class="ar">→</span></a></li>
+      <li><a href="#materials"><span class="n">03</span>Factsheet, quotecard, graph, video<span class="req">Visuals</span><span class="ar">→</span></a></li>
+      <li><a href="#attention"><span class="n">04</span>Where the eye lands<span class="req">Method</span><span class="ar">→</span></a></li>
+      <li><a href="#policy"><span class="n">05</span>Working with Policy &amp; Legal<span class="req">Liaison</span><span class="ar">→</span></a></li>
+    </ul>
+    <div class="tip"><b>TIP</b>Switch on "Grid" and "Attention map" at the top: the whole page, not only the materials, shows where the eye is expected to land.</div>
+  </div>
+</section>
+
+
+<!-- 01 -->
+<section class="block" id="posts">
+  <div class="wrap">
+    <div class="grid sec-head rv">
+      <div class="num"><b>01</b>Research → post</div>
+      <h2 data-hot="1">One piece of research, <span class="ser">two platforms.</span></h2>
+      <div class="req mono" data-hot="2">"Manage the LinkedIn account and other social media"</div>
+      <p data-hot="3">My paper <a href="https://www.mauroesposito19.com/music-piracy/">"Music piracy in the streaming era"</a> uses behavioural economics to explain why people still pirate music and which policies actually change behaviour. Here is how I would turn it into two posts, written for how each platform is read.</p>
+    </div>
+
+    <div class="grid posts">
+      <div class="piece rv">
+        <div class="frame post x" data-attn='[[13,8,90,1],[36,58,170,2],[40,24,120,3],[30,92,70,4]]' data-cols="6">
+          <div class="hd"><div class="avatar">ME</div><div class="who" data-fix="5" data-w=".45"><b>Mauro Esposito</b><span>@mauroesposito · 21 Jun</span></div><span class="plat">X</span></div>
+          <p data-fix="3">Streaming didn't end music piracy: 29% of listeners still used illegal channels in 2023, 43% among 16–24 year olds.</p>
+          <p>My research says the best fix isn't a bigger stick. It's a legal experience people feel is theirs.</p>
+          <div class="media"><div class="pm">
+            <div class="tag">World Music Day · 21 June</div>
+            <div class="k" data-count="29" data-suffix="%" data-fix="1">0</div>
+            <div class="t" data-fix="2">of listeners still used illegal or unauthorised channels in 2023</div>
+            <div class="sub" data-fix="4"><b>43%</b><span>among listeners aged 16 to 24</span></div>
+            <div class="src">Source: IFPI, Engaging with Music 2023</div>
+          </div></div>
+          <p class="tags" data-fix="6">#WorldMusicDay #MusicPiracy</p>
+          <div class="bar"><span>Reply</span><span>Repost</span><span>Like</span><span>Share</span></div>
+        </div>
+        <div class="chars"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#E6E6EC" stroke-width="2.5"/><circle id="xring" cx="10" cy="10" r="8" fill="none" stroke="#0000FE" stroke-width="2.5" stroke-dasharray="50.3" stroke-dashoffset="50.3" transform="rotate(-90 10 10)"/></svg><span id="xcount"></span></div>
+        <div class="cap"><span><b>X post</b> · mock-up</span><span>One number · one idea</span></div>
+        <p class="attn-note">The big number is the most salient spot, so it is seen first <span class="cite">(Itti et al., 1998)</span>; the opening line repeats it in words, which helps recall <span class="cite">(Borkin et al., 2016)</span>.</p>
+      </div>
+
+      <div class="piece rv">
+        <div class="frame post li" data-attn='[[11,4,80,1],[38,9,170,2],[44,27,190,3],[50,70,170,4],[40,93,90,5]]' data-cols="6">
+          <div class="hd"><div class="avatar">ME</div><div class="who"><b>Mauro Esposito</b><span>Cultural economist &amp; creative · 1st</span></div><span class="plat">LinkedIn</span></div>
+          <p data-fix="1"><b>Why do people still pirate music when streaming exists?</b></p>
+          <p data-fix="4">In my paper on music piracy in the streaming era, I used behavioural economics to look at what actually changes behaviour. Three findings:</p>
+          <p data-fix="5" data-w=".55">1. Price isn't everything. A subscription is also a recurring commitment, and that alone pushes some people away.<br>2. A better legal service beats a bigger stick. In one experiment, the propensity to pirate fell from 5.49 to 4.01 as the legal service improved.<br>3. Careful with "everyone does it". Telling people piracy is common can backfire and make it look normal.</p>
+          <p data-fix="6" data-w=".4">The lesson for communication: make legal listening part of people's identity, and let artists, not regulators, carry the message.</p>
+          <div class="media"><div class="pm chart">
+            <div class="tag">Behavioural economics · paper</div>
+            <div class="ttl" data-fix="2">Better legal service, less piracy</div>
+            <div class="bars3" data-fix="3">
+              <div><b>5.49</b><i class="lo" style="height:78%"></i></div>
+              <div><b>4.58</b><i class="mid" style="height:65%;transition-delay:.15s"></i></div>
+              <div><b>4.01</b><i style="height:57%;transition-delay:.3s"></i></div>
+            </div>
+            <div class="lab3"><span>Low</span><span>Moderate</span><span>High</span></div>
+            <div class="src" style="color:var(--ink-2);opacity:1">Propensity to pirate (1–7) by functionality of the legal service. Sinha &amp; Mandel (2008)</div>
+          </div></div>
+          <p>On World Music Day: what keeps you on your music app?</p>
+          <p class="tags">#WorldMusicDay #BehaviouralEconomics #MusicIndustry</p>
+          <div class="bar"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>
+        </div>
+        <div class="cap"><span><b>LinkedIn post</b> · mock-up</span><span>Hook · 3 findings · question</span></div>
+        <p class="attn-note">The bold question works as a title: text at the top gets the most attention <span class="cite">(Borkin et al., 2016)</span>. The chart title states the finding, so the bars only confirm it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="block tint" id="timing">
+  <div class="wrap">
+    <div class="grid sec-head rv">
+      <div class="num"><b>02</b>Timing</div>
+      <h2 data-hot="1">When to publish? <span class="ser">Look at the calendar first.</span></h2>
+      <div class="req mono" data-hot="2">"Support the implementation of communication campaigns and events"</div>
+      <p data-hot="3">A good post at the wrong moment disappears. I mapped the 2027 events that matter for the sector and for this topic, then compared the two music moments that fit my research.</p>
+    </div>
+
+    <div class="gantt-wrap rv" style="background:#fff;border-radius:2px"><div class="gantt" id="gantt"></div></div>
+    <div class="g-under"><div class="g-legend"><span><i></i>Confirmed</span><span><i class="tbc"></i>To confirm</span><span><i class="ctx"></i>Context</span><span><i class="pick"></i>Chosen moment</span></div><span class="swipe">Swipe →</span></div>
+
+    <div class="grid decide">
+      <div class="opt rv">
+        <span class="mono muted">Option A</span>
+        <h3>Week of Belgian Music</h3>
+        <dl>
+          <dt>When</dt><dd>Early February</dd>
+          <dt>Fit</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i></i></span>Belgian artists and fair pay for musicians: good fit</dd>
+          <dt>Noise</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></span>Same days as Safer Internet Day and the Berlinale</dd>
+        </dl>
+        <div class="verdict">Not this time</div>
+      </div>
+      <div class="opt win rv">
+        <span class="mono muted">Option B</span>
+        <h3>World Music Day</h3>
+        <dl>
+          <dt>When</dt><dd>Monday 21 June 2027</dd>
+          <dt>Fit</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></span>All music, everywhere: the right day to ask what keeps people on legal services</dd>
+          <dt>Noise</dt><dd><span class="meter"><i class="on"></i><i></i><i></i></span>After Cannes, before Venice: a quieter window</dd>
+        </dl>
+        <div class="verdict">Chosen</div>
+      </div>
+      <div class="plan rv">
+        <span class="mono" style="color:#b9b9c6">The plan</span>
+        <h3>Week of 14–21 June</h3>
+        <ol>
+          <li><b>Thu 17</b><span>LinkedIn post in the morning: the long version, while people plan their weekend.</span></li>
+          <li><b>Mon 21</b><span>X post on the day, with the question to start replies.</span></li>
+          <li><b>Tue 22</b><span>Reply to comments and share the best answers as a quotecard.</span></li>
+        </ol>
+        <p class="fine">Timing rules of thumb, to be checked against the account's own analytics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="block" id="materials">
+  <div class="wrap">
+    <div class="grid sec-head rv">
+      <div class="num"><b>03</b>Materials</div>
+      <h2 data-hot="1">Factsheet, quotecard, graph, <span class="ser">short video.</span></h2>
+      <div class="req mono" data-hot="2">"Appealing communications materials such as factsheets with infographics, short videos, quotecards and graphs"</div>
+      <p data-hot="3">Four formats from the role description, built with public data on the European audiovisual sector. One message each, one focal point each.</p>
+    </div>
+
+    <div class="grid mats">
+      <div class="piece m-fact rv">
+        <div class="frame factsheet" data-attn='[[30,15,170,1],[22,37,160,2],[50,55,190,3],[50,85,170,4]]' data-cols="4">
+          <div class="fs-top"><span>Factsheet · 2026</span><span>European audiovisual</span></div>
+          <div class="fs-title" data-fix="1">Local stories, <span class="ser">global studios.</span></div>
+          <div class="fs-big"><span class="k" data-count="1000" data-suffix="+" data-fix="2">0</span><span class="t" data-fix="3">local-language films and series financed or first released by MPA members in Europe</span></div>
+          <div class="fs-countries" data-fix="4">
+            <div class="fs-c"><div class="cc">DE</div><div class="v">150+</div><div class="bars"><i style="height:40%"></i><i style="height:70%;transition-delay:.1s"></i><i style="height:100%;transition-delay:.2s"></i></div></div>
+            <div class="fs-c"><div class="cc">IT</div><div class="v">150+</div><div class="bars"><i style="height:40%;transition-delay:.1s"></i><i style="height:70%;transition-delay:.2s"></i><i style="height:100%;transition-delay:.3s"></i></div></div>
+            <div class="fs-c"><div class="cc">PL</div><div class="v">150+</div><div class="bars"><i style="height:40%;transition-delay:.2s"></i><i style="height:70%;transition-delay:.3s"></i><i style="height:100%;transition-delay:.4s"></i></div></div>
+            <div class="fs-c"><div class="cc">ES</div><div class="v">150+</div><div class="bars"><i style="height:40%;transition-delay:.3s"></i><i style="height:70%;transition-delay:.4s"></i><i style="height:100%;transition-delay:.5s"></i></div></div>
+          </div>
+          <div class="fs-case" data-fix="5"><span class="k">PLN 78m</span><span class="t">added to Poland's GDP by a single production, the film "Heweliusz"</span></div>
+          <div class="fs-src">Sources: MPA EMEA, local-language production report (January 2026); Oxford Economics for MPA EMEA (October 2025).</div>
+        </div>
+        <div class="cap"><span><b>Factsheet</b> with infographic</span><span>Portrait · print &amp; LinkedIn</span></div>
+        <p class="attn-note">Title at the top, then the biggest number, then the strongest colour block: larger, central elements carry the most importance <span class="cite">(Bylinskii et al., 2017)</span>.</p>
+      </div>
+
+      <div class="piece m-quote rv">
+        <div class="frame quotecard" data-attn='[[28,60,210,1],[42,80,180,2],[22,94,90,3]]' data-cols="4">
+          <div class="top"><span>Italy</span><span>MPA EMEA · 2026</span></div>
+          <div class="k" data-count="150" data-suffix="+" data-fix="1">0</div>
+          <div class="t" data-fix="2">local-language films and series financed or first released by MPA members <span class="ser">in Italy.</span></div>
+          <div class="src" data-fix="3" data-w=".35"><span>Source: MPA EMEA, January 2026</span><span>#LocalStories</span></div>
+        </div>
+        <div class="cap"><span><b>Quotecard</b></span><span>1:1 · LinkedIn &amp; X</span></div>
+        <p class="attn-note">One number, much bigger and brighter than the rest, pops out first <span class="cite">(Itti et al., 1998)</span>; the sentence underneath repeats the message <span class="cite">(Borkin et al., 2016)</span>.</p>
+      </div>
+
+      <div class="piece m-graph rv">
+        <div class="frame graph" data-attn='[[28,13,170,1],[30,52,120,2],[62,80,150,3],[36,65,90,4]]' data-cols="6">
+          <div class="gt" data-fix="1">Same Europe, <span class="ser">different rules.</span></div>
+          <div class="gs" data-fix="3" data-w=".5">Investment obligations for streaming services, share of national revenue</div>
+          <div class="hb" data-fix="2">
+            <div class="hb-row"><span class="c">Spain</span><div class="hb-track"><div class="hb-fill" data-w="20"></div><span class="hb-val" data-at="20">5%</span></div></div>
+            <div class="hb-row"><span class="c">Germany</span><div class="hb-track"><div class="hb-fill ext" data-w="48"></div><div class="hb-fill de" data-w="32"></div><span class="hb-val" data-at="48">8% (12% tier)</span></div></div>
+            <div class="hb-row"><span class="c">France</span><div class="hb-track"><div class="hb-fill" data-w="100"></div><span class="hb-val" data-at="62" style="color:#fff">20–25%</span></div></div>
+          </div>
+          <div class="axis"><span></span><div><span>0%</span><span>12.5%</span><span>25%</span></div></div>
+          <div class="src">Sources: Baker McKenzie on Germany's MedienInvestVG (2026); People of Internet analysis of national rules (2026). Germany: 8% minimum, exemptions for services investing 12%.</div>
+        </div>
+        <div class="cap"><span><b>Graph</b></span><span>Landscape · factsheet or slide</span></div>
+        <p class="attn-note">The title states the conclusion: titles that carry the message are the most recalled <span class="cite">(Borkin et al., 2016)</span>. Values on the bars add data redundancy.</p>
+      </div>
+
+      <div class="piece m-video rv">
+        <div class="frame video" id="video" data-attn='[[45,40,190,1],[45,62,150,2],[50,93,90,3]]' data-cols="4">
+          <span class="cc-badge">CC</span>
+          <div class="scene on" data-d="3000"><div class="s-lab">Safer Internet Day · 9 Feb</div><div class="s-txt"><span class="w">Every</span> <span class="w">year,</span> <span class="w">digital</span> <span class="w">piracy</span> <span class="w">costs</span> <span class="w">Europe's</span> <span class="w">creative</span> <span class="w">industries</span></div></div>
+          <div class="scene green" data-d="3000"><div class="s-lab">EUIPO</div><div class="s-big">€1bn+</div><div class="s-txt">a year in lost revenue</div></div>
+          <div class="scene" data-d="3500"><div class="s-lab">What is pirated</div><svg class="pie" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#2a2e2c" stroke-width="6"/><circle id="pieArc" cx="21" cy="21" r="15.9" fill="none" stroke="#7272FF" stroke-width="6" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 21 21)"/></svg><div class="s-txt">Almost <span class="ser">half</span> of illegal viewing is TV and live sport</div></div>
+          <div class="scene lime" data-d="3000"><div class="s-lab">The fix is simple</div><div class="s-big" style="font-size:17cqw">Watch <span class="ser">legally.</span></div><div class="s-txt">Support the people who make the stories you love.</div></div>
+          <div class="scene green" data-d="2500"><div class="s-lab">#SaferInternetDay</div><div class="s-txt" style="font-size:9cqw">A safer internet is one where <span class="ser">creators get paid.</span></div></div>
+          <div class="v-ui"><button class="v-btn" id="vbtn" aria-label="Play"><svg width="12" height="12" viewBox="0 0 12 12" id="vicon"></svg></button><div class="v-prog" id="vprog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><span class="v-time" id="vtime">0:00</span></div>
+        </div>
+        <div class="cap"><span><b>Short video</b> · 15s</span><span>9:16 · reels, stories, LinkedIn</span></div>
+        <p class="attn-note">One idea per scene, in the centre of the frame: memorable visuals are recognised with a single central glance <span class="cite">(Borkin et al., 2016)</span>. Captions work with sound off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="block tint" id="attention">
+  <div class="wrap">
+    <div class="grid sec-head rv">
+      <div class="num"><b>04</b>Method</div>
+      <h2 data-hot="1">Before anything goes out, <span class="ser">I check where the eye lands.</span></h2>
+      <p data-hot="2">Every piece on this page is built on a grid and checked with an attention map, following three studies on visual attention (below). Here is the same quotecard as a first draft and as the final version: the message did not change, the design did.</p>
+    </div>
+
+    <div class="grid compare">
+      <div class="cmp rv">
+        <div class="tagline"><span class="pill">Draft</span><span>Attention spread over five elements</span></div>
+        <div class="piece"><div class="frame mini draft" data-attn='[[24,12,150,1],[50,27,170,2],[30,44,120,3],[50,62,160,4],[50,90,130,5]]' data-cols="4" data-always="1">
+          <div class="logo" data-fix="1" data-w=".75"><i></i>Local Stories</div>
+          <div class="h" data-fix="2" data-w=".7">Did you know that MPA members invest in local productions across Europe?</div>
+          <div class="n" data-fix="3" data-w=".6">150+</div>
+          <div class="b" data-fix="4" data-w=".55">This is the number of local-language films and series financed or first released by MPA members in Italy, according to the MPA EMEA report published in January 2026.</div>
+          <div class="row" data-fix="5" data-w=".5"><span>#Film</span><span>#Italy</span><span>#Europe</span><span>#Culture</span></div>
+        </div></div>
+        <p class="why">Logo, question, number and paragraph compete. With many similar peaks, nothing stands out <span class="cite">(Itti et al., 1998)</span> and the eye has no clear place to start.</p>
+      </div>
+      <div class="cmp final rv">
+        <div class="tagline"><span class="pill">Final</span><span>One focal point, one clear path</span></div>
+        <div class="piece"><div class="frame quotecard mini" data-attn='[[28,60,230,1],[42,80,180,2],[22,94,80,3]]' data-cols="4" data-always="1">
+          <div class="top"><span>Italy</span><span>MPA EMEA · 2026</span></div>
+          <div class="k" data-fix="1">150+</div>
+          <div class="t" data-fix="2" data-w=".65">local-language films and series financed or first released by MPA members <span class="ser">in Italy.</span></div>
+          <div class="src" data-fix="3" data-w=".3"><span>Source: MPA EMEA, January 2026</span><span>#LocalStories</span></div>
+        </div></div>
+        <p class="why">The number becomes the headline and the single strongest peak. The sentence repeats it in words <span class="cite">(Borkin et al., 2016)</span>, the source sits quietly at the bottom.</p>
+      </div>
+    </div>
+
+
+    <div class="grid papers">
+      <div class="papers-head rv"><h3>The research behind the map</h3><p>My maps are a simplified, rule-based version of what these studies measured with eye trackers and neural networks. Each rule on this page comes from one of them.</p></div>
+      <div class="paper rv">
+        <span class="venue">IEEE TPAMI · 1998 · Caltech &amp; Johns Hopkins</span>
+        <h4>A Model of Saliency-Based Visual Attention for Rapid Scene Analysis</h4>
+        <span class="auth">Itti, Koch &amp; Niebur</span>
+        <div class="stat"><b>30–70 ms</b><span>for attention to jump from one salient spot to the next</span></div>
+        <p class="find">The eye builds a "saliency map" of what stands out from its surroundings in colour, intensity or orientation, then visits locations in order of decreasing saliency, without going back to the ones already seen.</p>
+        <p class="use"><em>How I use it</em>One element per piece contrasts strongly with everything around it, and the numbers on the map follow the order of decreasing saliency.</p>
+        <a class="doi" href="https://doi.org/10.1109/34.730558">doi.org/10.1109/34.730558 →</a>
+      </div>
+      <div class="paper rv">
+        <span class="venue">IEEE TVCG · 2016 · Harvard &amp; MIT</span>
+        <h4>Beyond Memorability: Visualization Recognition and Recall</h4>
+        <span class="auth">Borkin, Bylinskii et al.</span>
+        <div class="stat"><b>76%</b><span>of titles were fixated when placed at the top, 63% at the bottom</span></div>
+        <p class="find">Eye tracking on 393 real visualizations with 33 people: titles and text attract the most attention and are the most recalled. Repeating the message in words and numbers ("redundancy") improves how well people remember it.</p>
+        <p class="use"><em>How I use it</em>Titles sit at the top and state the conclusion ("Same Europe, different rules"), and every key number is repeated in a sentence.</p>
+        <a class="doi" href="https://doi.org/10.1109/TVCG.2015.2467732">doi.org/10.1109/TVCG.2015.2467732 →</a>
+      </div>
+      <div class="paper rv">
+        <span class="venue">ACM UIST · 2017 · MIT, Harvard &amp; Adobe Research</span>
+        <h4>Learning Visual Importance for Graphic Designs and Data Visualizations</h4>
+        <span class="auth">Bylinskii, Kim, O'Donovan et al.</span>
+        <div class="stat"><b>r = .96</b><span>rank correlation between predicted importance and real eye fixations on chart elements</span></div>
+        <p class="find">Neural networks predict which parts of a design matter most. Titles, labels and larger, more central elements score highest, and moving or enlarging an element changes its importance.</p>
+        <p class="use"><em>How I use it</em>Warmer colours mean more attention, as in their heatmaps, and I adjust size and position until the key message is the warmest spot.</p>
+        <a class="doi" href="https://doi.org/10.1145/3126594.3126653">doi.org/10.1145/3126594.3126653 →</a>
+      </div>
+    </div>
+    <div class="grid method">
+      <div class="mcard rv"><span class="mono">01</span><h3>One focal point</h3><p>Each piece has one thing to remember: a number, a question or a claim. Everything else supports it.</p></div>
+      <div class="mcard rv"><span class="mono">02</span><h3>Size and contrast lead</h3><p>The eye goes to the biggest, most contrasted element first, then to faces and numbers.</p></div>
+      <div class="mcard rv"><span class="mono">03</span><h3>Reading paths</h3><p>Text-heavy posts follow an F pattern, visuals a Z pattern. I place the message where the path slows down.</p></div>
+      <div class="mcard rv"><span class="mono">04</span><h3>A strict grid</h3><p>Columns and an 8-pixel baseline keep every format consistent, from a quotecard to a factsheet.</p></div>
+      <div class="tobii rv">
+        <svg class="eye" viewBox="0 0 64 40" aria-hidden="true"><path d="M2 20 Q32 -6 62 20 Q32 46 2 20Z" fill="none" stroke="#1A1A1F" stroke-width="2"/><g class="pupil"><circle cx="32" cy="20" r="9" fill="#0000FE"/><circle cx="35" cy="17" r="2.5" fill="#fff"/></g></svg>
+        <div><b>These maps are predictions based on the studies above.</b> <span class="muted">The next step is real data: my laptop has a Tobii eye tracker, so I can record where people actually look at a draft and compare it with the prediction.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="block pl" id="policy">
+  <div class="wrap">
+    <div class="grid sec-head rv">
+      <div class="num"><b>05</b>Liaison</div>
+      <h2 data-hot="1">Working with Policy <span class="ser">and Legal teams.</span></h2>
+      <div class="req mono" data-hot="2">"Participate in relevant expert group meetings" · "Work with and liaise with the Legal and Policy Departments"</div>
+    </div>
+    <div class="grid">
+      <p class="big rv" data-hot="3">Until April 2027 I am a student representative for a University of Turin department with more than 4,000 students. <em>Every month I sit at the table with professors, rectors and university committees,</em> and turn what is decided there into clear messages for students. I would love to bring that habit to MPA EMEA, <span class="ser">in English.</span></p>
+      <div class="stats rv" data-hot="4">
+        <div class="stat"><div class="k" data-count="4000" data-suffix="+">0</div><div class="t">students in the department I represent</div></div>
+        <div class="stat"><div class="k">Monthly</div><div class="t">meetings with professors, rectors and committees</div></div>
+        <div class="stat"><div class="k">April</div><div class="t">2027, end of my mandate: ready for February</div></div>
+      </div>
+      <div class="flow rv" id="flow">
+        <svg class="line" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="2" x2="100" y2="2" stroke="#0000FE" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+        <div class="habits">
+          <div class="habit"><div class="node"></div><span class="mono">Before</span><h3>Read the file</h3><p>I prepare every meeting: the topic, the positions in the room, the questions worth asking.</p></div>
+          <div class="habit"><div class="node"></div><span class="mono">During</span><h3>Listen, then ask</h3><p>Experts know the substance. My job is to understand it well enough to explain it.</p></div>
+          <div class="habit"><div class="node"></div><span class="mono">After</span><h3>Translate</h3><p>From technical language to messages people read: a post, a factsheet, a short update.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="wrap grid">
+    <div class="t rv" id="thanks" data-hot="1">Thank you.</div>
+    <p class="rv">I look forward to talking about how I could support the communications team from February 2027.</p>
+    <div class="links rv">
+      <a class="btn solid" data-hot="2" href="https://www.mauroesposito19.com">mauroesposito19.com <span aria-hidden="true">→</span></a>
+      <a class="btn" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="foot"><span>Mauro Esposito · Cultural economist &amp; creative · Prepared for MPA EMEA, December 2026</span><span>Independent application project, not affiliated with or endorsed by the Motion Picture Association.</span></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function bindToggle(id, cls){
+    var b = document.getElementById(id);
+    b.addEventListener('click', function(){
+      var on = document.body.classList.toggle(cls);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  bindToggle('tg-grid','show-grid');
+  bindToggle('tg-attn','show-attn');
+
+  /* typewriter helper */
+  function typeInto(el, text, delay, done){
+    if (reduce){ el.textContent = text; if (done) done(); return; }
+    var i = 0;
+    setTimeout(function step(){
+      el.textContent = text.slice(0, ++i);
+      if (i < text.length) setTimeout(step, text[i-1] === ' ' ? 95 : 40 + Math.random()*60);
+      else if (done) done();
+    }, delay);
+  }
+
+  /* marquee: duplicate content for a seamless loop */
+
+  /* X counter */
+  var xt = '';
+  document.querySelectorAll('.post.x > p').forEach(function(p){ xt += p.textContent.trim() + '\n'; });
+  var n = xt.trim().length;
+  document.getElementById('xcount').textContent = n + ' / 280';
+  document.getElementById('xring').setAttribute('stroke-dashoffset', (50.3*(1 - n/280)).toFixed(1));
+
+  /* grid overlays on frames */
+  document.querySelectorAll('.frame[data-cols]').forEach(function(f){
+    var g = document.createElement('div'); g.className = 'pgrid'; g.setAttribute('aria-hidden','true');
+    var c = parseInt(f.getAttribute('data-cols') || '6', 10);
+    g.style.setProperty('--pc', c);
+    var cols = document.createElement('div'); cols.className = 'cols';
+    for (var k=0;k<c;k++){ cols.appendChild(document.createElement('span')); }
+    g.appendChild(cols); f.appendChild(g);
+  });
+
+  /* ===== attention map: eye-tracking style heatmap ===== */
+  var palette = (function(){
+    var c = document.createElement('canvas'); c.width = 256; c.height = 1;
+    var x = c.getContext('2d'), gr = x.createLinearGradient(0,0,256,0);
+    gr.addColorStop(0,'#0000ff'); gr.addColorStop(.28,'#00c8ff'); gr.addColorStop(.48,'#00e050');
+    gr.addColorStop(.68,'#ffe600'); gr.addColorStop(.84,'#ff7a00'); gr.addColorStop(1,'#ff0000');
+    x.fillStyle = gr; x.fillRect(0,0,256,1);
+    return x.getImageData(0,0,256,1).data;
+  })();
+
+  function lineBoxes(el){
+    var r = document.createRange(); r.selectNodeContents(el);
+    var rects = Array.prototype.filter.call(r.getClientRects(), function(q){ return q.width > 2 && q.height > 4; });
+    var lines = [];
+    rects.sort(function(a,b){ return a.top - b.top || a.left - b.left; });
+    rects.forEach(function(q){
+      var cy = q.top + q.height/2;
+      var L = lines.find(function(l){ return Math.abs(l.cy - cy) < Math.max(6, q.height*.35); });
+      if (L){ L.l = Math.min(L.l, q.left); L.r = Math.max(L.r, q.right); L.h = Math.max(L.h, q.height); }
+      else lines.push({cy:cy, l:q.left, r:q.right, h:q.height});
+    });
+    return lines.sort(function(a,b){ return a.cy - b.cy; });
+  }
+
+  function fixationsFor(el, order, ox, oy){
+    var w = parseFloat(el.getAttribute('data-w')) || Math.max(.3, 1 - (order-1)*.17);
+    var out = [], lines = lineBoxes(el);
+    if (!lines.length){
+      var b = el.getBoundingClientRect();
+      out.push({x:b.left+b.width/2-ox, y:b.top+b.height/2-oy, r:Math.max(30, Math.min(b.width,b.height)*.55), w:w});
+      return out;
+    }
+    var maxF = w < .5 ? 1 : order === 1 ? 4 : order === 2 ? 3 : 2;
+    lines.slice(0,3).forEach(function(L, j){
+      var len = L.r - L.l;
+      var r = Math.max(26, Math.min(170, L.h*1.3));
+      var lw = [1,.7,.5][j];
+      var start = Math.min(len*.5, Math.max(L.h*.9, len*.1));
+      out.push({x:L.l + start - ox, y:L.cy - oy, r:r, w:w*lw});
+      if (j === 0 && len > 260) out.push({x:L.l + len*.62 - ox, y:L.cy - oy, r:r*.9, w:w*.6});
+    });
+    out = out.slice(0, maxF);
+    return out;
+  }
+
+  function percentFixations(f, ox, oy){
+    var b = f.getBoundingClientRect(), pts = JSON.parse(f.getAttribute('data-attn') || '[]');
+    return pts.map(function(p){ return {x:b.left + b.width*p[0]/100 - ox, y:b.top + b.height*p[1]/100 - oy, r:p[2]*b.width/1000 + 20, w:Math.max(.3, 1-(p[3]-1)*.18)}; });
+  }
+
+  function paint(layer, W, H, groups){
+    layer.innerHTML = '';
+    layer.style.width = W+'px'; layer.style.height = H+'px';
+    var sc = Math.max(.35, Math.min(.7, Math.sqrt(2400000 / (W*H))));
+    if (W*H < 600000) sc = 1;
+    var cv = document.createElement('canvas'); cv.width = Math.ceil(W*sc); cv.height = Math.ceil(H*sc);
+    var ctx = cv.getContext('2d');
+    groups.forEach(function(gp){ gp.forEach(function(f){
+      var x=f.x*sc, y=f.y*sc, r=f.r*sc;
+      var gr = ctx.createRadialGradient(x,y,0,x,y,r);
+      var a = Math.min(.9, .3 + f.w*.62);
+      gr.addColorStop(0,'rgba(255,72,0,'+a+')'); gr.addColorStop(.38,'rgba(255,140,0,'+(a*.55)+')'); gr.addColorStop(.7,'rgba(255,200,0,'+(a*.18)+')'); gr.addColorStop(1,'rgba(255,220,0,0)');
+      ctx.fillStyle = gr; ctx.fillRect(x-r,y-r,2*r,2*r);
+    }); });
+    layer.appendChild(cv);
+    var NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('width',W); svg.setAttribute('height',H);
+    layer.appendChild(svg);
+    groups.forEach(function(gp){
+      if (gp.length > 1){
+        var pl=document.createElementNS(NS,'polyline');
+        pl.setAttribute('points', gp.map(function(f){return f.x.toFixed(1)+','+f.y.toFixed(1);}).join(' '));
+        pl.setAttribute('fill','none'); pl.setAttribute('stroke','#1A1A1F'); pl.setAttribute('stroke-width','1.5'); pl.setAttribute('stroke-opacity','.85');
+        svg.appendChild(pl);
+      }
+      gp.forEach(function(f, n){
+        var m=document.createElement('div'); m.className='fxm';
+        m.style.cssText='left:'+f.x+'px;top:'+f.y+'px';
+        m.textContent = n+1; layer.appendChild(m);
+      });
+    });
+  }
+
+  function groupFrom(container, sel, attr, ox, oy){
+    var els = Array.prototype.slice.call(container.querySelectorAll(sel)).filter(function(e){ return e.offsetParent !== null; });
+    els.sort(function(a,b){ return a.getAttribute(attr) - b.getAttribute(attr); });
+    var gp = [];
+    els.forEach(function(e){ gp = gp.concat(fixationsFor(e, +e.getAttribute(attr), ox, oy)); });
+    return gp;
+  }
+
+  var gLayer = document.createElement('div'); gLayer.className = 'alayer global'; gLayer.setAttribute('aria-hidden','true');
+  document.body.appendChild(gLayer);
+  function renderGlobal(){
+    var ox = -window.scrollX, oy = -window.scrollY;
+    var groups = [];
+    document.querySelectorAll('main > section').forEach(function(sec){
+      var gp = groupFrom(sec, '[data-hot]', 'data-hot', ox, oy);
+      if (gp.length) groups.push(gp);
+    });
+    document.querySelectorAll('.frame[data-cols]:not([data-always])').forEach(function(f){
+      var gp = f.querySelector('[data-fix]') ? groupFrom(f, '[data-fix]', 'data-fix', ox, oy) : percentFixations(f, ox, oy);
+      if (gp.length) groups.push(gp);
+    });
+    paint(gLayer, document.documentElement.scrollWidth, document.documentElement.scrollHeight, groups);
+  }
+  function renderAlways(){
+    document.querySelectorAll('.frame[data-always]').forEach(function(f){
+      var L = f.querySelector('.alayer');
+      if (!L){ L = document.createElement('div'); L.className = 'alayer always'; L.setAttribute('aria-hidden','true'); f.appendChild(L); }
+      var b = f.getBoundingClientRect();
+      paint(L, f.offsetWidth, f.offsetHeight, [groupFrom(f, '[data-fix]', 'data-fix', b.left, b.top)]);
+    });
+  }
+  var attnBtn = document.getElementById('tg-attn');
+  attnBtn.addEventListener('click', function(){
+    if (document.body.classList.contains('show-attn')){
+      document.querySelectorAll('[data-count]').forEach(function(n){ n.textContent = parseInt(n.getAttribute('data-count'),10).toLocaleString('en-US') + (n.getAttribute('data-suffix')||''); });
+      requestAnimationFrame(function(){ requestAnimationFrame(renderGlobal); });
+      setTimeout(renderGlobal, 600);
+    }
+  });
+  var rt, ro;
+  if (window.ResizeObserver){ ro = new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(function(){ renderAlways(); if (document.body.classList.contains('show-attn')) renderGlobal(); }, 180); }); ro.observe(document.querySelector('main')); }
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ renderAlways(); if (document.body.classList.contains('show-attn')) renderGlobal(); }, 200); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ setTimeout(renderAlways, 300); });
+
+  /* gantt */
+  var Y = 2027, start = new Date(Y,0,1), end = new Date(Y,9,1), span = end - start;
+  function pos(d){ return Math.max(0, Math.min(100, (d - start) / span * 100)); }
+  function D(m,d){ return new Date(Y,m-1,d); }
+  var rows = [
+    {l:'My internship', s:'Starts February, six months', a:D(2,1), b:D(7,31), t:'ctx'},
+    {l:'Week of Belgian Music', s:'Early February · to confirm', a:D(2,1), b:D(2,7), t:'tbc'},
+    {l:'Safer Internet Day', s:'9 February', a:D(2,9), b:D(2,9), t:'point'},
+    {l:'Berlinale', s:'10–21 February', a:D(2,10), b:D(2,21)},
+    {l:'Series Mania, Lille', s:'19–26 March', a:D(3,19), b:D(3,26)},
+    {l:'LUX Audience Award', s:'April · to confirm', a:D(4,5), b:D(4,25), t:'tbc'},
+    {l:'World IP Day', s:'26 April', a:D(4,26), b:D(4,26), t:'point'},
+    {l:'Cannes', s:'11–22 May', a:D(5,11), b:D(5,22)},
+    {l:'World Music Day', s:'21 June · Brussels: several days', a:D(6,14), b:D(6,21), t:'pick'},
+    {l:'Venice Film Festival', s:'Late Aug – early Sep · to confirm', a:D(8,26), b:D(9,6), t:'tbc'}
+  ];
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'];
+  var g = document.getElementById('gantt');
+  var html = '<div class="g-lines">';
+  for (var m=0;m<=9;m++){ html += '<i style="left:'+pos(new Date(Y,m,1))+'%"></i>'; }
+  html += '</div><div class="g-row g-head"><div class="g-l">2027</div><div class="g-t">';
+  months.forEach(function(mn,ix){ html += '<span style="left:'+pos(new Date(Y,ix,1))+'%">'+mn+'</span>'; });
+  html += '</div></div>';
+  rows.forEach(function(r, ix){
+    var l = pos(r.a), w = Math.max(pos(r.b) - l, 0.6);
+    var cls = 'g-bar' + (r.t ? ' '+r.t : '');
+    var style = r.t === 'point' ? 'left:calc('+l+'% - 6px)' : 'left:'+l+'%;width:'+w+'%';
+    html += '<div class="g-row"><div class="g-l">'+r.l+'<small>'+r.s+'</small></div><div class="g-t"><span class="'+cls+'" style="'+style+';transition-delay:'+(ix*80)+'ms" title="'+r.l+' · '+r.s+'"></span></div></div>';
+  });
+  g.innerHTML = html;
+  var pl0 = pos(D(6,14)), pw = pos(D(6,22)) - pl0;
+  var pick = document.createElement('div'); pick.className = 'g-pick';
+  pick.style.left = 'calc(220px + (100% - 220px) * '+(pl0/100)+')';
+  pick.style.width = 'calc((100% - 220px) * '+(pw/100)+')';
+  pick.innerHTML = '<b>Chosen · 14–21 Jun</b>';
+  g.appendChild(pick);
+
+  /* counters */
+  function countUp(node){
+    var to = parseInt(node.getAttribute('data-count'),10), suf = node.getAttribute('data-suffix')||'';
+    if (reduce){ node.textContent = to.toLocaleString('en-US') + suf; return; }
+    var t0 = null, dur = 1500;
+    requestAnimationFrame(function tick(t){
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      node.textContent = Math.round(to * e).toLocaleString('en-US') + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    });
+  }
+  function fillBars(root){
+    root.querySelectorAll('.hb-fill').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+    root.querySelectorAll('.hb-val').forEach(function(v){ v.style.left = v.getAttribute('data-at') + '%'; });
+  }
+
+  /* reveal */
+  var thanksDone = false;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var t = en.target;
+      t.classList.add('in');
+      t.querySelectorAll('[data-count]').forEach(countUp);
+      if (t.querySelector('.hb')) fillBars(t);
+      if (t.classList.contains('gantt-wrap')) g.classList.add('in');
+      io.unobserve(t);
+    });
+  }, {threshold: .16});
+  document.querySelectorAll('.rv').forEach(function(nd){ io.observe(nd); });
+
+  /* progress, nav border, side nav */
+  var prog = document.getElementById('progress'), nav = document.getElementById('nav');
+  var secs = ['posts','timing','materials','attention','policy'].map(function(id){ return document.getElementById(id); });
+  var links = document.querySelectorAll('#side a');
+  function onScroll(){
+    var h = document.documentElement;
+    var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    prog.style.transform = 'scaleX('+p+')';
+    nav.classList.toggle('scrolled', h.scrollTop > 10);
+    var mid = window.innerHeight * .4, act = -1;
+    secs.forEach(function(s, i){ var r = s.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) act = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === act); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* short video */
+  var v = document.getElementById('video');
+  var scenes = v.querySelectorAll('.scene');
+  var bars = v.querySelectorAll('.v-prog b');
+  var btn = document.getElementById('vbtn'), icon = document.getElementById('vicon'), timeEl = document.getElementById('vtime');
+  var durs = Array.prototype.map.call(scenes, function(s){ return parseInt(s.getAttribute('data-d'),10); });
+  var cur = 0, elapsed = 0, playing = false, last = null;
+  var pieArc = document.getElementById('pieArc');
+  function show(ix){
+    scenes.forEach(function(s,k){ s.classList.toggle('on', k===ix); });
+    scenes[ix].querySelectorAll('.w').forEach(function(w,k){ w.style.transitionDelay = (k*90)+'ms'; });
+    pieArc.style.strokeDashoffset = ix === 2 ? '53' : '100';
+  }
+  function setIcon(){
+    icon.innerHTML = playing ? '<rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/>' : '<path d="M3 1 L11 6 L3 11Z" fill="currentColor"/>';
+    btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+  function frame(t){
+    if (!playing){ last = null; return; }
+    if (last === null) last = t;
+    elapsed += t - last; last = t;
+    var acc = 0, ix = 0;
+    while (ix < durs.length && elapsed >= acc + durs[ix]) { acc += durs[ix]; ix++; }
+    if (ix >= durs.length){ elapsed = 0; ix = 0; acc = 0; }
+    if (ix !== cur){ cur = ix; show(cur); }
+    bars.forEach(function(b,k){ b.style.transform = 'scaleX(' + (k < cur ? 1 : k === cur ? (elapsed - acc)/durs[k] : 0) + ')'; });
+    var s = Math.floor(elapsed/1000);
+    timeEl.textContent = '0:' + (s<10?'0':'') + s;
+    requestAnimationFrame(frame);
+  }
+  function play(){ if (playing) return; playing = true; setIcon(); requestAnimationFrame(frame); }
+  function pause(){ playing = false; setIcon(); }
+  btn.addEventListener('click', function(){ playing ? pause() : play(); });
+  show(0); setIcon();
+  new IntersectionObserver(function(en){
+    en.forEach(function(e){ if (e.isIntersecting && !reduce) play(); else if (!e.isIntersecting) pause(); });
+  }, {threshold:.5}).observe(v);
+})();
+</script>
+</body>
+</html>
