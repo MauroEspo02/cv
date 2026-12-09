@@ -39,9 +39,7 @@ svg{display:block}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--green);transform-origin:left;transform:scaleX(0);z-index:60}
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.brand{font-family:var(--type);font-size:19px;text-decoration:none;white-space:nowrap}
-.brand small{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-left:10px;letter-spacing:.06em;text-transform:uppercase}
+.nav .wrap{display:flex;align-items:center;justify-content:flex-end;height:60px;gap:16px}
 .toggles{display:flex;gap:8px}
 .tg{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .2s}
 .tg:hover{transform:translateY(-1px)}
@@ -166,6 +164,37 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
 .tmap .tag{position:absolute;left:6%;top:9%;font-family:var(--mono);font-size:max(9px,1.9cqw);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 
 /* gantt */
+/* google trends */
+.trends{row-gap:24px;margin-top:72px}
+.trends .papers-head{grid-column:1/-1}
+.tr-line{grid-column:1/8}
+.tr-bars{grid-column:8/-1}
+.tr{padding:24px 24px 20px}
+.tr .top{display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.tr h4{font-size:clamp(20px,6cqw,28px);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:12px 0 16px;max-width:18em}
+.tr .src{font-size:11.5px;color:var(--ink-3);margin-top:14px;line-height:1.45}
+.tr-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:10px}
+.tr-key i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px;background:var(--green)}
+.tr-key i.b{background:#ff5c00}.tr-key i.c{background:#B9B9C6}
+#trline{width:100%;height:auto;overflow:visible}
+#trline .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s var(--ease)}
+.tr-line.in #trline .ln{stroke-dashoffset:0}
+#trline text{font-family:var(--sans);font-size:11px;fill:var(--ink-3)}
+#trline .pk{font-weight:800;fill:var(--green);font-size:12px}
+.tb-row{display:grid;grid-template-columns:34px 1fr;gap:5px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tb-row:first-of-type{border-top:0}
+.tb-row .cc{font-size:12px;font-weight:800;letter-spacing:.1em;grid-row:span 3}
+.tb{display:grid;grid-template-columns:1fr 26px minmax(0,124px);gap:8px;align-items:center;font-size:11px;color:var(--ink-3);white-space:nowrap}
+.tb span{overflow:hidden;text-overflow:ellipsis}
+.tb i{display:block;height:7px;border-radius:4px;background:var(--green);width:0;transition:width 1s var(--ease)}
+.tb i.b{background:#ff5c00}.tb i.c{background:#B9B9C6}
+.tb b{font-weight:700;color:var(--ink);text-align:right}
+.tr-bars.in .tb i{width:calc(var(--v) * 1%)}
+@container (max-width:460px){#trline text{font-size:20px}#trline .pk{font-size:21px}#trline .ln{stroke-width:3}}
+.tr-use{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline;border-top:1px solid var(--ink);padding-top:16px;font-size:15px}
+.tr-use b{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.tr-use code{font-family:inherit;font-weight:700;background:var(--green-2);color:var(--green);padding:1px 6px;border-radius:4px}
+@media (max-width:960px){.tr-line,.tr-bars{grid-column:1/-1}.tr-use{grid-template-columns:1fr}}
 .gantt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);scrollbar-width:thin}
 .gantt{min-width:780px;position:relative}
 .g-row{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--line);min-height:46px;align-items:center;transition:background .2s}
@@ -200,6 +229,7 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
 .opt:hover{transform:translateY(-3px)}
 .opt.win{border-color:var(--green);background:var(--green-2)}
 .opt h3{font-size:22px;letter-spacing:-.02em;margin:6px 0 16px}
+.opt h3 .aka{display:block;font-size:13px;font-weight:600;letter-spacing:0;color:var(--ink-3);margin-top:2px}
 .opt dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}
 .opt dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);padding-top:2px}
 .meter{display:inline-flex;gap:3px;vertical-align:middle;margin-right:8px}
@@ -353,7 +383,7 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
 
 
 /* labels in the style of mauroesposito19.com */
-.brand small,.side a,.card-note,.index .req,.tip b,.sec-head .num,.cap,.post .plat,.g-head,.g-pick b,.g-legend,.swipe,.opt dt,.verdict,.plan li b,.fs-top,.quotecard .top,.cmp .tagline .pill,.fs-c .cc{font-weight:700;letter-spacing:.14em}
+.side a,.card-note,.index .req,.tip b,.sec-head .num,.cap,.post .plat,.g-head,.g-pick b,.g-legend,.swipe,.opt dt,.verdict,.plan li b,.fs-top,.quotecard .top,.cmp .tagline .pill,.fs-c .cc{font-weight:700;letter-spacing:.14em}
 .cap b{font-weight:800}
 /* post media from the paper */
 .pm{position:relative;padding:7% 7% 6%;color:#fff;background:var(--green)}
@@ -436,7 +466,6 @@ body.show-attn .alegend{opacity:1;transform:none}
 }
 @media (max-width:600px){
   body{font-size:16px}
-  .brand small{display:none}
   .tg{padding:6px 10px}
   .tg .lbl-long{display:none}
   .mcard{grid-column:1/-1}
@@ -468,7 +497,6 @@ body.show-attn .alegend{opacity:1;transform:none}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#top" class="brand">Mauro Esposito<small>for MPA EMEA</small></a>
     <div class="toggles">
       <button class="tg" id="tg-grid" aria-pressed="false"><span class="dot"></span>Grid</button>
       <button class="tg" id="tg-attn" aria-pressed="false"><span class="dot"></span><span class="lbl-long">Attention&nbsp;</span>map</button>
@@ -526,13 +554,13 @@ body.show-attn .alegend{opacity:1;transform:none}
           <p data-fix="3">Streaming didn't end music piracy: 29% of listeners still used illegal channels in 2023, 43% among 16–24 year olds.</p>
           <p>My research says the best fix isn't a bigger stick. It's a legal experience people feel is theirs.</p>
           <div class="media"><div class="pm">
-            <div class="tag">World Music Day · 21 June</div>
+            <div class="tag">Fête de la musique · 21 June</div>
             <div class="k" data-count="29" data-suffix="%" data-fix="1">0</div>
             <div class="t" data-fix="2">of listeners still used illegal or unauthorised channels in 2023</div>
             <div class="sub" data-fix="4"><b>43%</b><span>among listeners aged 16 to 24</span></div>
             <div class="src">Source: IFPI, Engaging with Music 2023</div>
           </div></div>
-          <p class="tags" data-fix="6">#WorldMusicDay #MusicPiracy</p>
+          <p class="tags" data-fix="6">#FeteDeLaMusique #WorldMusicDay #MusicPiracy</p>
           <div class="bar"><span>Reply</span><span>Repost</span><span>Like</span><span>Share</span></div>
         </div>
         <div class="chars"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#E6E6EC" stroke-width="2.5"/><circle id="xring" cx="10" cy="10" r="8" fill="none" stroke="#0000FE" stroke-width="2.5" stroke-dasharray="50.3" stroke-dashoffset="50.3" transform="rotate(-90 10 10)"/></svg><span id="xcount"></span></div>
@@ -558,8 +586,8 @@ body.show-attn .alegend{opacity:1;transform:none}
             <div class="lab3"><span>Low</span><span>Moderate</span><span>High</span></div>
             <div class="src" style="color:var(--ink-2);opacity:1">Propensity to pirate (1–7) by functionality of the legal service. Sinha &amp; Mandel (2008)</div>
           </div></div>
-          <p>On World Music Day: what keeps you on your music app?</p>
-          <p class="tags">#WorldMusicDay #BehaviouralEconomics #MusicIndustry</p>
+          <p>On Fête de la musique: what keeps you on your music app?</p>
+          <p class="tags">#FeteDeLaMusique #WorldMusicDay #BehaviouralEconomics</p>
           <div class="bar"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>
         </div>
         <div class="cap"><span><b>LinkedIn post</b> · mock-up</span><span>Hook · 3 findings · question</span></div>
@@ -595,7 +623,7 @@ body.show-attn .alegend{opacity:1;transform:none}
       </div>
       <div class="opt win rv">
         <span class="mono muted">Option B</span>
-        <h3>World Music Day</h3>
+        <h3>Fête de la musique <span class="aka">World Music Day</span></h3>
         <dl>
           <dt>When</dt><dd>Monday 21 June 2027</dd>
           <dt>Fit</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></span>All music, everywhere: the right day to ask what keeps people on legal services</dd>
@@ -613,6 +641,33 @@ body.show-attn .alegend{opacity:1;transform:none}
         </ol>
         <p class="fine">Timing rules of thumb, to be checked against the account's own analytics.</p>
       </div>
+    </div>
+
+    <div class="grid trends">
+      <div class="papers-head rv"><h3>Checked on Google Trends</h3><p>Before choosing the day and the words, I looked at what people in Europe actually search. Data: Google Trends, 0–100 index within each country, accessed 9 December 2026.</p></div>
+      <div class="piece tr-line rv">
+        <div class="frame tr" data-cols="6" data-attn='[[30,18,160,1],[50,58,190,2],[40,92,80,3]]'>
+          <div class="top"><span>Belgium · 2022–2026</span><span>Weekly searches</span></div>
+          <h4 data-fix="1">In Belgium, <span class="ser">June wins every year.</span></h4>
+          <div class="tr-key"><span><i></i>Fête de la musique</span><span><i class="b"></i>Week van de Belgische Muziek</span></div>
+          <svg id="trline" viewBox="0 0 600 200" role="img" aria-label="Weekly Google searches in Belgium, 2022 to 2026: Fête de la musique peaks every June between 52 and 100; Week van de Belgische Muziek never goes above 13." data-fix="2"></svg>
+          <p class="src" data-fix="3" data-w=".4">The February option peaks at 13 at most. The June one reaches 52 to 100 every year, in the week of 21 June. Google Trends, Belgium, past 5 years.</p>
+        </div>
+        <div class="cap"><span><b>Timing check</b> · Google Trends</span><span>Option B confirmed</span></div>
+        <p class="attn-note">The title gives the conclusion, so the five peaks only confirm it <span class="cite">(Borkin et al., 2016)</span>.</p>
+      </div>
+      <div class="piece tr-bars rv">
+        <div class="frame tr" data-cols="4" data-attn='[[35,15,160,1],[30,50,190,2],[40,92,80,3]]'>
+          <div class="top"><span>6 countries · last 12 months</span><span>Peak week</span></div>
+          <h4 data-fix="1">Europe searches the French name, <span class="ser">not the English one.</span></h4>
+          <div class="tr-key"><span><i></i>Fête de la musique</span><span><i class="b"></i>Local name</span><span><i class="c"></i>World Music Day</span></div>
+          <div data-fix="2"><div class="tb-row"><span class="cc">BE</span><div class="tb"><i class="" style="--v:100;transition-delay:0.00s"></i><b>100</b><span>Fête de la musique</span></div><div class="tb"><i class="c" style="--v:0;transition-delay:0.00s"></i><b>0</b><span>World Music Day</span></div></div><div class="tb-row"><span class="cc">FR</span><div class="tb"><i class="" style="--v:100;transition-delay:0.10s"></i><b>100</b><span>Fête de la musique</span></div><div class="tb"><i class="c" style="--v:0;transition-delay:0.10s"></i><b>0</b><span>World Music Day</span></div></div><div class="tb-row"><span class="cc">DE</span><div class="tb"><i class="" style="--v:100;transition-delay:0.20s"></i><b>100</b><span>Fête de la musique</span></div><div class="tb"><i class="c" style="--v:19;transition-delay:0.20s"></i><b>19</b><span>World Music Day</span></div></div><div class="tb-row"><span class="cc">NL</span><div class="tb"><i class="" style="--v:100;transition-delay:0.30s"></i><b>100</b><span>Fête de la musique</span></div><div class="tb"><i class="c" style="--v:25;transition-delay:0.30s"></i><b>25</b><span>World Music Day</span></div></div><div class="tb-row"><span class="cc">ES</span><div class="tb"><i class="" style="--v:100;transition-delay:0.40s"></i><b>100</b><span>Fête de la musique</span></div><div class="tb"><i class="b" style="--v:29;transition-delay:0.40s"></i><b>29</b><span>Día de la Música</span></div><div class="tb"><i class="c" style="--v:14;transition-delay:0.40s"></i><b>14</b><span>World Music Day</span></div></div><div class="tb-row"><span class="cc">IT</span><div class="tb"><i class="b" style="--v:100;transition-delay:0.50s"></i><b>100</b><span>Festa della musica</span></div><div class="tb"><i class="" style="--v:34;transition-delay:0.50s"></i><b>34</b><span>Fête de la musique</span></div><div class="tb"><i class="c" style="--v:5;transition-delay:0.50s"></i><b>5</b><span>World Music Day</span></div></div></div>
+          <p class="src" data-fix="3" data-w=".4">Peak weekly interest of each name, compared within each country. Google Trends, last 12 months.</p>
+        </div>
+        <div class="cap"><span><b>Word check</b> · Google Trends</span><span>Hashtags chosen</span></div>
+        <p class="attn-note">One colour for the winning word, grey for the rest: the eye goes to the contrast <span class="cite">(Itti et al., 1998)</span>.</p>
+      </div>
+      <div class="tr-use rv"><b>How I use it</b><span>The posts go out in the week of 21 June and lead with <code>#FeteDeLaMusique</code>, the name people search in five of the six countries, with <code>#WorldMusicDay</code> as the English backup. In Italy the copy would say "Festa della musica".</span></div>
     </div>
   </div>
 </section>
@@ -835,6 +890,30 @@ body.show-attn .alegend{opacity:1;transform:none}
   }
 
   /* marquee: duplicate content for a seamless loop */
+
+
+  /* google trends line (real weekly data, Belgium, 5 Dec 2021 – 6 Dec 2026) */
+  (function(){
+    var svg = document.getElementById('trline'); if (!svg) return;
+    var N = 263, t0 = Date.UTC(2021,11,5);
+    function idx(d){ var p=d.split('-'); return Math.round((Date.UTC(+p[0],+p[1]-1,+p[2]) - t0)/6048e5); }
+    var fete = {'2022-05-15':5,'2022-05-22':6,'2022-05-29':6,'2022-06-05':9,'2022-06-12':52,'2022-06-19':33,'2022-07-10':5,
+      '2023-05-21':6,'2023-05-28':4,'2023-06-04':6,'2023-06-11':16,'2023-06-18':75,'2023-06-25':11,
+      '2024-05-26':4,'2024-06-02':7,'2024-06-09':11,'2024-06-16':74,'2024-06-23':11,'2024-09-08':4,
+      '2025-02-02':4,'2025-04-27':5,'2025-05-11':5,'2025-05-18':7,'2025-05-25':6,'2025-06-01':9,'2025-06-08':13,'2025-06-15':100,'2025-06-22':21,'2025-09-14':4,
+      '2026-03-29':4,'2026-04-19':4,'2026-05-03':4,'2026-05-17':6,'2026-05-24':4,'2026-05-31':10,'2026-06-07':15,'2026-06-14':83,'2026-06-21':55,'2026-06-28':4,'2026-11-29':1};
+    var week = {'2022-01-30':13,'2023-01-22':4,'2023-01-29':8,'2024-01-21':7,'2024-05-12':4,'2025-01-26':7,'2026-01-04':4,'2026-02-01':5};
+    function arr(o){ var a=[]; for(var i=0;i<N;i++) a.push(0); Object.keys(o).forEach(function(k){ a[idx(k)] = o[k]; }); return a; }
+    var A = arr(fete), B = arr(week);
+    var L=28, R=592, T=18, Bt=172, ns='http://www.w3.org/2000/svg';
+    function X(i){ return L + (R-L)*i/(N-1); } function Y(v){ return Bt - (Bt-T)*v/100; }
+    function el(n,a,txt){ var e=document.createElementNS(ns,n); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; svg.appendChild(e); return e; }
+    [0,50,100].forEach(function(v){ el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:v?'#E6E6EC':'#1A1A1F','stroke-width':v?1:1.2}); el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},v); });
+    ['2022','2023','2024','2025','2026'].forEach(function(y){ var i=idx(y+'-01-02'); el('line',{x1:X(i),x2:X(i),y1:Bt,y2:Bt+5,stroke:'#1A1A1F'}); el('text',{x:X(i)+4,y:Bt+18},y); });
+    function line(a,col){ var d=a.map(function(v,i){ return (i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1); }).join(''); var p=el('path',{d:d,stroke:col,'class':'ln'}); var len=p.getTotalLength?Math.ceil(p.getTotalLength()):3000; p.style.setProperty('--len',len); }
+    line(B,'#ff5c00'); line(A,'#0000FE');
+    ['2022-06-12','2023-06-18','2024-06-16','2025-06-15','2026-06-14'].forEach(function(k){ var i=idx(k); el('text',{x:X(i),y:Y(fete[k])-6,'text-anchor':'middle','class':'pk'},fete[k]); });
+  })();
 
   /* X counter */
   var xt = '';
