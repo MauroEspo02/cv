@@ -1007,8 +1007,15 @@ body.show-attn .alegend{opacity:1;transform:none}
   })();
 
   function lineBoxes(el){
-    var r = document.createRange(); r.selectNodeContents(el);
-    var rects = Array.prototype.filter.call(r.getClientRects(), function(q){ return q.width > 2 && q.height > 4; });
+    /* measure only real characters: whitespace nodes and trailing spaces can create
+       empty line boxes that reach the right edge of the block */
+    var rects = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())){
+      var t = n.nodeValue, a = t.search(/\S/); if (a < 0) continue;
+      var b = t.length - t.split('').reverse().join('').search(/\S/);
+      var r = document.createRange(); r.setStart(n, a); r.setEnd(n, b);
+      Array.prototype.forEach.call(r.getClientRects(), function(q){ if (q.width > 2 && q.height > 4) rects.push(q); });
+    }
     var lines = [];
     rects.sort(function(a,b){ return a.top - b.top || a.left - b.left; });
     rects.forEach(function(q){
@@ -1022,7 +1029,7 @@ body.show-attn .alegend{opacity:1;transform:none}
 
   function fixationsFor(el, order, ox, oy){
     var w = parseFloat(el.getAttribute('data-w')) || Math.max(.3, 1 - (order-1)*.17);
-    var out = [], lines = lineBoxes(el);
+    var out = [], lines = (el instanceof SVGElement) ? [] : lineBoxes(el); /* charts: one blob on the whole graphic */
     if (!lines.length){
       var b = el.getBoundingClientRect();
       out.push({x:b.left+b.width/2-ox, y:b.top+b.height/2-oy, r:Math.max(30, Math.min(b.width,b.height)*.55), w:w});
