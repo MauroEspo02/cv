@@ -65,9 +65,6 @@ body.show-grid .page-grid{opacity:1}
 
 /* hero */
 .hero{padding:clamp(48px,8vw,112px) 0 clamp(40px,6vw,80px);position:relative;border-bottom:1px solid var(--line)}
-.hero .label{grid-column:1/-1;margin-bottom:clamp(24px,4vw,40px);color:var(--ink-2);display:flex;align-items:center;gap:10px}
-.hero .label .live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(0,0,254,.5);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(0,0,254,0)}100%{box-shadow:0 0 0 0 rgba(0,0,254,0)}}
 .hero h1{grid-column:1/11;font-size:clamp(44px,6.3vw,90px);line-height:.94;letter-spacing:-.04em;font-weight:800;align-self:center}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .hero h1 .ln>span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
@@ -656,7 +653,6 @@ body.show-attn .alegend{opacity:1;transform:none}
 
 <section class="hero">
   <div class="wrap grid">
-    <div class="label mono"><span class="live"></span>Communications Internship · MPA EMEA · Brussels · February 2027</div>
     <h1 data-hot="1">
       <span class="ln"><span>MPA EMEA,</span></span>
       <span class="ln"><span>a small example</span></span>
