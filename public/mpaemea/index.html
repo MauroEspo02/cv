@@ -298,6 +298,9 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
 .fs-c{border:1px solid var(--line);border-radius:10px;padding:10% 8%;text-align:center}
 .fs-c .cc{font-family:var(--mono);font-size:max(9px,1.8cqw);color:var(--ink-3);letter-spacing:.08em}
 .fs-c .v{font-size:6.4cqw;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.fs-countries .fs-c{padding:10% 4%}
+.fs-countries .fs-c .v{font-size:4.7cqw;white-space:nowrap}
+.fs-c .ds{font-size:max(8.5px,1.75cqw);line-height:1.25;color:var(--ink-3);margin-top:4px}
 .fs-c .bars{display:flex;gap:2px;justify-content:center;margin-top:8px;height:22px;align-items:flex-end}
 .fs-c .bars i{width:4px;background:var(--green);border-radius:1px;transform-origin:bottom;transform:scaleY(0);transition:transform .6s var(--ease)}
 .in .fs-c .bars i{transform:none}
@@ -311,6 +314,8 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
 .quotecard .k{font-size:31cqw;white-space:nowrap;font-weight:800;letter-spacing:-.065em;line-height:.85;margin-top:auto;color:var(--lime)}
 .quotecard .t{font-size:max(16px,6cqw);line-height:1.18;letter-spacing:-.015em;font-weight:500;margin-top:6%}
 .quotecard .t .ser{color:var(--lime)}
+.qc-quote .k{font-size:44cqw;line-height:.55;margin-top:auto;font-family:Georgia,serif;letter-spacing:0}
+.qc-quote .t{font-size:max(18px,7.4cqw);font-weight:700;letter-spacing:-.025em;line-height:1.12}
 .quotecard .src{margin-top:7%;padding-top:5%;border-top:1px solid rgba(255,255,255,.3);font-size:max(10px,2.7cqw);opacity:.75;display:flex;justify-content:space-between;gap:10px}
 
 .graph{aspect-ratio:1.65/1;padding:6% 7%;display:flex;flex-direction:column}
@@ -328,6 +333,20 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
 .in .hb-val{opacity:1}
 .graph .axis{display:grid;grid-template-columns:76px 1fr;gap:12px;margin-top:3%}
 .graph .axis div{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.graph .lcw{flex:1;display:flex;align-items:center;margin-top:3%}
+.graph .lc{width:100%;height:auto;overflow:visible}
+.graph .lc .g{stroke:var(--line);stroke-width:1}
+.graph .lc .g0{stroke:var(--ink);stroke-width:1.2}
+.graph .lc .ax{font-family:var(--sans);font-size:12px;fill:var(--ink-3)}
+.graph .lc .ln{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease)}
+.graph .lc .ln.eu{stroke:var(--green)}
+.graph .lc .ln.it{stroke:#B9B9C6;stroke-width:2;transition-delay:.3s}
+.in .graph .lc .ln{stroke-dashoffset:0}
+.graph .lc .dot{fill:var(--green);opacity:0;transition:opacity .3s 1.7s}
+.in .graph .lc .dot{opacity:1}
+.graph .lc .lb{font-family:var(--sans);font-size:13px;font-weight:700}
+.graph .lc .lb.eu{fill:var(--green)}.graph .lc .lb.it{fill:#8a8a99}
+@container (max-width:460px){.graph .lc .ax{font-size:20px}.graph .lc .lb{font-size:21px}}
 .graph .src{margin-top:4%;font-size:max(9.5px,1.75cqw);color:var(--ink-3)}
 
 .video{aspect-ratio:9/16;max-height:660px;margin:0 auto;background:#0B0B12;color:#fff;position:relative;overflow:hidden}
@@ -824,8 +843,8 @@ body.show-attn .alegend{opacity:1;transform:none}
         <h3>Week of 14–21 June</h3>
         <ol>
           <li><b>Thu 17</b><span>LinkedIn post in the morning: the long version, while people plan their weekend.</span></li>
-          <li><b>Mon 21</b><span>X post on the day, with the question to start replies.</span></li>
-          <li><b>Tue 22</b><span>Reply to comments and share the best answers as a quotecard.</span></li>
+          <li><b>Mon 21</b><span>On the day: the chart as a carousel on LinkedIn, with the question to start the comments.</span></li>
+          <li><b>Tue 22</b><span>Reply to comments, share the best answer as a quotecard, note the results in the weekly update.</span></li>
         </ol>
         <p class="fine">Timing rules of thumb, to be checked against the account's own analytics.</p>
       </div>
@@ -867,66 +886,61 @@ body.show-attn .alegend{opacity:1;transform:none}
       <div class="num"><b>03</b>Materials</div>
       <h2 data-hot="1">Factsheet, quotecard, graph, <span class="ser">short video.</span></h2>
       <div class="req mono" data-hot="2">"Appealing communications materials such as factsheets with infographics, short videos, quotecards and graphs"</div>
-      <p data-hot="3">Four formats from the role description, built with public data on the European audiovisual sector. One message each, one focal point each.</p>
+      <p data-hot="3">Four formats from the role description, all built from my paper <a href="https://www.mauroesposito19.com/music-piracy/">"Music piracy in the streaming era"</a>. One message each, one focal point each.</p>
     </div>
 
     <div class="grid mats">
       <div class="piece m-fact rv">
         <div class="frame factsheet" data-attn='[[30,15,170,1],[22,37,160,2],[50,55,190,3],[50,85,170,4]]' data-cols="4">
-          <div class="fs-top"><span>Factsheet · 2026</span><span>European audiovisual</span></div>
-          <div class="fs-title" data-fix="1">Local stories, <span class="ser">global studios.</span></div>
-          <div class="fs-big"><span class="k" data-count="1000" data-suffix="+" data-fix="2">0</span><span class="t" data-fix="3">local-language films and series financed or first released by MPA members in Europe</span></div>
+          <div class="fs-top"><span>Factsheet · 2026</span><span>Music piracy</span></div>
+          <div class="fs-title" data-fix="1">Streaming didn't end <span class="ser">piracy.</span></div>
+          <div class="fs-big"><span class="k" data-count="29" data-suffix="%" data-fix="2">0</span><span class="t" data-fix="3">of listeners still used illegal or unauthorised channels to get music in 2023</span></div>
           <div class="fs-countries" data-fix="4">
-            <div class="fs-c"><div class="cc">DE</div><div class="v">150+</div><div class="bars"><i style="height:40%"></i><i style="height:70%;transition-delay:.1s"></i><i style="height:100%;transition-delay:.2s"></i></div></div>
-            <div class="fs-c"><div class="cc">IT</div><div class="v">150+</div><div class="bars"><i style="height:40%;transition-delay:.1s"></i><i style="height:70%;transition-delay:.2s"></i><i style="height:100%;transition-delay:.3s"></i></div></div>
-            <div class="fs-c"><div class="cc">PL</div><div class="v">150+</div><div class="bars"><i style="height:40%;transition-delay:.2s"></i><i style="height:70%;transition-delay:.3s"></i><i style="height:100%;transition-delay:.4s"></i></div></div>
-            <div class="fs-c"><div class="cc">ES</div><div class="v">150+</div><div class="bars"><i style="height:40%;transition-delay:.3s"></i><i style="height:70%;transition-delay:.4s"></i><i style="height:100%;transition-delay:.5s"></i></div></div>
+            <div class="fs-c"><div class="cc">Young</div><div class="v">43%</div><div class="ds">aged 16 to 24</div></div>
+            <div class="fs-c"><div class="cc">Why</div><div class="v">55%</div><div class="ds">to avoid paying a subscription</div></div>
+            <div class="fs-c"><div class="cc">EU-27</div><div class="v">~2bn</div><div class="ds">illegal accesses a year</div></div>
+            <div class="fs-c"><div class="cc">Legal</div><div class="v">$20.4bn</div><div class="ds">streaming revenue, 2024</div></div>
           </div>
-          <div class="fs-case" data-fix="5"><span class="k">PLN 78m</span><span class="t">added to Poland's GDP by a single production, the film "Heweliusz"</span></div>
-          <div class="fs-src">Sources: MPA EMEA, local-language production report (January 2026); Oxford Economics for MPA EMEA (October 2025).</div>
+          <div class="fs-case" data-fix="5"><span class="k">+25%</span><span class="t">French iTunes album sales after the HADOPI law: deterrence works when the risk feels credible</span></div>
+          <div class="fs-src">Sources: IFPI (2023, 2024), EUIPO (2024), Danaher et al. (2014), as used in M. Esposito, "Music piracy in the streaming era" (2026).</div>
         </div>
         <div class="cap"><span><b>Factsheet</b> with infographic</span><span>Portrait · print &amp; LinkedIn</span></div>
         <p class="attn-note">Title at the top, then the biggest number, then the strongest colour block: larger, central elements carry the most importance <span class="cite">(Bylinskii et al., 2017)</span>.</p>
       </div>
 
       <div class="piece m-quote rv">
-        <div class="frame quotecard" data-attn='[[28,60,210,1],[42,80,180,2],[22,94,90,3]]' data-cols="4">
-          <div class="top"><span>Italy</span><span>MPA EMEA · 2026</span></div>
-          <div class="k" data-count="150" data-suffix="+" data-fix="1">0</div>
-          <div class="t" data-fix="2">local-language films and series financed or first released by MPA members <span class="ser">in Italy.</span></div>
-          <div class="src" data-fix="3" data-w=".35"><span>Source: MPA EMEA, January 2026</span><span>#LocalStories</span></div>
+        <div class="frame quotecard qc-quote" data-attn='[[25,40,160,1],[45,68,200,2],[30,94,90,3]]' data-cols="4">
+          <div class="top"><span>Behavioural economics</span><span>Esposito · 2026</span></div>
+          <div class="k" aria-hidden="true" data-fix="1">&ldquo;</div>
+          <div class="t" data-fix="2">Make legal listening part of people's identity, <span class="ser">not only a rule to follow.</span></div>
+          <div class="src" data-fix="3" data-w=".35"><span>Mauro Esposito · "Music piracy in the streaming era"</span><span>#FeteDeLaMusique</span></div>
         </div>
-        <div class="cap"><span><b>Quotecard</b></span><span>1:1 · LinkedIn &amp; X</span></div>
-        <p class="attn-note">One number, much bigger and brighter than the rest, pops out first <span class="cite">(Itti et al., 1998)</span>; the sentence underneath repeats the message <span class="cite">(Borkin et al., 2016)</span>.</p>
+        <div class="cap"><span><b>Quotecard</b></span><span>1:1 · LinkedIn</span></div>
+        <p class="attn-note">The oversized quote mark is the brightest, most contrasted shape, so the eye lands on it and drops straight into the sentence <span class="cite">(Itti et al., 1998)</span>.</p>
       </div>
 
       <div class="piece m-graph rv">
         <div class="frame graph" data-attn='[[28,13,170,1],[30,52,120,2],[62,80,150,3],[36,65,90,4]]' data-cols="6">
-          <div class="gt" data-fix="1">Same Europe, <span class="ser">different rules.</span></div>
-          <div class="gs" data-fix="3" data-w=".5">Investment obligations for streaming services, share of national revenue</div>
-          <div class="hb" data-fix="2">
-            <div class="hb-row"><span class="c">Spain</span><div class="hb-track"><div class="hb-fill" data-w="20"></div><span class="hb-val" data-at="20">5%</span></div></div>
-            <div class="hb-row"><span class="c">Germany</span><div class="hb-track"><div class="hb-fill ext" data-w="48"></div><div class="hb-fill de" data-w="32"></div><span class="hb-val" data-at="48">8% (12% tier)</span></div></div>
-            <div class="hb-row"><span class="c">France</span><div class="hb-track"><div class="hb-fill" data-w="100"></div><span class="hb-val" data-at="62" style="color:#fff">20–25%</span></div></div>
-          </div>
-          <div class="axis"><span></span><div><span>0%</span><span>12.5%</span><span>25%</span></div></div>
-          <div class="src">Sources: Baker McKenzie on Germany's MedienInvestVG (2026); People of Internet analysis of national rules (2026). Germany: 8% minimum, exemptions for services investing 12%.</div>
+          <div class="gt" data-fix="1">Down by three quarters, <span class="ser">not gone.</span></div>
+          <div class="gs" data-fix="3" data-w=".5">Monthly accesses to pirated music per internet user, 2017–2023</div>
+          <div class="lcw" data-fix="2"><svg class="lc" viewBox="0 0 600 205" role="img" aria-label="Monthly accesses to pirated music per internet user, 2017 to 2023: EU-27 falls from about 2.5 to 0.6, Italy from 1.8 to 0.55, with a slight rise in 2023."><line x1="40" x2="560" y1="176.0" y2="176.0" class="g0"/><text x="32" y="180.0" class="ax" text-anchor="end">0</text><line x1="40" x2="560" y1="116.0" y2="116.0" class="g"/><text x="32" y="120.0" class="ax" text-anchor="end">1</text><line x1="40" x2="560" y1="56.0" y2="56.0" class="g"/><text x="32" y="60.0" class="ax" text-anchor="end">2</text><text x="40.0" y="194" class="ax" text-anchor="start">2017</text><text x="120.0" y="194" class="ax" text-anchor="middle">2018</text><text x="200.0" y="194" class="ax" text-anchor="middle">2019</text><text x="280.0" y="194" class="ax" text-anchor="middle">2020</text><text x="360.0" y="194" class="ax" text-anchor="middle">2021</text><text x="440.0" y="194" class="ax" text-anchor="middle">2022</text><text x="520.0" y="194" class="ax" text-anchor="middle">2023</text><path d="M40.0,68.0 L80.0,71.6 L120.0,75.8 L160.0,82.4 L200.0,88.4 L240.0,101.0 L280.0,123.2 L320.0,139.4 L360.0,147.2 L400.0,146.6 L440.0,147.2 L480.0,148.4 L520.0,146.0 L560.0,143.0" class="ln it" pathLength="1"/><path d="M40.0,26.0 L80.0,39.2 L120.0,52.4 L160.0,80.6 L200.0,99.2 L240.0,115.4 L280.0,131.6 L320.0,143.6 L360.0,143.6 L400.0,141.8 L440.0,144.2 L480.0,145.4 L520.0,143.0 L560.0,140.0" class="ln eu" pathLength="1"/><circle cx="560.0" cy="140.0" r="5" class="dot"/><text x="556.0" y="128.0" class="lb eu" text-anchor="end">EU-27 · 0.6</text><text x="40.0" y="16.0" class="lb eu">EU-27 · 2.5</text><text x="200.0" y="78.4" class="lb it">Italy</text></svg></div>
+          <div class="src">Source: EUIPO (2024), based on MUSO data; series reconstructed from the official charts. 0.6 a month is still about 2 billion accesses a year across the EU-27.</div>
         </div>
         <div class="cap"><span><b>Graph</b></span><span>Landscape · factsheet or slide</span></div>
-        <p class="attn-note">The title states the conclusion: titles that carry the message are the most recalled <span class="cite">(Borkin et al., 2016)</span>. Values on the bars add data redundancy.</p>
+        <p class="attn-note">The title states the conclusion: titles that carry the message are the most recalled <span class="cite">(Borkin et al., 2016)</span>. Only the EU line is in colour; Italy stays grey as context.</p>
       </div>
 
       <div class="piece m-video rv">
         <div class="frame video" id="video" data-attn='[[45,40,190,1],[45,62,150,2],[50,93,90,3]]' data-cols="4">
           <span class="cc-badge">CC</span>
-          <div class="scene on" data-d="3000"><div class="s-lab">Safer Internet Day · 9 Feb</div><div class="s-txt"><span class="w">Every</span> <span class="w">year,</span> <span class="w">digital</span> <span class="w">piracy</span> <span class="w">costs</span> <span class="w">Europe's</span> <span class="w">creative</span> <span class="w">industries</span></div></div>
-          <div class="scene green" data-d="3000"><div class="s-lab">EUIPO</div><div class="s-big">€1bn+</div><div class="s-txt">a year in lost revenue</div></div>
-          <div class="scene" data-d="3500"><div class="s-lab">What is pirated</div><svg class="pie" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#2a2e2c" stroke-width="6"/><circle id="pieArc" cx="21" cy="21" r="15.9" fill="none" stroke="#7272FF" stroke-width="6" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 21 21)"/></svg><div class="s-txt">Almost <span class="ser">half</span> of illegal viewing is TV and live sport</div></div>
-          <div class="scene lime" data-d="3000"><div class="s-lab">The fix is simple</div><div class="s-big" style="font-size:17cqw">Watch <span class="ser">legally.</span></div><div class="s-txt">Support the people who make the stories you love.</div></div>
-          <div class="scene green" data-d="2500"><div class="s-lab">#SaferInternetDay</div><div class="s-txt" style="font-size:9cqw">A safer internet is one where <span class="ser">creators get paid.</span></div></div>
+          <div class="scene on" data-d="3000"><div class="s-lab">Fête de la musique · 21 June</div><div class="s-txt"><span class="w">Streaming</span> <span class="w">is</span> <span class="w">everywhere.</span> <span class="w">So</span> <span class="w">why</span> <span class="w">do</span> <span class="w">people</span> <span class="w">still</span> <span class="w">pirate</span> <span class="w">music?</span></div></div>
+          <div class="scene green" data-d="3000"><div class="s-lab">IFPI · 2023</div><div class="s-big">29%</div><div class="s-txt">of listeners still used illegal channels</div></div>
+          <div class="scene" data-d="3500"><div class="s-lab">Aged 16 to 24</div><svg class="pie" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#2a2e2c" stroke-width="6"/><circle id="pieArc" cx="21" cy="21" r="15.9" fill="none" stroke="#7272FF" stroke-width="6" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 21 21)"/></svg><div class="s-txt"><span class="ser">43%</span> of young listeners do</div></div>
+          <div class="scene lime" data-d="3000"><div class="s-lab">What works</div><div class="s-big" style="font-size:15cqw">Make it <span class="ser">easy.</span></div><div class="s-txt">A better legal service beats a bigger stick.</div></div>
+          <div class="scene green" data-d="2500"><div class="s-lab">#FeteDeLaMusique</div><div class="s-txt" style="font-size:9cqw">Make legal listening <span class="ser">yours.</span></div></div>
           <div class="v-ui"><button class="v-btn" id="vbtn" aria-label="Play"><svg width="12" height="12" viewBox="0 0 12 12" id="vicon"></svg></button><div class="v-prog" id="vprog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><span class="v-time" id="vtime">0:00</span></div>
         </div>
-        <div class="cap"><span><b>Short video</b> · 15s</span><span>9:16 · reels, stories, LinkedIn</span></div>
+        <div class="cap"><span><b>Short video</b> · 15s</span><span>9:16 · LinkedIn, reels, stories</span></div>
         <p class="attn-note">One idea per scene, in the centre of the frame: memorable visuals are recognised with a single central glance <span class="cite">(Borkin et al., 2016)</span>. Captions work with sound off.</p>
       </div>
     </div>
@@ -1638,7 +1652,7 @@ body.show-attn .alegend{opacity:1;transform:none}
   function show(ix){
     scenes.forEach(function(s,k){ s.classList.toggle('on', k===ix); });
     scenes[ix].querySelectorAll('.w').forEach(function(w,k){ w.style.transitionDelay = (k*90)+'ms'; });
-    pieArc.style.strokeDashoffset = ix === 2 ? '53' : '100';
+    pieArc.style.strokeDashoffset = ix === 2 ? '57' : '100';
   }
   function setIcon(){
     icon.innerHTML = playing ? '<rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/>' : '<path d="M3 1 L11 6 L3 11Z" fill="currentColor"/>';
