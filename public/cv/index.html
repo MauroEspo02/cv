@@ -467,5 +467,6 @@ paintLabels();
 fetch("cv.json").then(r => r.json()).then(d => { CV = d; render(); });
 fetch("/api/content").then(r => r.ok ? r.json() : null).then(d => { SITE = d; if (CV) render(); }).catch(() => {});
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09fb650318bc4744b3683de9bfae88e6"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
