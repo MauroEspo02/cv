@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<script>(()=>{let t;try{t=localStorage.getItem("cm-theme")}catch(e){}document.documentElement.dataset.theme=t==="light"?"light":"dark"})()</script>
+<meta name="theme-color" content="#040A1A">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Natale Carditese</title>
+<meta name="description" content="Il Vesuvio innevato visto da Cardito, in pixel art: da tenere sul proiettore per tutte le feste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Jacquarda+Bastarda+9&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F2A1C; --accent:#1D5C3A; --shade:rgba(255,255,255,.85); --plate:rgba(255,255,255,.9); --line:#C9DFD0; --bg:#9FB7CC;
+  --display:"Pixelify Sans","Courier New",monospace;
+  --pixserif:"Jacquarda Bastarda 9","EB Garamond",Georgia,serif;
+}
+:root[data-theme="dark"]{
+  --ink:#F2F6F3; --accent:#7FD19B; --shade:#030816; --plate:rgba(5,11,28,.88); --line:#2A4268; --bg:#040A1A;
+}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{cursor:pointer;-webkit-user-select:none;user-select:none}
+body.idle{cursor:none}
+#scena{position:fixed;left:0;top:0;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+
+.titolo{position:fixed;left:0;right:0;top:7vh;margin:0;padding:0 3vw;text-align:center;
+  color:var(--ink);font-weight:400;font-size:min(8.2vw,14.5vh);line-height:1.05;pointer-events:none;
+  text-shadow:.035em .035em 0 var(--shade),.07em .07em 0 var(--shade)}
+.titolo .d{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.titolo em{font-family:var(--pixserif);font-style:normal;font-size:1.12em;color:var(--accent);white-space:nowrap}
+
+.aiuto{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);margin:0;
+  font:400 clamp(.8rem,1.25vw,1.15rem)/1.35 var(--display);color:var(--ink);
+  background:var(--plate);border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);
+  padding:.5rem .85rem;white-space:nowrap;pointer-events:none;transition:opacity .6s steps(4)}
+.aiuto b{font-weight:600;color:var(--accent)}
+body.idle .aiuto{opacity:0}
+@media (max-width:640px){.aiuto{white-space:normal;text-align:center;width:max-content;max-width:88vw}}
+@media (orientation:portrait){
+  .titolo{font-size:min(15vw,9vh);top:9vh}
+  .titolo .d{display:block}
+}
+</style>
+</head>
+<body>
+<canvas id="scena" aria-hidden="true"></canvas>
+<h1 class="titolo"><span class="d">Natale</span> <em>Carditese</em></h1>
+<p class="aiuto" id="aiuto"><b>Clic</b> o <b>F</b> schermo intero · <b>N</b> giorno/notte</p>
+
+<script>
+/* Natale Carditese: il Vesuvio innevato visto da Cardito, in pixel art.
+   Stessa tecnica della Napoli pixelata del portfolio (/napoli.js): una tela
+   a bassa risoluzione ingrandita senza sfumature, colori retinati con la
+   matrice di Bayer, un livello fisso e uno animato a pochi fotogrammi.
+   Da nord il Somma sta davanti, a sinistra, e il Gran Cono spunta a destra.
+   Pensata per il proiettore: riempie lo schermo, tiene lo schermo acceso,
+   clic o F per lo schermo intero, N per passare dal giorno alla notte. */
+(() => {
+  const cv = document.getElementById("scena");
+  const ctx = cv.getContext("2d");
+  const root = document.documentElement;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const NIGHT = {
+    night: true,
+    sky: ["#040A1A", "#061027", "#0A1834", "#0F2142", "#172B52", "#22375F"],
+    moon: "#F6F2DA", moon2: "#E4DFC2", moonHalo: "#1A2E52", moonSpot: "#D8D2B2",
+    rock: "#2A3E62", rock2: "#1B2B4C", ridge: "#4A6A98",
+    snow: "#DCE6F5", snow2: "#C3D1E8", snowSh: "#8296BC", snowTop: "#F7FAFF",
+    base: "#17273F", base2: "#111E33",
+    farTown: "#0E1A2E", field: "#9FB2D2", field2: "#7F93BA", hedge: "#22334F",
+    walls: ["#1E2B47", "#263252", "#2C3557", "#21344C", "#2A3B5C", "#302E4E"],
+    wallsBack: ["#172238", "#1B2640", "#1E2944", "#19293D"],
+    wallSh: "#121A2E", roof: "#3A2834",
+    win: ["#FFD27A", "#FFE9B0", "#FFC15A"], winOff: "#0B1324", door: "#0A1120", shop: "#FFCF7A",
+    tower: "#6E6248", towerLit: "#8F7E58", towerSh: "#4F4634", hole: "#0A1020", bell: "#E3B04B",
+    dome: "#3F6E58", dome2: "#2C5243",
+    ground: "#C2D0E8", ground2: "#A6B8D8", ground3: "#7C90B8", track: "#94A8CC",
+    tree: "#1C553A", tree2: "#123A27", treeLit: "#2A7450", trunk: "#3A2A1E", pot: "#8E2F2A",
+    post: "#0B1424", lamp: "#FFE3A0", wire: "#0C1526",
+    car: "#2B3550", glass: "#0F1A2E", tyre: "#0A111C",
+    smoke: "#3A5076", flakeBack: "#93A6CB", flake: "#FFFFFF",
+    lights: ["#FFD27A", "#FFE9B0", "#FFC15A"]
+  };
+  const DAY = {
+    night: false,
+    sky: ["#93ADC4", "#A7BED2", "#BACCDC", "#CBD9E5", "#DAE4EC", "#E6EDF3"],
+    rock: "#7D8EA2", rock2: "#62748A", ridge: "#9AABBD",
+    snow: "#FFFFFF", snow2: "#EEF3F8", snowSh: "#CBD7E6", snowTop: "#FFFFFF",
+    base: "#6D8784", base2: "#5A7471",
+    farTown: "#8E9BAB", field: "#F7F9FC", field2: "#DFE7F0", hedge: "#6F817B",
+    walls: ["#E9C27D", "#E8A88F", "#F2DFA7", "#D9CFC0", "#EFB39B", "#E6D3A3"],
+    wallsBack: ["#D6C3A3", "#D8B4A6", "#DED2B3", "#CFC9C0"],
+    wallSh: "#B8996C", roof: "#A2503E",
+    win: ["#4D6A80"], winOff: "#4D6A80", door: "#3E6B53", shop: "#3E6B53",
+    tower: "#D8C49A", towerLit: "#EADBB8", towerSh: "#B39F78", hole: "#3B3A44", bell: "#C9962F",
+    dome: "#E3C04F", dome2: "#3E8A57",
+    ground: "#FFFFFF", ground2: "#E8EEF5", ground3: "#C9D5E4", track: "#D6DFEA",
+    tree: "#2F7A4E", tree2: "#1F5A38", treeLit: "#4E9E6A", trunk: "#6B4A33", pot: "#B8423A",
+    post: "#2B3A4A", lamp: "#F4EED6", wire: "#5B6878",
+    car: "#C8463D", glass: "#7F97AB", tyre: "#1B2430",
+    smoke: "#F4F7FA", flakeBack: "#F4F8FC", flake: "#FFFFFF",
+    lights: null
+  };
+  const BULBS = ["#FF5A4E", "#FFD34E", "#5EE08A", "#5FB8FF", "#FFFFFF", "#FF8AD8"];
+  let C = NIGHT;
+
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const dith = (x, y, t) => (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16 < t;
+  const rnd = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const RGB = {};
+  const rgb = h => RGB[h] || (RGB[h] = [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+
+  let W = 0, H = 0, PX = 6, base = null, d = null, G = null;
+  let stars = [], lights = [], wins = [], bulbs = [], orns = [], flakes = [];
+
+  const set = (x, y, hex) => {
+    x |= 0; y |= 0;
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const i = (y * W + x) * 4, c = rgb(hex);
+    d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+  };
+  const get = (x, y) => { const i = (y * W + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
+  const rect = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) set(x + i, y + j, c); };
+
+  // Vesuvio seen from the north (Cardito looks south-east): the Somma in front,
+  // broad and jagged on the left, the notch of the Valle del Gigante, then the
+  // Gran Cono with its truncated top a little higher on the right.
+  const PROFILE = [[0, 0], [.06, .06], [.14, .2], [.22, .4], [.28, .58], [.33, .73], [.37, .83], [.4, .88],
+                   [.43, .92], [.46, .895], [.49, .905], [.52, .86], [.545, .8], [.57, .82], [.6, .93],
+                   [.625, 1], [.665, 1], [.68, .985], [.71, .9], [.75, .74], [.8, .55], [.86, .36], [.92, .18], [1, .03]];
+  const prof = u => {
+    if (u <= 0 || u >= 1) return 0;
+    let i = 0; while (PROFILE[i + 1][0] < u) i++;
+    const [u0, h0] = PROFILE[i], [u1, h1] = PROFILE[i + 1];
+    return h0 + (h1 - h0) * (u - u0) / (u1 - u0);
+  };
+
+  function resize() {
+    PX = Math.max(3, Math.round(innerWidth / 280));
+    W = Math.max(1, Math.ceil(innerWidth / PX)); H = Math.max(1, Math.ceil(innerHeight / PX));
+    cv.width = W; cv.height = H;
+    cv.style.width = W * PX + "px"; cv.style.height = H * PX + "px";
+    paintStatic();
+    makeFlakes();
+  }
+
+  function paintStatic() {
+    const id = ctx.createImageData(W, H); d = id.data;
+    stars = []; lights = []; wins = []; bulbs = []; orns = [];
+    const tall = H > W * 1.05;
+    const plainY = Math.round(H * .66), groundY = Math.round(H * .86);
+    const vx = W * (tall ? .6 : .56), vw = Math.max(W * (tall ? 1.05 : .8), 110), vh = Math.min(H * .3, vw * .22);
+    const L = vx - vw / 2;
+    G = { tall, plainY, groundY, vx, vw, vh, L };
+    const mount = x => {
+      const u = (x - L) / vw;
+      let h = prof(u);
+      if (u > .28 && u < .56) h += (rnd(Math.floor(x)) - .5) * .045;   // the jagged rim of the Somma
+      return Math.max(0, h) * vh;
+    };
+
+    // sky
+    const S = C.sky, stops = [[0, S[0]], [.3, S[1]], [.5, S[2]], [.68, S[3]], [.86, S[4]], [1, S[5]]];
+    for (let y = 0; y < plainY; y++) {
+      const t = y / plainY;
+      let k = 0; while (k < stops.length - 2 && t > stops[k + 1][0]) k++;
+      const [t0, c0] = stops[k], [t1, c1] = stops[k + 1];
+      const f = (t - t0) / (t1 - t0);
+      for (let x = 0; x < W; x++) set(x, y, dith(x, y, f) ? c1 : c0);
+    }
+    if (C.night) {
+      const n = Math.round(W * plainY / 420);
+      for (let i = 0; i < n; i++) {
+        const x = Math.floor(rnd(i * 1.7) * W), y = Math.floor(rnd(i * 2.9 + 5) * plainY * .9);
+        if (y < plainY - mount(x) - 2) stars.push([x, y, rnd(i * 4.1) > .9]);
+      }
+      // full moon, up on the left of the title
+      const mx = Math.round(W * (tall ? .78 : .1)), my = Math.round(H * (tall ? .34 : .16));
+      const mr = Math.max(5, Math.round(Math.min(W, H) * .045));
+      for (let y = -mr - 3; y <= mr + 3; y++) for (let x = -mr - 3; x <= mr + 3; x++) {
+        const r = Math.hypot(x, y) / mr;
+        if (r <= 1) {
+          let c = r < .72 ? C.moon : (dith(mx + x, my + y, .5) ? C.moon2 : C.moonHalo);
+          if (r < .9 && (Math.hypot(x + mr * .3, y + mr * .2) < mr * .28 || Math.hypot(x - mr * .25, y - mr * .3) < mr * .22 || Math.hypot(x - mr * .1, y + mr * .45) < mr * .15)) c = C.moonSpot;
+          set(mx + x, my + y, c);
+        } else if (r < 1.4 && dith(mx + x, my + y, .35)) set(mx + x, my + y, C.moonHalo);
+      }
+    } else {
+      // low winter clouds, soft and dithered
+      for (let b = 0; b < 4; b++) {
+        const cy = Math.round(plainY * (.18 + b * .16)), cx = rnd(b * 9.7) * W, cw = W * (.25 + rnd(b * 3.1) * .25), ch = 3 + Math.round(rnd(b * 5.3) * 3);
+        for (let y = cy - ch; y <= cy + ch; y++) for (let x = Math.floor(cx - cw); x < cx + cw; x++) {
+          const e = ((x - cx) / cw) ** 2 + ((y - cy) / ch) ** 2;
+          if (e < 1 && dith(x, y, (1 - e) * .8)) set((x % W + W) % W, y, S[Math.min(5, 2 + b)]);
+        }
+      }
+    }
+
+    // Vesuvio with its snow cap; the light comes from the left, each summit
+    // throws a diagonal shadow down its right side, snow runs down the gullies
+    const peaks = [[.43, .55], [.645, 2]];
+    for (let x = Math.max(0, Math.floor(L)); x < Math.min(W, Math.ceil(L + vw)); x++) {
+      const top = Math.round(plainY - mount(x));
+      if (top >= plainY) continue;
+      const u = (x - L) / vw;
+      const pk = u < .55 ? 0 : 1;
+      const px = L + peaks[pk][0] * vw, ptop = plainY - mount(px);
+      const sl = .52 + (rnd(Math.floor(x / 4) * 1.7) - .5) * .14;
+      for (let y = top; y < plainY; y++) {
+        const hn = (plainY - y) / vh;
+        const edge = px + (y - ptop) * .6;
+        const t = (x - edge + 2) / 4;
+        const sh = t <= 0 ? false : t >= 1 ? true : dith(x, y, t);
+        const k = Math.floor((x - px) / (y - ptop + 6) * 7);
+        const gully = rnd(k * 7.13 + pk * 11) > .52;
+        const lower = gully ? .2 : sl - .06;
+        const s = (hn - lower) / (sl - lower);
+        const snow = s >= 1 || (s > 0 && dith(x, y, s));
+        let c;
+        if (snow) c = sh ? C.snowSh : (dith(x, y, .14) ? C.snow2 : C.snow);
+        else {
+          c = sh ? C.rock2 : C.rock;
+          if (hn < .2 && dith(x, y, (.2 - hn) / .2)) c = sh ? C.base2 : C.base;
+        }
+        if (y === top) c = snow ? (sh ? C.snow : C.snowTop) : C.ridge;
+        set(x, y, c);
+        // the towns on the lower slopes (Somma Vesuviana, Ottaviano...) light up at night
+        if (C.night && !snow && hn < .18 && rnd(x * 13.1 + y * 7.7) > .95) lights.push([x, y]);
+      }
+    }
+
+    // the towns of the plain at the foot of the mountain
+    for (let x = 0; x < W; x++) {
+      const hh = 1 + Math.floor(rnd(Math.floor(x / 3) * 2.1) * 2.4);
+      for (let y = plainY - hh; y < plainY + 2; y++) {
+        set(x, y, C.farTown);
+        if (C.night && rnd(x * 5.3 + y * 3.1) > .87) lights.push([x, y]);
+      }
+      if (rnd(x * 7.3) > .82) set(x, plainY - hh - 1, C.night ? C.farTown : C.snow);
+    }
+
+    // snowy fields with rows of trees, all the way down
+    for (let y = plainY + 2; y < H; y++) {
+      const t = Math.min(1, (y - plainY) / (groundY - plainY));
+      for (let x = 0; x < W; x++) set(x, y, dith(x, y, .25 + t * .65) ? C.field : C.field2);
+    }
+    [.1, .26, .45].forEach((f, j) => {
+      const y = plainY + 3 + Math.round(f * (groundY - plainY));
+      for (let x = 0; x < W; x++) {
+        if (rnd(x * 1.31 + y) > .32) set(x, y, C.hedge);
+        if (rnd(x * .71 + y * 1.9) > .9) { set(x, y - 1, C.hedge); if (rnd(x * 2.3 + j) > .5) set(x, y - 2, C.night ? C.hedge : C.snow); }
+      }
+    });
+
+    // Cardito: a back row of taller houses, the bell tower and the dome, a front row
+    const campX = Math.round(W * (tall ? .22 : .27)), campW = W >= 200 ? 9 : 7;
+    const churchX = campX + campW, churchW = W >= 200 ? 22 : 16;
+    houses(groundY, .08, .14, 1, true, []);
+    church(churchX, groundY, churchW);
+    campanile(campX, groundY, campW, Math.round(H * .56));
+    const piazza = [churchX - 1, churchX + churchW + 1];
+    const tops = houses(groundY, .05, .1, 2, false, [piazza]);
+
+    // luminarie across the piazza, in front of the church
+    const lt = tops.find(b => b.x + b.w >= piazza[0] - 1 && b.x < piazza[0]);
+    const rt = tops.find(b => b.x <= piazza[1] + 1 && b.x + b.w > piazza[1]);
+    if (lt && rt) festoon(piazza[0] - 1, lt.top + 2, piazza[1] + 1, rt.top + 2, 5);
+    // and between two houses further along
+    const far = tops.filter(b => b.x > W * .6 && b.x < W * .85);
+    if (far.length > 2) festoon(far[0].x + 1, far[0].top + 2, far[2].x + far[2].w - 2, far[2].top + 2, 4);
+
+    // the street, under the snow
+    for (let y = groundY; y < H; y++) {
+      const t = (y - groundY) / (H - groundY);
+      for (let x = 0; x < W; x++) set(x, y, y < groundY + 2 ? (dith(x, y, .5) ? C.ground3 : C.ground2) : (dith(x, y, .35 + .5 * t) ? C.ground : C.ground2));
+    }
+    const y1 = groundY + Math.round((H - groundY) * .45);
+    for (let x = 0; x < W; x++) {
+      if (rnd(x * .9 + y1) > .25) set(x, y1, C.track);
+      if (rnd(x * 1.7 + y1) > .25) set(x, y1 + 3, C.track);
+    }
+
+    car(Math.round(W * (tall ? .58 : .64)), y1 - 1);
+    lamp(Math.round(W * (tall ? .86 : .9)), groundY + 3, Math.round(H * .21));
+    tree(Math.round(W * (tall ? .18 : .11)), H - 3, Math.round(H * (tall ? .3 : .42)));
+
+    base = id;
+  }
+
+  function houses(baseY, hMin, hMax, seed, back, skip) {
+    const out = [];
+    let x = -3 - Math.floor(rnd(seed * 3.3) * 6), i = 0;
+    while (x < W) {
+      const r = k => rnd(seed * 101 + i * 17.3 + k * 1.618);
+      const bw = (back ? 12 : 10) + Math.floor(r(1) * (back ? 14 : 12));
+      const bh = Math.round(H * (hMin + r(2) * (hMax - hMin)));
+      const hit = skip.find(([a, b]) => x < b && x + bw > a);
+      if (hit) {                                 // leave the piazza open: trim the house to the gap
+        if (x < hit[0] - 3) { const w2 = hit[0] - x; house(x, baseY, w2, bh, r, back); out.push({ x, w: w2, top: baseY - bh }); }
+        x = hit[1]; i++; continue;
+      }
+      house(x, baseY, bw, bh, r, back);
+      out.push({ x, w: bw, top: baseY - bh });
+      x += bw + (r(3) > .82 ? 1 + Math.floor(r(4) * 3) : 0);
+      i++;
+    }
+    return out;
+  }
+
+  function house(x0, baseY, w, h, r, back) {
+    const top = baseY - h;
+    const pal = back ? C.wallsBack : C.walls;
+    const wall = pal[Math.floor(r(5) * pal.length)];
+    for (let y = top; y < baseY; y++) for (let x = x0; x < x0 + w; x++) set(x, y, x === x0 + w - 1 ? C.wallSh : wall);
+    const sloped = r(6) > .72 && w >= 10;
+    if (sloped) {                                // tiled roof under the snow
+      const rh = Math.max(2, Math.round(w / 5));
+      for (let k = 0; k < rh; k++) {
+        const y = top - 1 - k;
+        for (let x = x0 - 1 + k * 2; x <= x0 + w - k * 2; x++) set(x, y, k === 0 && dith(x, y, .5) ? C.roof : (x - x0 < w / 2 ? C.snowTop : C.snow));
+      }
+    } else {                                     // flat terrace: snow piled on the parapet
+      rect(x0 - 1, top - 1, w + 2, 1, C.snowTop);
+      rect(x0, top, w, 1, C.snow);
+      for (let x = x0; x < x0 + w; x++) if (r(x * .37 + 9) > .72) set(x, top - 2, C.snowTop);
+      if (r(9) > .5) {                           // a TV aerial
+        const ax = x0 + 2 + Math.floor(r(10) * (w - 4));
+        for (let y = top - 6; y < top - 1; y++) set(ax, y, C.post);
+        set(ax - 1, top - 5, C.post); set(ax + 1, top - 5, C.post); set(ax, top - 7, C.snowTop);
+        set(ax - 1, top - 6, C.snowTop); set(ax + 1, top - 6, C.snowTop);
+      }
+    }
+    // windows with snow on the sills
+    const fh = back ? 5 : 6;
+    for (let wy = top + 3; wy + 3 < baseY - (back ? 1 : 4); wy += fh) {
+      for (let wx = x0 + 2; wx + 2 <= x0 + w - 2; wx += 4) {
+        if (C.night) {
+          const lit = r(wx * .13 + wy * .7) > (back ? .55 : .45);
+          rect(wx, wy, 2, 3, lit ? C.win[Math.floor(r(wx + wy) * 3)] : C.winOff);
+          if (lit && !back) { const q = r(wx * .91 + wy * .3); if (q > .9) wins.push([wx, wy, 1]); else if (q > .75) wins.push([wx, wy, 0]); }
+        } else {
+          rect(wx, wy, 2, 3, C.win[0]);
+          set(wx, wy, C.door);
+        }
+        set(wx, wy + 3, C.snowTop); set(wx + 1, wy + 3, C.snowTop);
+      }
+    }
+    if (!back) {
+      // ground floor: a door, sometimes a shop still open
+      const dx = x0 + Math.floor(w / 2) - 1, shop = r(11) > .6;
+      rect(dx, baseY - 4, 3, 4, C.night && shop ? C.shop : C.door);
+      // fairy lights under the cornice
+      if (r(12) > .5) for (let x = x0 + 1; x < x0 + w - 1; x += 2) bulbs.push([x, top + 1, bulbs.length]);
+    }
+  }
+
+  function campanile(x0, baseY, w, topY) {
+    for (let y = topY; y < baseY; y++) for (let x = 0; x < w; x++) set(x0 + x, y, x < 2 ? C.towerLit : x >= w - 2 ? C.towerSh : C.tower);
+    const ledge = y => { rect(x0 - 1, y, w + 2, 1, C.towerSh); rect(x0 - 1, y - 1, w + 2, 1, C.snowTop); };
+    // bell chamber with the bell, the clock, two cornices with snow
+    const oc = x0 + Math.floor(w / 2) - 1;
+    rect(oc, topY + 2, 3, 4, C.hole); set(oc + 1, topY + 1, C.hole);
+    rect(oc + 1, topY + 4, 1, 2, C.bell); set(oc, topY + 5, C.bell); set(oc + 2, topY + 5, C.bell);
+    ledge(topY + 8);
+    const cx = x0 + Math.floor(w / 2), cy = topY + 12;
+    for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) if (Math.abs(x) + Math.abs(y) < 4) set(cx + x, cy + y, "#F4F1E6");
+    set(cx, cy, C.hole); set(cx, cy - 1, C.hole); set(cx + 1, cy, C.hole);
+    ledge(topY + 17);
+    ledge(topY + 26);
+    // pointed roof covered in snow, a cross on top
+    let k = 0;
+    for (; ; k++) {
+      const wk = w + 2 - k * 2;
+      if (wk < 1) break;
+      for (let x = 0; x < wk; x++) set(x0 - 1 + k + x, topY - 1 - k, x < wk / 2 ? C.snowTop : C.snowSh);
+    }
+    const ty = topY - k;
+    for (let y = ty - 3; y < ty; y++) set(cx, y, C.night ? "#C9A74A" : C.post);
+    set(cx - 1, ty - 2, C.night ? "#C9A74A" : C.post); set(cx + 1, ty - 2, C.night ? "#C9A74A" : C.post);
+    G.bellTower = { cx, topY };
+  }
+
+  function church(x0, baseY, w) {
+    const fy = baseY - Math.round(H * .12);
+    const ph = Math.max(3, Math.round(w / 4));
+    // the majolica dome behind the facade, with its snow cap
+    const dx = x0 + Math.floor(w / 2), dr = Math.max(5, Math.round(w * .3)), dy = fy - ph - 1;
+    rect(dx - dr + 1, dy, dr * 2 - 1, ph + 2, C.towerSh);
+    for (let y = -dr; y <= 0; y++) for (let x = -dr; x <= dr; x++) {
+      const e = Math.hypot(x, y * 1.15) / dr;
+      if (e > 1) continue;
+      const rib = ((x + 40) % 4 === 0);
+      let c = rib ? C.dome2 : (((x + y + 40) % 4) < 2 ? C.dome : C.dome2);
+      if (!C.night && !rib) c = ((x + 40) % 4 < 2) ? C.dome : "#C9A43E";
+      if (-y > dr * .42 + (rnd(x + 7) - .5) * 2) c = x < 1 ? C.snowTop : C.snowSh;
+      set(dx + x, dy + y, c);
+    }
+    const lt = dy - Math.round(dr / 1.15);
+    rect(dx - 1, lt - 3, 3, 3, C.towerLit); rect(dx - 1, lt - 4, 3, 1, C.snowTop);
+    set(dx, lt - 5, C.post); set(dx, lt - 6, C.post); set(dx - 1, lt - 6, C.post); set(dx + 1, lt - 6, C.post); set(dx, lt - 7, C.post);
+    // facade
+    for (let y = fy; y < baseY; y++) for (let x = 0; x < w; x++) set(x0 + x, y, x < 2 ? C.towerLit : x >= w - 1 ? C.towerSh : C.tower);
+    for (let x = 3; x < w - 3; x += Math.max(4, Math.floor(w / 4))) for (let y = fy + 2; y < baseY; y++) set(x0 + x, y, C.towerLit);
+    rect(x0 - 1, fy, w + 2, 1, C.towerSh); rect(x0 - 1, fy - 1, w + 2, 1, C.snowTop);
+    for (let k = 1; k <= ph; k++) {
+      const a = Math.round(k * (w / 2) / ph);
+      for (let x = a; x < w - a; x++) set(x0 + x, fy - 1 - k, x === a || x === w - a - 1 ? C.snowTop : C.tower);
+      set(x0 + a - 1, fy - k, C.snowTop); set(x0 + w - a, fy - k, C.snow);
+    }
+    // rose window and the door, both warm at night
+    const rx = x0 + Math.floor(w / 2), ry = fy + 4;
+    for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) set(rx + x, ry + y, C.night ? (x || y ? "#E8A64A" : "#FFE3A0") : C.hole);
+    rect(rx - 2, baseY - 7, 5, 7, C.night ? "#E3A650" : C.hole); rect(rx - 1, baseY - 8, 3, 1, C.night ? "#E3A650" : C.hole);
+    if (C.night) rect(rx, baseY - 7, 1, 7, "#B97A36");
+    rect(rx - 3, baseY - 9, 7, 1, C.snowTop);
+  }
+
+  function festoon(x1, y1, x2, y2, sag) {
+    const n = Math.max(2, Math.abs(x2 - x1));
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, x = Math.round(x1 + (x2 - x1) * t), y = Math.round(y1 + (y2 - y1) * t + sag * 4 * t * (1 - t));
+      set(x, y, C.wire);
+      if (i % 3 === 1) bulbs.push([x, y + 1, bulbs.length]);
+    }
+  }
+
+  // a snowed-in Panda parked in the street
+  const PANDA = [
+    "....SSSSSSSSS.....",
+    "...SSSSSSSSSSSS...",
+    "...bggbggggbggb...",
+    "..bgggbggggbgggb..",
+    "SSSbbbbbbbbbbbbSSS",
+    "bbbbbbbbbbbbbbbbbb",
+    "bbbbbbbbbbbbbbbbbb",
+    ".ttt.........ttt..",
+    ".ttt.........ttt.."
+  ];
+  function car(x0, baseY) {
+    const col = { S: C.snowTop, b: C.car, g: C.glass, t: C.tyre };
+    const y0 = baseY - PANDA.length + 1;
+    PANDA.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") set(x0 + x, y0 + y, col[ch]); }));
+    for (let x = -1; x < 19; x++) if (dith(x0 + x, baseY + 1, .5)) set(x0 + x, baseY + 1, C.ground3);
+  }
+
+  function lamp(x, baseY, h) {
+    const top = baseY - h;
+    for (let y = top; y < baseY; y++) set(x, y, C.post);
+    set(x - 1, baseY - 1, C.post); set(x + 1, baseY - 1, C.post);
+    for (let k = 1; k <= 3; k++) set(x - k, top, C.post);
+    set(x, top - 1, C.snowTop); set(x - 1, top - 1, C.snowTop); set(x - 2, top - 1, C.snowTop);
+    const lx = x - 4;
+    rect(lx - 1, top, 3, 1, C.post); rect(lx - 1, top + 1, 3, 2, C.lamp); rect(lx - 1, top - 1, 3, 1, C.snowTop);
+    G.lampAt = [lx, top + 1];
+    if (C.night) {                               // warm pool of light on the snow
+      for (let y = baseY - 4; y < Math.min(H, baseY + 8); y++) for (let xx = lx - 12; xx <= lx + 12; xx++) {
+        const e = ((xx - lx) / 12) ** 2 + ((y - baseY - 2) / 6) ** 2;
+        if (e < 1 && y >= G.groundY && dith(xx, y, (1 - e) * .7)) {
+          const [r0, g0, b0] = get(xx, y);
+          d[(y * W + xx) * 4] = Math.min(255, r0 + 40); d[(y * W + xx) * 4 + 1] = Math.min(255, g0 + 26); d[(y * W + xx) * 4 + 2] = Math.max(0, b0 - 20);
+        }
+      }
+    }
+  }
+
+  function tree(cx, baseY, th) {
+    const top = baseY - th;
+    const trunkH = Math.max(2, Math.round(th * .05));
+    const bodyTop = top + 3, bodyBot = baseY - 1 - trunkH, bh = bodyBot - bodyTop;
+    rect(cx - 2, bodyBot, 5, trunkH + 2, C.trunk); set(cx - 2, bodyBot, C.tree2);
+    // a drift of snow around the foot of the tree
+    const mw = Math.round(bh * .32);
+    for (let y = baseY - 1; y < H; y++) for (let x = cx - mw; x <= cx + mw; x++) {
+      const e = ((x - cx) / mw) ** 2 + ((y - baseY - 1) / 2.2) ** 2;
+      if (e < 1) set(x, y, x < cx ? C.snowTop : (dith(x, y, .5) ? C.snow : C.snow2));
+    }
+    const T = [[0, .32, .2], [.2, .55, .29], [.42, .79, .38], [.63, 1, .47]];
+    T.forEach(([a, b, hwf], k) => {
+      const yT = bodyTop + Math.round(bh * a), yB = bodyTop + Math.round(bh * b), hwB = bh * hwf, hwT = k ? hwB * .3 : 0;
+      for (let y = yT; y <= yB; y++) {
+        const hw = hwT + (y - yT) / Math.max(1, yB - yT) * (hwB - hwT);
+        for (let x = Math.round(cx - hw); x <= Math.round(cx + hw); x++) {
+          let c = x < cx - hw * .35 ? (dith(x, y, .5) ? C.treeLit : C.tree) : x > cx + hw * .4 ? C.tree2 : C.tree;
+          if (y >= yB - 1 && rnd(x * 3.7 + y) > (y === yB ? .15 : .55)) c = x < cx ? C.snowTop : C.snow;
+          if (x === Math.round(cx - hw) && dith(x, y, .6)) c = C.snowTop;
+          set(x, y, c);
+        }
+        if (y === yB) for (let x = Math.round(cx - hw); x <= Math.round(cx + hw); x++) if (rnd(x * 5.1 + k) > .8) set(x, y + 1, C.snow);
+      }
+      const n = Math.round(hwB * .9);
+      for (let i = 0; i < n; i++) {
+        const fy = .2 + rnd(i * 4.3 + k * 9) * .65, y = Math.round(yT + (yB - yT) * fy);
+        const hw = hwT + fy * (hwB - hwT) - 1.5;
+        const x = Math.round(cx + (rnd(i * 2.9 + k * 5) * 2 - 1) * hw);
+        orns.push([x, y, i + k * 7]);
+      }
+    });
+    G.star = [cx, top + 1];
+  }
+
+  function makeFlakes() {
+    flakes = [];
+    const n = Math.round(W * H / 55);
+    for (let i = 0; i < n; i++) {
+      const front = Math.random() > .55;
+      flakes.push({ x: Math.random() * W, y: Math.random() * H, v: front ? .55 + Math.random() * .6 : .3 + Math.random() * .2,
+                    p: Math.random() * 6.28, s: front && Math.random() > .75 ? 2 : 1, f: front });
+    }
+  }
+
+  // animated layer
+  let frame = 0, raf = 0, lastT = 0;
+  function tick(t) {
+    raf = requestAnimationFrame(tick);
+    if (t - lastT < 83) return;                  // 12 fps: pixel art, gentle on the projector laptop
+    lastT = t; frame++;
+    step(); draw();
+  }
+  const px = (x, y, w = 1, h = 1) => ctx.fillRect(x, y, w, h);
+
+  function step() {
+    const wind = .12 + Math.sin(frame * .006) * .18;
+    flakes.forEach(f => {
+      f.y += f.v;
+      f.x += Math.sin(frame * .07 + f.p) * (f.f ? .3 : .18) + wind * (f.f ? 1 : .6);
+      if (f.y > H + 2) { f.y = -2; f.x = Math.random() * W; }
+      if (f.x > W + 2) f.x -= W + 4; else if (f.x < -2) f.x += W + 4;
+    });
+  }
+
+  function draw() {
+    if (!base) return;
+    ctx.putImageData(base, 0, 0);
+
+    if (C.night) {
+      stars.forEach(([x, y, big], i) => {
+        if (rnd(i + Math.floor(frame / 4) * 17.3) < .12) return;
+        ctx.fillStyle = rnd(i * 9.1) > .7 ? "#FFFFFF" : "#8FA9D9";
+        px(x, y);
+        if (big && (frame + i) % 16 < 8) { ctx.fillStyle = "#8FA9D9"; px(x - 1, y); px(x + 1, y); px(x, y - 1); px(x, y + 1); }
+      });
+      lights.forEach(([x, y], i) => {
+        if (rnd(i * 3.3 + Math.floor(frame / 5) * 1.9) < .06) return;
+        ctx.fillStyle = C.lights[i % 3]; px(x, y);
+      });
+      // a few windows: a TV flickering, someone switching the light off and on
+      wins.forEach(([x, y, tv], i) => {
+        if (tv) { ctx.fillStyle = ["#7FA8FF", "#B9D0FF", "#5F86E0", "#E8F0FF"][(Math.floor(frame / 2) + i) % 4]; px(x, y, 2, 3); }
+        else if (rnd(i * 7.7 + Math.floor(frame / 30)) > .8) { ctx.fillStyle = C.winOff; px(x, y, 2, 3); }
+      });
+      ctx.fillStyle = "rgba(255,214,140,.13)";
+      const [lx, ly] = G.lampAt;
+      px(lx - 3, ly - 2, 7, 6); px(lx - 2, ly - 3, 5, 8);
+    }
+
+    // a wisp of smoke off the Gran Cono, like in the presepe
+    const sx = Math.round(G.L + G.vw * .645), sy = Math.round(G.plainY - G.vh - 1);
+    ctx.fillStyle = C.smoke;
+    for (let p = 0; p < 3; p++) {
+      const age = (frame * .08 + p * 1.6) % 8;
+      if (age > 6.5) continue;
+      const r = age < 2 ? 1 : 2, ox = sx + Math.floor(age * 2.4), oy = sy - 1 - Math.floor(age * 1.3);
+      px(ox - r + 1, oy - r, r * 2 - 1, r * 2 + 1); px(ox - r, oy - r + 1, r * 2 + 1, r * 2 - 1);
+    }
+
+    // luminarie: they chase for a while, then all shine together changing colour
+    const chase = Math.floor(frame / 60) % 2 === 0;
+    bulbs.forEach(([x, y, i]) => {
+      if (chase && (i + Math.floor(frame / 2)) % 4 === 0) return;
+      const c = BULBS[(chase ? i : i + Math.floor(frame / 6)) % BULBS.length];
+      if (C.night) { ctx.fillStyle = c + "40"; px(x - 1, y, 3, 1); px(x, y - 1, 1, 3); }
+      ctx.fillStyle = c; px(x, y);
+    });
+
+    // the tree: blinking baubles and the star
+    orns.forEach(([x, y, i]) => {
+      if (rnd(i * 1.7 + Math.floor(frame / 5) * 2.3) < .22) return;
+      const c = BULBS[i % BULBS.length];
+      if (C.night) { ctx.fillStyle = c + "48"; px(x - 1, y, 3, 1); px(x, y - 1, 1, 3); }
+      ctx.fillStyle = c; px(x, y);
+    });
+    const [tx, ty] = G.star;
+    ctx.fillStyle = "#FFD34E";
+    px(tx - 1, ty - 1, 3, 3); px(tx - 2, ty, 5, 1); px(tx, ty - 2, 1, 5);
+    if (frame % 12 < 6) { ctx.fillStyle = "#FFF4C2"; px(tx, ty - 3); px(tx, ty + 3); px(tx - 3, ty); px(tx + 3, ty); px(tx, ty); }
+    if (C.night) { ctx.fillStyle = "rgba(255,211,78,.14)"; px(tx - 4, ty - 2, 9, 5); px(tx - 2, ty - 4, 5, 9); }
+
+    // falling snow, the far flakes small and slow, the near ones bigger
+    flakes.forEach(f => {
+      ctx.fillStyle = f.f ? C.flake : C.flakeBack;
+      px(Math.round(f.x), Math.round(f.y), f.s, f.s);
+    });
+  }
+
+  // day / night
+  function applyTheme() {
+    C = root.dataset.theme === "light" ? DAY : NIGHT;
+    document.querySelector('meta[name="theme-color"]').content = C.sky[0];
+  }
+  function toggleTheme() {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("cm-theme", root.dataset.theme); } catch (e) {}
+    applyTheme(); paintStatic(); draw();
+  }
+
+  // full screen, screen always on, cursor out of the way
+  const fs = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function toggleFullscreen() {
+    const el = root;
+    if (!fs()) (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+    else (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
+  }
+  let lock = null;
+  async function keepAwake() {
+    if (lock || !("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+    try { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } catch (e) {}
+  }
+  let idleT = 0;
+  function wake() {
+    document.body.classList.remove("idle");
+    clearTimeout(idleT);
+    idleT = setTimeout(() => document.body.classList.add("idle"), 3000);
+  }
+
+  addEventListener("click", () => { toggleFullscreen(); keepAwake(); });
+  addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "f") { toggleFullscreen(); keepAwake(); }
+    else if (k === "n") { toggleTheme(); keepAwake(); }
+    else return;
+    e.preventDefault();
+  });
+  addEventListener("mousemove", wake);
+  addEventListener("touchstart", wake, { passive: true });
+
+  const run = () => {
+    cancelAnimationFrame(raf);
+    if (!document.hidden && !still) raf = requestAnimationFrame(tick);
+    if (!document.hidden) keepAwake();
+  };
+  const onResize = () => { resize(); draw(); };
+  addEventListener("resize", onResize);
+  if (window.visualViewport) visualViewport.addEventListener("resize", onResize);
+  document.addEventListener("visibilitychange", run);
+
+  applyTheme(); resize(); draw();
+  run(); wake();
+  window.cardito = { frame: n => { for (let i = 0; i < n; i++) { frame++; step(); } draw(); } };   // for screenshots
+})();
+</script>
+<script src="/track.js?v=1" defer></script>
+</body>
+</html>
