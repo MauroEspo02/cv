@@ -128,12 +128,14 @@ body.idle .aiuto{opacity:0}
   const get = (x, y) => { const i = (y * W + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
   const rect = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) set(x + i, y + j, c); };
 
-  // Vesuvio seen from the north (Cardito looks south-east): the Somma in front,
-  // broad and jagged on the left, the notch of the Valle del Gigante, then the
-  // Gran Cono with its truncated top a little higher on the right.
-  const PROFILE = [[0, 0], [.06, .06], [.14, .2], [.22, .4], [.28, .58], [.33, .73], [.37, .83], [.4, .88],
-                   [.43, .92], [.46, .895], [.49, .905], [.52, .86], [.545, .8], [.57, .82], [.6, .93],
-                   [.625, 1], [.665, 1], [.68, .985], [.71, .9], [.75, .74], [.8, .55], [.86, .36], [.92, .18], [1, .03]];
+  // Vesuvio as everyone knows it (traced from Mauro's photo): the pointed peak
+  // of the Somma on the left with a small rocky tooth beside it, the saddle of
+  // the Valle del Gigante, then the broad Gran Cono with its flat, truncated
+  // top, a little higher, and the long gentle flank down to the right.
+  const PROFILE = [[0, 0], [.064, .18], [.17, .43], [.234, .64], [.273, .82], [.305, .9], [.324, .85],
+                   [.345, .76], [.358, .79], [.371, .77], [.384, .745], [.396, .71], [.413, .73], [.435, .82],
+                   [.456, .94], [.473, .99], [.499, 1], [.524, 1], [.546, .94], [.575, .82], [.618, .64],
+                   [.661, .51], [.725, .39], [.81, .25], [.895, .11], [1, 0]];
   const prof = u => {
     if (u <= 0 || u >= 1) return 0;
     let i = 0; while (PROFILE[i + 1][0] < u) i++;
@@ -155,13 +157,13 @@ body.idle .aiuto{opacity:0}
     stars = []; lights = []; wins = []; bulbs = []; orns = [];
     const tall = H > W * 1.05;
     const plainY = Math.round(H * .66), groundY = Math.round(H * .86);
-    const vx = W * (tall ? .6 : .56), vw = Math.max(W * (tall ? 1.05 : .8), 110), vh = Math.min(H * .3, vw * .22);
+    const vx = W * (tall ? .5 : .55), vw = Math.max(W * (tall ? 1.15 : .92), 120), vh = Math.min(H * .3, vw * .19);
     const L = vx - vw / 2;
     G = { tall, plainY, groundY, vx, vw, vh, L };
     const mount = x => {
       const u = (x - L) / vw;
       let h = prof(u);
-      if (u > .28 && u < .56) h += (rnd(Math.floor(x)) - .5) * .045;   // the jagged rim of the Somma
+      if (u > .33 && u < .42) h += (rnd(Math.floor(x)) - .5) * .03;    // the rough rim of the Somma
       return Math.max(0, h) * vh;
     };
 
@@ -204,12 +206,12 @@ body.idle .aiuto{opacity:0}
 
     // Vesuvio with its snow cap; the light comes from the left, each summit
     // throws a diagonal shadow down its right side, snow runs down the gullies
-    const peaks = [[.43, .55], [.645, 2]];
+    const peaks = [[.305, .4], [.51, 2]];
     for (let x = Math.max(0, Math.floor(L)); x < Math.min(W, Math.ceil(L + vw)); x++) {
       const top = Math.round(plainY - mount(x));
       if (top >= plainY) continue;
       const u = (x - L) / vw;
-      const pk = u < .55 ? 0 : 1;
+      const pk = u < peaks[0][1] ? 0 : 1;
       const px = L + peaks[pk][0] * vw, ptop = plainY - mount(px);
       const sl = .52 + (rnd(Math.floor(x / 4) * 1.7) - .5) * .14;
       for (let y = top; y < plainY; y++) {
@@ -560,7 +562,7 @@ body.idle .aiuto{opacity:0}
     }
 
     // a wisp of smoke off the Gran Cono, like in the presepe
-    const sx = Math.round(G.L + G.vw * .645), sy = Math.round(G.plainY - G.vh - 1);
+    const sx = Math.round(G.L + G.vw * .51), sy = Math.round(G.plainY - G.vh - 1);
     ctx.fillStyle = C.smoke;
     for (let p = 0; p < 3; p++) {
       const age = (frame * .08 + p * 1.6) % 8;
