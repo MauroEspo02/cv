@@ -34,7 +34,12 @@ export async function onRequestPost({ request, env }) {
 
     const rows = [];
     for (const ev of events) {
-      if (ev.k === "view") rows.push(["view", "", 1, 0]);
+      if (ev.k === "view") {
+        rows.push(["view", "", 1, 0]);
+        /* il paese lo dice Cloudflare: si somma solo il codice a due lettere, niente IP */
+        const c = request.cf && request.cf.country;
+        if (typeof c === "string" && /^([A-Z]{2}|T1)$/.test(c) && c !== "XX") rows.push(["country", c.toLowerCase(), 1, 0]);
+      }
       else if (ev.k === "click" && typeof ev.n === "string" && NAME.test(ev.n)) rows.push(["click", ev.n, 1, 0]);
       else if (ev.k === "time" && Number.isFinite(ev.ms) && ev.ms >= 1000) {
         const ms = Math.min(Math.round(ev.ms), 30 * 60 * 1000);
