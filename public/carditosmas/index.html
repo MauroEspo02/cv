@@ -85,7 +85,12 @@ body.idle .aiuto{opacity:0}
     post: "#0B1424", lamp: "#FFE3A0", wire: "#0C1526",
     car: "#2B3550", glass: "#0F1A2E", tyre: "#0A111C",
     smoke: "#3A5076", flakeBack: "#93A6CB", flake: "#FFFFFF",
-    lights: ["#FFD27A", "#FFE9B0", "#FFC15A"]
+    lights: ["#FFD27A", "#FFE9B0", "#FFC15A"],
+    pz: { wall: "#BDB5A2", wallLit: "#CDC5B1", wallSh: "#9A9280", slab: "#D4CDBB", trim: "#6E2B24", shutter: "#5C1D1E", shutter2: "#461617",
+          glass: "#141B27", glassHi: "#2C3648", winDark: "#1E2633", winLit: "#FFE9B0", blind: "#F3E2B8", blind2: "#D6BC86", wood: "#2A1E1A",
+          porch: "#E8D2A4", door: "#EDB664", bars: "#5E4228", lampW: "#FFF4CC", hedge: "#12291B", hedge2: "#1B3926",
+          pergola: "#2B211C", pergolaLit: "#F2C36B", awning: "#D9D4C8", awningSh: "#AEA99E", pole: "#5E2620", globe: "#FFF6DA", ac: "#9EA1A0",
+          flower: "#C8352E" }
   };
   const DAY = {
     night: false,
@@ -105,7 +110,12 @@ body.idle .aiuto{opacity:0}
     post: "#2B3A4A", lamp: "#F4EED6", wire: "#5B6878",
     car: "#C8463D", glass: "#7F97AB", tyre: "#1B2430",
     smoke: "#F4F7FA", flakeBack: "#F4F8FC", flake: "#FFFFFF",
-    lights: null
+    lights: null,
+    pz: { wall: "#EAE2CE", wallLit: "#F4EEDF", wallSh: "#CFC5AE", slab: "#F7F3E9", trim: "#8E3A2E", shutter: "#7A2A28", shutter2: "#62201F",
+          glass: "#3E4A55", glassHi: "#5C6B78", winDark: "#4D6A80", winLit: "#4D6A80", blind: "#C9CED3", blind2: "#AEB4BA", wood: "#4A3428",
+          porch: "#EAE2CE", door: "#8C6A48", bars: "#4A3428", lampW: "#F4EED6", hedge: "#2E5A3A", hedge2: "#3F7350",
+          pergola: "#5A4434", pergolaLit: "#7A6048", awning: "#F4F1EA", awningSh: "#D6D2C8", pole: "#7A2A28", globe: "#F4F1EA", ac: "#D8DAD6",
+          flower: "#D8433A" }
   };
   const BULBS = ["#FF5A4E", "#FFD34E", "#5EE08A", "#5FB8FF", "#FFFFFF", "#FF8AD8"];
   let C = NIGHT;
@@ -125,6 +135,7 @@ body.idle .aiuto{opacity:0}
     const i = (y * W + x) * 4, c = rgb(hex);
     d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
   };
+  const key = (x, y) => { if (x < 0 || y < 0 || x >= W || y >= H) return -1; const i = (y * W + x) * 4; return d[i] << 16 | d[i + 1] << 8 | d[i + 2]; };
   const get = (x, y) => { const i = (y * W + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
   const rect = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) set(x + i, y + j, c); };
 
@@ -233,7 +244,7 @@ body.idle .aiuto{opacity:0}
         if (y === top) c = snow ? (sh ? C.snow : C.snowTop) : C.ridge;
         set(x, y, c);
         // the towns on the lower slopes (Somma Vesuviana, Ottaviano...) light up at night
-        if (C.night && !snow && hn < .18 && rnd(x * 13.1 + y * 7.7) > .95) lights.push([x, y]);
+        if (C.night && !snow && hn < .18 && rnd(x * 13.1 + y * 7.7) > .95) lights.push([x, y, key(x, y)]);
       }
     }
 
@@ -242,7 +253,7 @@ body.idle .aiuto{opacity:0}
       const hh = 1 + Math.floor(rnd(Math.floor(x / 3) * 2.1) * 2.4);
       for (let y = plainY - hh; y < plainY + 2; y++) {
         set(x, y, C.farTown);
-        if (C.night && rnd(x * 5.3 + y * 3.1) > .87) lights.push([x, y]);
+        if (C.night && rnd(x * 5.3 + y * 3.1) > .87) lights.push([x, y, key(x, y)]);
       }
       if (rnd(x * 7.3) > .82) set(x, plainY - hh - 1, C.night ? C.farTown : C.snow);
     }
@@ -267,15 +278,17 @@ body.idle .aiuto{opacity:0}
     church(churchX, groundY, churchW);
     campanile(campX, groundY, campW, Math.round(H * .56));
     const piazza = [churchX - 1, churchX + churchW + 1];
-    const tops = houses(groundY, .05, .1, 2, false, [piazza]);
+    const pzK = !tall && W >= 200 ? 1.5 : 1;
+    const pzX = tall ? W - Math.round(56 * pzK) : Math.round(W * .62);
+    const tops = houses(groundY, .05, .1, 2, false, [piazza, [pzX - 2, pzX + Math.round(50 * pzK)]]);
 
     // luminarie across the piazza, in front of the church
     const lt = tops.find(b => b.x + b.w >= piazza[0] - 1 && b.x < piazza[0]);
     const rt = tops.find(b => b.x <= piazza[1] + 1 && b.x + b.w > piazza[1]);
     if (lt && rt) festoon(piazza[0] - 1, lt.top + 2, piazza[1] + 1, rt.top + 2, 5);
     // and between two houses further along
-    const far = tops.filter(b => b.x > W * .6 && b.x < W * .85);
-    if (far.length > 2) festoon(far[0].x + 1, far[0].top + 2, far[2].x + far[2].w - 2, far[2].top + 2, 4);
+    const far = tops.filter(b => b.x > W * .42 && b.x + b.w < pzX - 3);
+    if (far.length > 1) { const z = far[Math.min(2, far.length - 1)]; festoon(far[0].x + 1, far[0].top + 2, z.x + z.w - 2, z.top + 2, 4); }
 
     // the street, under the snow
     for (let y = groundY; y < H; y++) {
@@ -288,10 +301,14 @@ body.idle .aiuto{opacity:0}
       if (rnd(x * 1.7 + y1) > .25) set(x, y1 + 3, C.track);
     }
 
-    car(Math.round(W * (tall ? .58 : .64)), y1 - 1);
-    lamp(Math.round(W * (tall ? .86 : .9)), groundY + 3, Math.round(H * .21));
+    palazzo(pzX, groundY + 3, pzK);
+    car(Math.round(W * (tall ? .42 : .47)), y1 - 1);
+    lamp(tall ? pzX - 4 : Math.min(W - 2, pzX + Math.round(56 * pzK) + 5), groundY + 3, Math.round(H * .21));
     tree(Math.round(W * (tall ? .18 : .11)), H - 3, Math.round(H * (tall ? .3 : .42)));
 
+    // little lights stay only where nothing was drawn over them afterwards (tree, palazzo, bell tower...)
+    const seen = a => key(a[0], a[1]) === a[a.length - 1];
+    lights = lights.filter(seen); bulbs = bulbs.filter(seen); wins = wins.filter(seen);
     base = id;
   }
 
@@ -345,7 +362,7 @@ body.idle .aiuto{opacity:0}
         if (C.night) {
           const lit = r(wx * .13 + wy * .7) > (back ? .55 : .45);
           rect(wx, wy, 2, 3, lit ? C.win[Math.floor(r(wx + wy) * 3)] : C.winOff);
-          if (lit && !back) { const q = r(wx * .91 + wy * .3); if (q > .9) wins.push([wx, wy, 1]); else if (q > .75) wins.push([wx, wy, 0]); }
+          if (lit && !back) { const q = r(wx * .91 + wy * .3); if (q > .9) wins.push([wx, wy, 1, key(wx, wy)]); else if (q > .75) wins.push([wx, wy, 0, key(wx, wy)]); }
         } else {
           rect(wx, wy, 2, 3, C.win[0]);
           set(wx, wy, C.door);
@@ -358,7 +375,7 @@ body.idle .aiuto{opacity:0}
       const dx = x0 + Math.floor(w / 2) - 1, shop = r(11) > .6;
       rect(dx, baseY - 4, 3, 4, C.night && shop ? C.shop : C.door);
       // fairy lights under the cornice
-      if (r(12) > .5) for (let x = x0 + 1; x < x0 + w - 1; x += 2) bulbs.push([x, top + 1, bulbs.length]);
+      if (r(12) > .5) for (let x = x0 + 1; x < x0 + w - 1; x += 2) bulbs.push([x, top + 1, bulbs.length, key(x, top + 1)]);
     }
   }
 
@@ -423,12 +440,98 @@ body.idle .aiuto{opacity:0}
     rect(rx - 3, baseY - 9, 7, 1, C.snowTop);
   }
 
+  // Mauro's palazzo, from his photo: cream walls with red-brown bands, the
+  // stair tower rising above the roof, cantilevered balconies with dark glass
+  // railings, bordeaux shutters, the lit entrance, the hedge on the left, the
+  // pergola with its white awning and the globe lamp on the right
+  function palazzo(x0, b, k) {
+    const P = C.pz;
+    // drawn on a 1-unit plan, scaled by k on the same pixel grid; h counts up from the ground
+    const X = v => Math.round(v * k);
+    const R = (x, h, w, hh, c) => { const xa = X(x), xb = X(x + w), ha = X(h), hb = X(h + hh); rect(x0 + xa, b - hb, xb - xa, hb - ha, c); };
+    const S = (x, h, c) => R(x, h, 1, 1, c);
+    const box = (x, h, w, hh) => [x0 + X(x), b - X(h + hh), X(x + w) - X(x), X(h + hh) - X(h)];
+    const snowRow = (x, h, w) => {
+      R(x, h, w, 1, C.snowTop);
+      for (let i = 0; i < w; i++) if (rnd((x0 + x + i) * .53 + h) > .74) S(x + i, h + 1, C.snowTop);
+    };
+    const shutters = (x, h, w, hh) => { for (let k = 0; k < hh; k++) R(x, h + k, w, 1, k % 2 ? P.shutter2 : P.shutter); };
+
+    // walls, lit from the left
+    R(3, 0, 43, 25, P.wall); R(3, 0, 2, 25, P.wallLit); R(45, 0, 1, 25, P.wallSh);
+    // roof: the left cornice, the right one with its parapet and the AC unit, a chimney
+    R(1, 25, 17, 1, P.trim); R(1, 26, 17, 1, P.slab); snowRow(0, 27, 18);
+    R(27, 25, 21, 1, P.trim); R(27, 26, 21, 1, P.slab); snowRow(42, 27, 6);
+    R(28, 27, 14, 2, P.wall); R(41, 27, 1, 2, P.wallSh); snowRow(27, 29, 16);
+    R(30, 27, 3, 2, P.ac); S(31, 27, P.glass);
+    R(28, 31, 1, 2, P.wall); S(28, 33, C.snowTop);
+
+    // the stair tower: its two faces in shade, the front lit, a flared cap
+    R(18, 0, 9, 32, P.wallLit); R(18, 0, 2, 32, P.wall); R(25, 0, 2, 32, P.wallSh);
+    R(17, 32, 11, 1, P.trim); R(16, 33, 13, 1, P.slab); snowRow(16, 34, 13);
+    R(21, 28, 3, 3, P.winDark); R(21, 27, 3, 1, C.snowTop);
+    [[19, 28], [25, 28]].forEach(([x, h]) => R(x, h, 1, 3, P.glass));
+    G.stair = [];
+    [13, 21].forEach(h => {
+      R(21, h, 3, 4, P.winLit); R(21, h - 1, 3, 1, C.snowTop);
+      R(19, h, 1, 4, P.winLit); R(25, h, 1, 4, P.winLit);
+      G.stair.push(box(21, h, 3, 4), box(19, h, 1, 4), box(25, h, 1, 4));
+    });
+
+    // left wing: two windows on the second floor (one with the blind down and the light on),
+    // the balcony with the striped awning underneath, the first-floor door and shutters
+    R(7, 19, 3, 6, P.winDark); R(6, 19, 1, 6, P.wood); R(10, 19, 1, 6, P.wood);
+    for (let k = 0; k < 6; k++) R(12, 19 + k, 3, 1, k % 2 ? P.blind2 : P.blind);
+    R(11, 19, 1, 6, P.wood); R(15, 19, 1, 6, P.wood);
+    for (let x = 1; x <= 12; x++) S(x, 16, x % 2 ? P.awning : P.trim);
+    R(0, 17, 15, 1, P.trim); R(0, 18, 15, 1, P.slab); R(0, 19, 15, 1, P.glass); R(0, 20, 15, 1, P.glassHi); snowRow(0, 21, 15);
+    for (let x = 1; x < 15; x += 2) bulbs.push([x0 + X(x), b - X(21), bulbs.length, key(x0 + X(x), b - X(21))]);
+    R(6, 12, 3, 5, P.wood); shutters(13, 13, 3, 4); R(13, 12, 3, 1, C.snowTop);
+    R(3, 10, 10, 1, P.trim); R(3, 11, 10, 1, P.slab); R(3, 12, 10, 1, P.glass); snowRow(3, 13, 10);
+    S(5, 23, C.night ? P.lampW : P.wallSh);
+
+    // right wing: bordeaux shutters, two balconies with dark glass
+    shutters(28, 19, 3, 6); shutters(35, 20, 3, 5); shutters(29, 13, 3, 4); shutters(36, 13, 3, 4);
+    R(28, 18, 3, 1, C.snowTop); R(29, 12, 3, 1, C.snowTop);
+    R(32, 17, 17, 1, P.trim); R(32, 18, 17, 1, P.slab); R(32, 19, 17, 1, P.glass); R(32, 20, 17, 1, P.glassHi); snowRow(32, 21, 17);
+    for (let x = 33; x < 49; x += 2) bulbs.push([x0 + X(x), b - X(21), bulbs.length, key(x0 + X(x), b - X(21))]);
+    R(32, 10, 18, 1, P.trim); R(32, 11, 18, 1, P.slab); R(32, 12, 18, 1, P.glass); snowRow(32, 13, 18);
+    R(28, 2, 4, 6, P.wood);
+
+    // the entrance: a lamp over the door, the glass door with its bars, the gate
+    R(14, 0, 11, 9, P.porch);
+    R(13, 9, 13, 1, P.trim); snowRow(13, 10, 13);
+    R(16, 0, 6, 7, P.door); for (let x = 17; x < 22; x += 2) R(x, 0, 1, 7, P.bars);
+    R(18, 8, 2, 1, P.lampW);
+    R(14, 3, 11, 1, P.bars); for (let x = 14; x < 25; x += 2) R(x, 0, 1, 3, P.bars);
+    G.porch = [x0 + X(19), b - X(9)];
+
+    // the pergola with the white awning, flowers, and the globe lamp in front
+    R(33, 0, 20, 9, P.pergola);
+    for (let x = 35; x < 51; x += 4) R(x, 3, 2, 4, P.pergolaLit);
+    R(33, 9, 20, 1, P.awning); snowRow(50, 10, 3);
+    [[41, 8, 7], [38, 7, 13], [35, 6, 19], [34, 5, 22]].forEach(([x, h, w], k) => R(x, h, w, 1, k === 3 ? P.awningSh : k === 0 ? C.snowTop : P.awning));
+    for (let x = 36; x < 56; x++) { if (rnd(x * 1.9) > .45) S(x, 0, P.hedge2); if (rnd(x * 2.7) > .62) S(x, 1, P.flower); }
+    R(37, 0, 1, 8, P.pole); R(36, 8, 3, 2, P.globe); S(37, 10, C.snowTop);
+    G.globe = [x0 + X(37), b - X(9)];
+
+    // the hedge on the left, dusted with snow
+    for (let x = -3; x <= 14; x++) {
+      const top = Math.round(12 - ((x - 5) / 9) ** 2 * 6);
+      for (let h = 0; h <= top; h++) {
+        let c = dith(x0 + x, b - h, .45) ? P.hedge2 : P.hedge;
+        if (h === top || (h === top - 1 && rnd(x * 3.1) > .5) || (h > top - 4 && rnd(x * 7.3 + h) > .82)) c = C.snowTop;
+        S(x, h, c);
+      }
+    }
+  }
+
   function festoon(x1, y1, x2, y2, sag) {
     const n = Math.max(2, Math.abs(x2 - x1));
     for (let i = 0; i <= n; i++) {
       const t = i / n, x = Math.round(x1 + (x2 - x1) * t), y = Math.round(y1 + (y2 - y1) * t + sag * 4 * t * (1 - t));
       set(x, y, C.wire);
-      if (i % 3 === 1) bulbs.push([x, y + 1, bulbs.length]);
+      if (i % 3 === 1) bulbs.push([x, y + 1, bulbs.length, key(x, y + 1)]);
     }
   }
 
@@ -508,7 +611,7 @@ body.idle .aiuto{opacity:0}
 
   function makeFlakes() {
     flakes = [];
-    const n = Math.round(W * H / 55);
+    const n = Math.round(W * H / 150);
     for (let i = 0; i < n; i++) {
       const front = Math.random() > .55;
       flakes.push({ x: Math.random() * W, y: Math.random() * H, v: front ? .55 + Math.random() * .6 : .3 + Math.random() * .2,
@@ -559,6 +662,13 @@ body.idle .aiuto{opacity:0}
       ctx.fillStyle = "rgba(255,214,140,.13)";
       const [lx, ly] = G.lampAt;
       px(lx - 3, ly - 2, 7, 6); px(lx - 2, ly - 3, 5, 8);
+      // the palazzo: the stair light on its timer goes off now and then, the globe and the door lamp glow
+      if (Math.floor(frame / 120) % 4 === 3) { ctx.fillStyle = C.pz.winDark; G.stair.forEach(([x, y, w, h]) => px(x, y, w, h)); }
+      ctx.fillStyle = "rgba(255,240,200,.14)";
+      const [gx, gy] = G.globe;
+      px(gx - 3, gy - 2, 7, 5); px(gx - 2, gy - 3, 5, 7);
+      const [dx, dy] = G.porch;
+      px(dx - 4, dy, 8, 4); px(dx - 3, dy - 1, 6, 6);
     }
 
     // a wisp of smoke off the Gran Cono, like in the presepe
