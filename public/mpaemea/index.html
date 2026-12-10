@@ -391,6 +391,48 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
 .mini.draft .row{display:flex;gap:3%;margin-top:auto}
 .mini.draft .row span{flex:1;font-family:var(--mono);font-size:2.6cqw;border:1px solid var(--line);padding:3%;text-align:center;border-radius:4px}
 .cmp .why{margin-top:14px;font-size:14px;color:var(--ink-2)}
+/* newsletter-style final email */
+.mail.m-news .body{padding:0 0 5%}
+.m-news .util{display:flex;justify-content:center;gap:8px 14px;flex-wrap:wrap;padding:3.5% 5% 2.5%;font-size:max(8.5px,2.1cqw);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.m-news .util span+span::before{content:"|";margin-right:14px;color:var(--ink-3)}
+@container (max-width:420px){.m-news .util span:nth-child(2){display:none}}
+.m-news .mast{font-size:15cqw;font-weight:800;letter-spacing:-.06em;line-height:.85;text-align:center;color:var(--ink);padding:1% 4% 4%;white-space:nowrap}
+.m-news .hero{position:relative;background:var(--green);color:#fff;padding:7% 7% 8%;overflow:hidden}
+.m-news .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.18) 0 2px,transparent 3px) 0 0/14px 14px;opacity:.6;pointer-events:none}
+.m-news .hero .k{font-size:30cqw;font-weight:800;letter-spacing:-.065em;line-height:.85;color:var(--lime);position:relative}
+.m-news .hero .t{font-size:max(15px,5.4cqw);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:3%;position:relative;max-width:16em}
+.m-news .hero .t .ser{color:var(--lime)}
+.m-news .hero .cr{position:absolute;right:5%;bottom:4%;font-size:max(8px,2cqw);opacity:.7;letter-spacing:.08em;text-transform:uppercase}
+.m-news .finds{list-style:none;padding:4% 7% 0;display:grid;gap:2.5%}
+.m-news .finds li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:max(12px,3.2cqw);color:var(--ink);padding:2.5% 0;border-bottom:1px solid var(--line)}
+.m-news .finds b{font-size:max(10px,2.4cqw);color:var(--green);letter-spacing:.1em}
+.m-news .btn-m{display:block;width:max-content;margin:6% auto 0;background:var(--ink);color:#fff;font-weight:700;font-size:max(12px,3.4cqw);padding:3.2% 8%;border-radius:999px}
+.m-news .sig{margin:7% 7% 0;padding-top:4%;border-top:1px solid var(--line);font-size:max(9px,2.4cqw);color:var(--ink-3);display:flex;justify-content:space-between;gap:10px}
+/* phone */
+.phone-b{margin-top:96px;align-items:center;row-gap:32px}
+.phone{grid-column:2/6;justify-self:center;width:min(300px,100%);aspect-ratio:9/19;border-radius:44px;background:#0b0b12;padding:10px;box-shadow:0 30px 60px -30px rgba(12,12,40,.5)}
+.ph-scr{height:100%;border-radius:36px;background:linear-gradient(160deg,#3b3bff 0%,#0000FE 45%,#07074a 100%);padding:44px 12px 12px;color:#fff;position:relative;overflow:hidden}
+.ph-scr::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:14px;background:#0b0b12}
+.ph-time{text-align:center;font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.ph-date{text-align:center;font-size:14px;font-weight:600;opacity:.85;margin:4px 0 26px}
+.ntf{background:rgba(255,255,255,.82);color:var(--ink);border-radius:16px;padding:10px 12px;margin-bottom:8px;font-size:12px;line-height:1.3;backdrop-filter:blur(8px);opacity:0;transform:translateY(-16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.ntf .n-hd{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--ink-3);margin-bottom:4px}
+.ntf .n-hd span:last-child{margin-left:auto}
+.ntf .n-ic{width:16px;height:16px;border-radius:4px;background:var(--green)}
+.ntf b{font-size:12.5px}
+.ntf .n-s{font-weight:600}
+.ntf .n-p{color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ntf.n-draft{opacity:0}
+.phone-b.in .ntf.n-draft{opacity:.55;transform:none;transition-delay:.3s}
+.phone-b.in .ntf.n-final{opacity:1;transform:none;transition-delay:1.1s;box-shadow:0 0 0 2px var(--lime)}
+.ph-txt{grid-column:7/-1}
+.ph-txt h3{font-size:clamp(24px,2.6vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:10px 0 14px}
+.ph-txt p{color:var(--ink-2);max-width:32em}
+.ph-rules{list-style:none;margin-top:18px;border-top:1px solid var(--ink)}
+.ph-rules li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ph-rules b{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);padding-top:2px}
+@media (max-width:960px){.phone,.ph-txt{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.ntf{opacity:1;transform:none}.ntf.n-draft{opacity:.55}}
 /* draft → final animation + side by side */
 .cx{margin-top:8px}
 .cx+.cx{margin-top:72px}
@@ -953,70 +995,12 @@ body.show-attn .alegend{opacity:1;transform:none}
     <div class="grid sec-head rv">
       <div class="num"><b>04</b>Method</div>
       <h2 data-hot="1">Before anything goes out, <span class="ser">I check where the eye lands.</span></h2>
-      <p data-hot="2">Every piece on this page is built on a grid and checked with an attention map, following three studies on visual attention (below). Here are a quotecard and an email, each as a first draft and as the final version: the message did not change, the design did.</p>
+      <p data-hot="2">Every piece on this page is built on a grid and checked with an attention map, following three studies on visual attention (below). Here is one email, as a first draft and as the final version: the message did not change, the design did. Then, how it lands on a phone.</p>
     </div>
 
-
-    <div class="cx rv" data-cx="quote">
-      
-      <div class="cx-bar">
-        <ol class="cx-steps" aria-label="Steps"><li class="on">Draft</li><li>Final</li><li>Side by side</li></ol>
-        <div class="cx-ctrl"><button class="cx-replay" type="button" aria-label="Replay the animation">&#8635; Replay</button><button class="cx-prev" type="button" aria-label="Previous">&larr;</button><button class="cx-next" type="button" aria-label="Next">&rarr;</button></div>
-      </div>
-      <div class="cx-track">
-        <div class="cx-slide cx-anim">
-          <div class="cx-stage">
-            <div class="cx-l cx-d"><div class="piece"><div class="frame mini draft" data-attn='[[24,12,150,1],[50,27,170,2],[30,44,120,3],[50,62,160,4],[50,90,130,5]]' data-cols="4" data-always="1">
-          <div class="logo" data-fix="1" data-w=".75"><i></i>Local Stories</div>
-          <div class="h" data-fix="2" data-w=".7">Did you know that MPA members invest in local productions across Europe?</div>
-          <div class="n" data-fix="3" data-w=".6">150+</div>
-          <div class="b" data-fix="4" data-w=".55">This is the number of local-language films and series financed or first released by MPA members in Italy, according to the MPA EMEA report published in January 2026.</div>
-          <div class="row" data-fix="5" data-w=".5"><span>#Film</span><span>#Italy</span><span>#Europe</span><span>#Culture</span></div>
-        </div></div></div>
-            <div class="cx-l cx-f"><div class="piece"><div class="frame quotecard mini" data-attn='[[28,60,230,1],[42,80,180,2],[22,94,80,3]]' data-cols="4" data-always="1">
-          <div class="top"><span>Italy</span><span>MPA EMEA · 2026</span></div>
-          <div class="k" data-fix="1">150+</div>
-          <div class="t" data-fix="2" data-w=".65">local-language films and series financed or first released by MPA members <span class="ser">in Italy.</span></div>
-          <div class="src" data-fix="3" data-w=".3"><span>Source: MPA EMEA, January 2026</span><span>#LocalStories</span></div>
-        </div></div></div>
-            <span class="cx-wipe" aria-hidden="true"></span>
-          </div>
-          <ol class="cx-story">
-            <li class="cx-sd"><span class="pill">Draft</span><b>Attention spread over five elements</b><p>Logo, question, number and paragraph compete. With many similar peaks, nothing stands out <span class="cite">(Itti et al., 1998)</span> and the eye has no clear place to start.</p></li>
-            <li class="cx-sf"><span class="pill">Final</span><b>One focal point, one clear path</b><p>The number becomes the headline and the single strongest peak. The sentence repeats it in words <span class="cite">(Borkin et al., 2016)</span>, the source sits quietly at the bottom.</p></li>
-            <li class="cx-hint"><button type="button" class="cx-go">Swipe for the side by side <span>&rarr;</span></button></li>
-          </ol>
-        </div>
-        <div class="cx-slide cx-side">
-          <div class="grid compare">
-      <div class="cmp">
-        <div class="tagline"><span class="pill">Draft</span><span>Attention spread over five elements</span></div>
-        <div class="piece"><div class="frame mini draft" data-attn='[[24,12,150,1],[50,27,170,2],[30,44,120,3],[50,62,160,4],[50,90,130,5]]' data-cols="4" data-always="1">
-          <div class="logo" data-fix="1" data-w=".75"><i></i>Local Stories</div>
-          <div class="h" data-fix="2" data-w=".7">Did you know that MPA members invest in local productions across Europe?</div>
-          <div class="n" data-fix="3" data-w=".6">150+</div>
-          <div class="b" data-fix="4" data-w=".55">This is the number of local-language films and series financed or first released by MPA members in Italy, according to the MPA EMEA report published in January 2026.</div>
-          <div class="row" data-fix="5" data-w=".5"><span>#Film</span><span>#Italy</span><span>#Europe</span><span>#Culture</span></div>
-        </div></div>
-        <p class="why">Logo, question, number and paragraph compete. With many similar peaks, nothing stands out <span class="cite">(Itti et al., 1998)</span> and the eye has no clear place to start.</p>
-      </div>
-      <div class="cmp final">
-        <div class="tagline"><span class="pill">Final</span><span>One focal point, one clear path</span></div>
-        <div class="piece"><div class="frame quotecard mini" data-attn='[[28,60,230,1],[42,80,180,2],[22,94,80,3]]' data-cols="4" data-always="1">
-          <div class="top"><span>Italy</span><span>MPA EMEA · 2026</span></div>
-          <div class="k" data-fix="1">150+</div>
-          <div class="t" data-fix="2" data-w=".65">local-language films and series financed or first released by MPA members <span class="ser">in Italy.</span></div>
-          <div class="src" data-fix="3" data-w=".3"><span>Source: MPA EMEA, January 2026</span><span>#LocalStories</span></div>
-        </div></div>
-        <p class="why">The number becomes the headline and the single strongest peak. The sentence repeats it in words <span class="cite">(Borkin et al., 2016)</span>, the source sits quietly at the bottom.</p>
-      </div>
-    </div>
-        </div>
-      </div>
-    </div>
 
     <div class="cx rv" data-cx="mail">
-      <h3 class="sub">The same rule, in an email.</h3>
+      <h3 class="sub">One email, <span class="ser">draft and final.</span></h3>
       <div class="cx-bar">
         <ol class="cx-steps" aria-label="Steps"><li class="on">Draft</li><li>Final</li><li>Side by side</li></ol>
         <div class="cx-ctrl"><button class="cx-replay" type="button" aria-label="Replay the animation">&#8635; Replay</button><button class="cx-prev" type="button" aria-label="Previous">&larr;</button><button class="cx-next" type="button" aria-label="Next">&rarr;</button></div>
@@ -1027,58 +1011,62 @@ body.show-attn .alegend{opacity:1;transform:none}
             <div class="cx-l cx-d"><div class="piece"><div class="frame mail m-draft" data-attn='[[40,10,150,1],[40,30,150,2],[50,55,150,3],[40,78,140,4],[40,95,110,5]]' data-cols="4" data-always="1">
           <div class="inbox">
             <div class="lbl">Inbox</div>
-            <div class="from" data-fix="5" data-w=".5"><b>newsletter@mpa-emea</b><span>09:12</span></div>
-            <div class="subj" data-fix="1" data-w=".7">MPA EMEA Newsletter, December 2026, Issue 12</div>
-            <div class="pre">Dear colleagues, as the year comes to an end we would like to share some updates</div>
+            <div class="from" data-fix="5" data-w=".5"><b>Research newsletter</b><span>08:30</span></div>
+            <div class="subj" data-fix="1" data-w=".7">Newsletter, June 2027, Issue 3</div>
+            <div class="pre">Dear readers, as summer begins I would like to share some updates on my research</div>
           </div>
           <div class="body">
-            <div class="logo"><i></i>MPA EMEA</div>
-            <p data-fix="2" data-w=".65">Dear colleagues, as the year comes to an end we would like to share some updates on the activities of our members across Europe.</p>
-            <p data-fix="3" data-w=".6">Among other things, our report shows that members financed or first released over 150 local-language films and series in Italy, as well as many in Germany, Poland and Spain.</p>
-            <ul data-fix="4" data-w=".55"><li>Read the full report</li><li>See our events calendar</li><li>Follow us on LinkedIn</li></ul>
+            <div class="logo"><i></i>Research newsletter</div>
+            <p data-fix="2" data-w=".65">Dear readers, as summer begins I would like to share some updates on my research on music and digital markets.</p>
+            <p data-fix="3" data-w=".6">Among other things, my paper finds that around 29% of listeners still used illegal or unauthorised channels in 2023, and that several factors besides price play a role.</p>
+            <ul data-fix="4" data-w=".55"><li>Read the full paper</li><li>See my other projects</li><li>Follow me on LinkedIn</li></ul>
             <div class="foot">You are receiving this email because you subscribed. Unsubscribe · Privacy</div>
           </div>
         </div></div></div>
-            <div class="cx-l cx-f"><div class="piece"><div class="frame mail m-final" data-attn='[[45,12,170,1],[25,42,200,2],[45,60,160,3],[25,78,130,4]]' data-cols="4" data-always="1">
+            <div class="cx-l cx-f"><div class="piece"><div class="frame mail m-news" data-attn='[[45,9,170,1],[30,47,210,2],[45,60,160,3],[40,86,130,4]]' data-cols="4" data-always="1">
           <div class="inbox">
             <div class="lbl">Inbox</div>
-            <div class="from"><b>Mauro Esposito · MPA EMEA</b><span>09:12</span></div>
-            <div class="subj" data-fix="1">150+ local films and series in Italy, backed by MPA members</div>
-            <div class="pre" data-fix="5" data-w=".35">The 2026 factsheet on one page</div>
+            <div class="from"><b>Mauro Esposito</b><span>08:30</span></div>
+            <div class="subj" data-fix="1">Why do people still pirate music?</div>
+            <div class="pre" data-fix="5" data-w=".35">29% still do. Three findings from my paper, in two minutes.</div>
           </div>
           <div class="body">
-            <div class="kick">Factsheet · Italy</div>
-            <div class="k" data-fix="2">150+</div>
-            <div class="t" data-fix="3" data-w=".65">local-language films and series financed or first released by MPA members in Italy.</div>
-            <span class="btn" data-fix="4" data-w=".55">Read the factsheet →</span>
-            <div class="sig"><span>Source: MPA EMEA, January 2026</span><span>Unsubscribe</span></div>
+            <div class="util"><span>Fête de la musique · 21 June</span><span>View in browser</span><span><u>Read the paper</u></span></div>
+            <div class="mast">Music piracy</div>
+            <div class="hero"><div class="k" data-fix="2">29%</div><div class="t" data-fix="3">of listeners still pirate music <span class="ser">in the streaming era.</span></div><div class="cr">IFPI, 2023</div></div>
+            <ol class="finds">
+              <li><b>01</b>Price isn't everything: a subscription is also a commitment.</li>
+              <li><b>02</b>A better legal service beats a bigger stick.</li>
+              <li><b>03</b>"Everyone does it" can make piracy look normal.</li>
+            </ol>
+            <span class="btn-m" data-fix="4" data-w=".55">Read the paper →</span>
+            <div class="sig"><span>Mauro Esposito · mauroesposito19.com</span><span>Unsubscribe</span></div>
           </div>
         </div></div></div>
             <span class="cx-wipe" aria-hidden="true"></span>
           </div>
           <ol class="cx-story">
-            <li class="cx-sd"><span class="pill">Draft</span><b>The news is buried in the third line</b><p>The subject only says "newsletter", and the number sits halfway through a paragraph. Three links of equal weight split the attention, so nothing stands out <span class="cite">(Itti et al., 1998)</span>.</p></li>
-            <li class="cx-sf"><span class="pill">Final</span><b>The subject line carries the news</b><p>The number moves into the subject line, the first text read in the inbox <span class="cite">(Borkin et al., 2016)</span>. Inside, it becomes the strongest peak, and one button gives the eye a single place to end.</p></li>
+            <li class="cx-sd"><span class="pill">Draft</span><b>The number is buried in the third line</b><p>The subject only says "newsletter", and the number sits halfway through a paragraph. Three links of equal weight split the attention, so nothing stands out <span class="cite">(Itti et al., 1998)</span>.</p></li>
+            <li class="cx-sf"><span class="pill">Final</span><b>The subject line carries the news</b><p>The question goes in the subject, the number in the preview: the first text read in the inbox <span class="cite">(Borkin et al., 2016)</span>. Inside, a masthead and one big number, like a fashion newsletter, and one button to end on.</p></li>
             <li class="cx-hint"><button type="button" class="cx-go">Swipe for the side by side <span>&rarr;</span></button></li>
           </ol>
         </div>
         <div class="cx-slide cx-side">
           <div class="grid compare">
-      
       <div class="cmp">
-        <div class="tagline"><span class="pill">Draft</span><span>The news is buried in the third line</span></div>
+        <div class="tagline"><span class="pill">Draft</span><span>The number is buried in the third line</span></div>
         <div class="piece"><div class="frame mail m-draft" data-attn='[[40,10,150,1],[40,30,150,2],[50,55,150,3],[40,78,140,4],[40,95,110,5]]' data-cols="4" data-always="1">
           <div class="inbox">
             <div class="lbl">Inbox</div>
-            <div class="from" data-fix="5" data-w=".5"><b>newsletter@mpa-emea</b><span>09:12</span></div>
-            <div class="subj" data-fix="1" data-w=".7">MPA EMEA Newsletter, December 2026, Issue 12</div>
-            <div class="pre">Dear colleagues, as the year comes to an end we would like to share some updates</div>
+            <div class="from" data-fix="5" data-w=".5"><b>Research newsletter</b><span>08:30</span></div>
+            <div class="subj" data-fix="1" data-w=".7">Newsletter, June 2027, Issue 3</div>
+            <div class="pre">Dear readers, as summer begins I would like to share some updates on my research</div>
           </div>
           <div class="body">
-            <div class="logo"><i></i>MPA EMEA</div>
-            <p data-fix="2" data-w=".65">Dear colleagues, as the year comes to an end we would like to share some updates on the activities of our members across Europe.</p>
-            <p data-fix="3" data-w=".6">Among other things, our report shows that members financed or first released over 150 local-language films and series in Italy, as well as many in Germany, Poland and Spain.</p>
-            <ul data-fix="4" data-w=".55"><li>Read the full report</li><li>See our events calendar</li><li>Follow us on LinkedIn</li></ul>
+            <div class="logo"><i></i>Research newsletter</div>
+            <p data-fix="2" data-w=".65">Dear readers, as summer begins I would like to share some updates on my research on music and digital markets.</p>
+            <p data-fix="3" data-w=".6">Among other things, my paper finds that around 29% of listeners still used illegal or unauthorised channels in 2023, and that several factors besides price play a role.</p>
+            <ul data-fix="4" data-w=".55"><li>Read the full paper</li><li>See my other projects</li><li>Follow me on LinkedIn</li></ul>
             <div class="foot">You are receiving this email because you subscribed. Unsubscribe · Privacy</div>
           </div>
         </div></div>
@@ -1086,25 +1074,51 @@ body.show-attn .alegend{opacity:1;transform:none}
       </div>
       <div class="cmp final">
         <div class="tagline"><span class="pill">Final</span><span>The subject line carries the news</span></div>
-        <div class="piece"><div class="frame mail m-final" data-attn='[[45,12,170,1],[25,42,200,2],[45,60,160,3],[25,78,130,4]]' data-cols="4" data-always="1">
+        <div class="piece"><div class="frame mail m-news" data-attn='[[45,9,170,1],[30,47,210,2],[45,60,160,3],[40,86,130,4]]' data-cols="4" data-always="1">
           <div class="inbox">
             <div class="lbl">Inbox</div>
-            <div class="from"><b>Mauro Esposito · MPA EMEA</b><span>09:12</span></div>
-            <div class="subj" data-fix="1">150+ local films and series in Italy, backed by MPA members</div>
-            <div class="pre" data-fix="5" data-w=".35">The 2026 factsheet on one page</div>
+            <div class="from"><b>Mauro Esposito</b><span>08:30</span></div>
+            <div class="subj" data-fix="1">Why do people still pirate music?</div>
+            <div class="pre" data-fix="5" data-w=".35">29% still do. Three findings from my paper, in two minutes.</div>
           </div>
           <div class="body">
-            <div class="kick">Factsheet · Italy</div>
-            <div class="k" data-fix="2">150+</div>
-            <div class="t" data-fix="3" data-w=".65">local-language films and series financed or first released by MPA members in Italy.</div>
-            <span class="btn" data-fix="4" data-w=".55">Read the factsheet →</span>
-            <div class="sig"><span>Source: MPA EMEA, January 2026</span><span>Unsubscribe</span></div>
+            <div class="util"><span>Fête de la musique · 21 June</span><span>View in browser</span><span><u>Read the paper</u></span></div>
+            <div class="mast">Music piracy</div>
+            <div class="hero"><div class="k" data-fix="2">29%</div><div class="t" data-fix="3">of listeners still pirate music <span class="ser">in the streaming era.</span></div><div class="cr">IFPI, 2023</div></div>
+            <ol class="finds">
+              <li><b>01</b>Price isn't everything: a subscription is also a commitment.</li>
+              <li><b>02</b>A better legal service beats a bigger stick.</li>
+              <li><b>03</b>"Everyone does it" can make piracy look normal.</li>
+            </ol>
+            <span class="btn-m" data-fix="4" data-w=".55">Read the paper →</span>
+            <div class="sig"><span>Mauro Esposito · mauroesposito19.com</span><span>Unsubscribe</span></div>
           </div>
         </div></div>
-        <p class="why">The number moves into the subject line, the first text read in the inbox <span class="cite">(Borkin et al., 2016)</span>. Inside, it becomes the strongest peak, and one button gives the eye a single place to end.</p>
+        <p class="why">The question goes in the subject, the number in the preview: the first text read in the inbox <span class="cite">(Borkin et al., 2016)</span>. Inside, a masthead and one big number, like a fashion newsletter, and one button to end on.</p>
       </div>
     </div>
         </div>
+      </div>
+    </div>
+
+    <div class="grid phone-b rv" id="phoneb">
+      <div class="phone" aria-label="How the two emails arrive on a phone lock screen" role="img">
+        <div class="ph-scr">
+          <div class="ph-time">08:30</div>
+          <div class="ph-date">Thursday 17 June</div>
+          <div class="ntf n-final"><div class="n-hd"><i class="n-ic"></i><span>Mail</span><span>now</span></div><b>Mauro Esposito</b><div class="n-s">Why do people still pirate music?</div><div class="n-p">29% still do. Three findings from my paper, in two minutes.</div></div>
+          <div class="ntf n-draft"><div class="n-hd"><i class="n-ic"></i><span>Mail</span><span>2m ago</span></div><b>Research newsletter</b><div class="n-s">Newsletter, June 2027, Issue 3</div><div class="n-p">Dear readers, as summer begins I would like to share some…</div></div>
+        </div>
+      </div>
+      <div class="ph-txt">
+        <span class="mh-k">On the phone</span>
+        <h3>On a lock screen, <span class="ser">the subject is the whole email.</span></h3>
+        <p>Most people meet an email as a notification: a sender, a subject and a line or two of preview. So I write those three lines first, and check them on a phone before anything else.</p>
+        <ul class="ph-rules">
+          <li><b>Sender</b>A person, not "newsletter".</li>
+          <li><b>Subject</b>The question or the news, in the first few words.</li>
+          <li><b>Preview</b>The number that makes people open it.</li>
+        </ul>
       </div>
     </div>
 
@@ -1253,7 +1267,6 @@ body.show-attn .alegend{opacity:1;transform:none}
     <div class="links rv">
       <a class="btn solid" data-hot="2" href="https://www.mauroesposito19.com">mauroesposito19.com <span aria-hidden="true">→</span></a>
       <a class="btn" href="#top">Back to top <span aria-hidden="true">↑</span></a>
-      <a class="pxbtn" href="https://carditopoli.pages.dev/" target="_blank" rel="noopener" title="Carditopoli: my portfolio as a Game Boy-style game"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 1h1v1h1v1h1v1h1v1H5v1H4v1H3v1H2z"/></svg>Play Carditopoli</a>
     </div>
     <div class="poll rv" id="poll">
       <div class="poll-q"><span class="mh-k">Before you go</span><h3>How was <span class="ser">this page?</span></h3></div>
