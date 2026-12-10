@@ -74,6 +74,16 @@
       .forEach((r) => { const l = linkLabel(r.name); linkMap[l] = (linkMap[l] || 0) + r.n; });
     const links = Object.entries(linkMap).map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n).slice(0, 15);
 
+    let region = null;
+    try { region = new Intl.DisplayNames(["it"], { type: "region" }); } catch (e) {}
+    const flag = (c) => c.length === 2 ? String.fromCodePoint(...[...c.toUpperCase()].map((ch) => 127397 + ch.charCodeAt(0))) : "";
+    const countryName = (c) => c === "t1" ? "Rete Tor" : (region ? region.of(c.toUpperCase()) : c.toUpperCase());
+    const countryMap = {};
+    rows.filter((r) => r.kind === "country").forEach((r) => { countryMap[r.name] = (countryMap[r.name] || 0) + r.n; });
+    const countries = Object.entries(countryMap).sort((a, b) => b[1] - a[1]).slice(0, 12)
+      .map(([c, n]) => ({ label: `${flag(c)} ${countryName(c)}`.trim(), n }));
+    const countryTot = Object.values(countryMap).reduce((a, n) => a + n, 0);
+
     const buckets = BUCKETS.map((b) => ({ label: BUCKET_LABEL[b], n: sum((r) => r.kind === "time" && r.name === b) }));
 
     body.innerHTML = `
@@ -91,6 +101,8 @@
       <div class="st-block"><h3>Cosa scelgono nel menu d'ingresso</h3>
         ${bars(gate, gateTot)}
         ${homeViews ? `<p class="hint">Su ${fmt(homeViews)} aperture della home, ${fmt(gateTot)} hanno toccato una voce del menu.</p>` : ""}</div>
+
+      <div class="st-block"><h3>Da quale paese</h3>${bars(countries, countryTot)}</div>
 
       <div class="st-block"><h3>Pagine</h3>
         ${pages.length ? `<table class="st-table"><thead><tr><th>Pagina</th><th>Aperture</th><th>Tempo medio</th></tr></thead><tbody>
