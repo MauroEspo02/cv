@@ -45,11 +45,27 @@ body.idle .aiuto{opacity:0}
   .titolo{font-size:min(15vw,9vh);top:9vh}
   .titolo .d{display:block}
 }
+
+/* la pubblicità: ogni 2 minuti compare "Le cartelle del 2026 di nonna Ninna" */
+.ad{position:fixed;inset:0;z-index:5;opacity:0;visibility:hidden;pointer-events:none;
+  background:#12062E url(nonna-ninna.png) center/cover no-repeat;image-rendering:pixelated;
+  transition:opacity .5s steps(5),visibility 0s .5s}
+.ad.on{opacity:1;visibility:visible;transition:opacity .5s steps(5)}
+.ad .tag{position:absolute;left:2.5vw;top:2.5vh;font:700 clamp(.8rem,2vh,1.6rem)/1 var(--display);letter-spacing:.12em;
+  color:#12062E;background:#FFD84A;padding:.5em .8em;box-shadow:.3em .3em 0 #FF4FB0}
+.ad h2{position:absolute;left:0;right:0;top:2vh;margin:0;padding:0 3vw;text-align:center;font:700 min(6.6vw,10.5vh)/1.02 var(--display);
+  text-transform:uppercase;color:#FFF3B0;letter-spacing:.02em;text-shadow:.05em .05em 0 #FF4FB0,.1em .1em 0 #2FD8EE}
+.ad p{position:absolute;left:0;right:0;top:11.5vh;margin:0;text-align:center;font:400 min(5vw,7.5vh)/1 var(--pixserif);
+  color:#fff;text-shadow:.06em .06em 0 #12062E}
+.ad.on h2{animation:adblink 1s steps(1) infinite}
+@keyframes adblink{50%{color:#FFFFFF}}
+@media (orientation:portrait){.ad h2{font-size:min(10vw,6vh);top:7vh}.ad p{top:20vh;font-size:min(8vw,5vh)}.ad .tag{top:2vh}}
 </style>
 </head>
 <body>
 <canvas id="scena" aria-hidden="true"></canvas>
 <h1 class="titolo"><span class="d">Natale</span> <em>Carditese</em></h1>
+<div class="ad" id="ad" aria-hidden="true"><span class="tag">TOMBOLA 2026</span><h2>Le cartelle del 2026</h2><p>di nonna Ninna</p></div>
 <p class="aiuto" id="aiuto"><b>Clic</b> o <b>F</b> schermo intero · <b>N</b> giorno/notte</p>
 
 <script>
@@ -740,12 +756,25 @@ body.idle .aiuto{opacity:0}
     idleT = setTimeout(() => document.body.classList.add("idle"), 3000);
   }
 
+
+  // pubblicità Tombola 2026: ogni 2 minuti per 14 secondi (T per vederla subito)
+  const ad = document.getElementById("ad");
+  let adT = 0;
+  function showAd() {
+    clearTimeout(adT);
+    ad.classList.add("on");
+    adT = setTimeout(() => ad.classList.remove("on"), 14000);
+  }
+  new Image().src = "nonna-ninna.png";
+  setInterval(showAd, 120000);
+
   addEventListener("click", () => { toggleFullscreen(); keepAwake(); });
   addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if (k === "f") { toggleFullscreen(); keepAwake(); }
     else if (k === "n") { toggleTheme(); keepAwake(); }
+    else if (k === "t") showAd();
     else return;
     e.preventDefault();
   });
