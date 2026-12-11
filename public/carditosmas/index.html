@@ -874,7 +874,8 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
   let phase = "natale", vN = 0, phaseT = 0, session = 0, goBusy = false, queued = null;
   new Image().src = "nonna-ninna-sfondo.png";
   const vad = document.getElementById("vad"), vid = document.getElementById("vid");
-  vid.loop = true;
+  vid.loop = false;
+  vid.addEventListener("ended", () => { if (phase === "video") go("natale"); });
   let vWatch = 0;
   vid.addEventListener("error", () => { if (phase === "video") go("natale"); });
 
