@@ -73,9 +73,13 @@ body.idle .aiuto{opacity:0}
 .cartella{position:relative}
 .cartella .lab{position:absolute;left:0;right:0;top:-5.6vh;text-align:center;font:400 min(3vw,5vh)/1 var(--pixserif);color:#fff;text-shadow:.07em .07em 0 #12062E}
 .ad.s4 .cartella{animation:cdrop .35s steps(5) both}
-.ad.s4 .cartella:nth-child(2){animation-delay:1.8s}
-.ad.s4 .cartella:nth-child(3){animation-delay:3.6s}
+.ad.s4 .cartella:nth-child(2){animation-delay:7s}
+.ad.s4 .cartella:nth-child(3){animation-delay:14s}
 @keyframes cdrop{0%{opacity:0;transform:translateY(-14vh)}100%{opacity:1;transform:none}}
+/* le pubblicità video */
+.vad{position:fixed;inset:0;z-index:5;background:#000;visibility:hidden;pointer-events:none}
+.vad.on{visibility:visible}
+.vad video{width:100%;height:100%;object-fit:contain;image-rendering:auto}
 #wipe{position:fixed;left:0;top:0;width:100%;height:100%;z-index:9;pointer-events:none;image-rendering:pixelated}
 body.adon .titolo,body.adon .aiuto{visibility:hidden}
 @media (orientation:portrait){
@@ -90,6 +94,7 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
 <canvas id="scena" aria-hidden="true"></canvas>
 <h1 class="titolo"><span class="d">Natale</span> <em>Carditese</em></h1>
 <div class="ad" id="ad" aria-hidden="true"><h2>Le cartelle fortunate!</h2><p class="by">by Nonna Ninna</p><p class="qui">Eccole qui! ↓</p><div class="cartelle" id="cartelle"></div></div>
+<div class="vad" id="vad"><video id="vid" playsinline></video></div>
 <canvas id="wipe"></canvas>
 <p class="aiuto" id="aiuto"><b>Clic</b> o <b>F</b> schermo intero · <b>N</b> pubblicità · <b>M</b> audio · <b>D</b> giorno/notte</p>
 
@@ -793,6 +798,7 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     `<div class="cartella"><div class="lab">la n. ${n}!</div><div class="gr">${rows.map(r => r.map(v => `<i>${v || ""}</i>`).join("")).join("")}</div>` +
     `<div class="pie"><span>LA TOMBOLA NAPOLETANA</span><span>n. ${n}</span></div></div>`).join("");
   const ad = document.getElementById("ad"), wipeCv = document.getElementById("wipe");
+  const AD_MS = 40000, AD_EVERY = 180000, VIDEO_EVERY = 300000;       // cartelle: 40 secondi ogni 3 minuti; video: uno ogni 5 minuti
   let adT = 0, adBusy = false, muted = false;
 
   // audio: jingle chiptune (Jingle Bells è di pubblico dominio) e la voce dell'annuncio
@@ -816,9 +822,9 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     const t0 = ac.currentTime + .1, beat = .26;
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => blip(f, t0 + i * .09, .16, .12));     // ta-ta-ta-ta!
     let t = t0 + 2.6;                                                                          // parte con la voce
-    TUNE.forEach(n => { const b = parseFloat(n.slice(1)); blip(NOTE[n[0]] * 2, t, Math.max(.1, b * beat * .85), .09); blip(NOTE[n[0]], t, b * beat * .8, .05, "triangle"); t += b * beat; });
-    musicStop = t0 + 2.6 + 32 * beat;
-    [0, 1, 2].forEach(i => setTimeout(() => { if (ac && !muted) { blip(880 + i * 220, ac.currentTime, .1, .12); blip(1320 + i * 220, ac.currentTime + .08, .14, .1); } }, 5800 + i * 1800));   // plin a ogni cartella
+    for (let rep = 0; rep < 4; rep++) TUNE.forEach(n => { const b = parseFloat(n.slice(1)); blip(NOTE[n[0]] * 2, t, Math.max(.1, b * beat * .85), .09); blip(NOTE[n[0]], t, b * beat * .8, .05, "triangle"); t += b * beat; });
+    musicStop = t;
+    [0, 1, 2].forEach(i => setTimeout(() => { if (ac && !muted) { blip(880 + i * 220, ac.currentTime, .1, .12); blip(1320 + i * 220, ac.currentTime + .08, .14, .1); } }, 12000 + i * 7000));   // plin a ogni cartella
   }
   function speak(text, delay) {
     if (muted || !("speechSynthesis" in window)) return;
@@ -864,18 +870,18 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
   }
   // la sequenza: "LE CARTELLE FORTUNATE!" grande → "by Nonna Ninna" sale da sotto → "Eccole qui!" → le cartelle una a una ("la n. 35!")
   function showAd() {
-    if (adBusy || ad.classList.contains("on")) return;
+    if (anyAd()) return;
     adBusy = true; unlockAudio();
     pixelWipe(() => {
       ad.classList.remove("s2", "s3", "s4"); ad.classList.add("on", "intro"); document.body.classList.add("adon");
       const at = (ms, fn) => setTimeout(() => { if (ad.classList.contains("on")) fn(); }, ms);
       if (ac && !muted) { try { speechSynthesis.cancel(); } catch (e) {} playJingle(); }
       speak("Le cartelle fortunate!", 300);
-      at(2500, () => { ad.classList.remove("intro"); ad.classList.add("s2"); speak("di nonna Ninna!", 100); });
-      at(4500, () => { ad.classList.add("s3"); speak("Eccole qui!", 0); });
-      at(5800, () => { ad.classList.add("s4"); });
-      speak("La numero trentacinque!", 6300); speak("La ventuno!", 8100); speak("E la otto!", 9900);
-      adT = setTimeout(hideAd, 15500);
+      at(4500, () => { ad.classList.remove("intro"); ad.classList.add("s2"); speak("di nonna Ninna!", 100); });
+      at(9000, () => { ad.classList.add("s3"); speak("Eccole qui!", 0); });
+      at(12000, () => { ad.classList.add("s4"); });
+      speak("La numero trentacinque!", 12600); speak("La ventuno!", 19600); speak("E la otto!", 26600);
+      adT = setTimeout(hideAd, AD_MS);
     });
   }
   function hideAd() {
@@ -883,7 +889,38 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     pixelWipe(() => { ad.classList.remove("on", "intro", "s2", "s3", "s4"); document.body.classList.remove("adon"); });
   }
   new Image().src = "nonna-ninna-sfondo.png";
-  setInterval(showAd, 120000);
+  // pubblicità video: la cartella "pubblicita" con 1.mp4 ... 10.mp4, uno ogni 5 minuti a turno
+  const vad = document.getElementById("vad"), vid = document.getElementById("vid");
+  let vIdx = 0;
+  const anyAd = () => adBusy || ad.classList.contains("on") || vad.classList.contains("on");
+  const later = fn => { if (anyAd()) setTimeout(() => later(fn), 15000); else fn(); };   // se ne sta andando un'altra, aspetta
+  async function nextVideo() {
+    for (let i = 0; i < 10; i++) {
+      const src = "pubblicita/" + (++vIdx > 10 ? (vIdx = 1) : vIdx) + ".mp4";
+      try { const r = await fetch(src, { method: "HEAD" }); if (r.ok && (r.headers.get("content-type") || "").includes("video")) return src; } catch (e) {}
+    }
+    return null;
+  }
+  async function playVideoAd() {
+    if (anyAd()) return;
+    adBusy = true;
+    const src = await nextVideo();
+    if (!src) { adBusy = false; return; }
+    unlockAudio();
+    pixelWipe(() => {
+      vid.src = src; vid.muted = muted; vid.currentTime = 0;
+      vad.classList.add("on"); document.body.classList.add("adon");
+      vid.play().catch(() => { vid.muted = true; vid.play().catch(hideVideo); });
+    });
+  }
+  function hideVideo() {
+    if (!vad.classList.contains("on") || adBusy) return;
+    adBusy = true;
+    pixelWipe(() => { vad.classList.remove("on"); document.body.classList.remove("adon"); vid.pause(); vid.removeAttribute("src"); vid.load(); });
+  }
+  vid.addEventListener("ended", hideVideo); vid.addEventListener("error", hideVideo);
+  setInterval(() => later(showAd), AD_EVERY);
+  setInterval(() => later(playVideoAd), VIDEO_EVERY);
 
   addEventListener("click", () => { unlockAudio(); toggleFullscreen(); keepAwake(); });
   addEventListener("keydown", e => {
@@ -892,7 +929,8 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     const k = e.key.toLowerCase();
     if (k === "f") { toggleFullscreen(); keepAwake(); }
     else if (k === "n") showAd();
-    else if (k === "m") { muted = !muted; if (muted) stopAudio(); }
+    else if (k === "v") playVideoAd();
+    else if (k === "m") { muted = !muted; vid.muted = muted; if (muted) stopAudio(); }
     else if (k === "d") { toggleTheme(); keepAwake(); }
     else return;
     e.preventDefault();
