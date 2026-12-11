@@ -50,10 +50,17 @@ body.idle .aiuto{opacity:0}
 .ad{position:fixed;inset:0;z-index:5;visibility:hidden;pointer-events:none;
   background:#12062E url(nonna-ninna-sfondo.png) center/cover no-repeat;image-rendering:pixelated}
 .ad.on{visibility:visible}
-.ad h2{position:absolute;left:0;right:0;top:2vh;margin:0;padding:0 2vw;text-align:center;font:700 min(4.2vw,8vh)/1.05 var(--display);
-  text-transform:uppercase;color:#FFF3B0;letter-spacing:.01em;text-shadow:.06em .06em 0 #FF4FB0,.12em .12em 0 #2FD8EE}
-.ad p{position:absolute;left:0;right:0;top:11.5vh;margin:0;text-align:center;font:400 min(4.4vw,7vh)/1 var(--pixserif);
-  color:#fff;text-shadow:.06em .06em 0 #12062E}
+.ad h2{position:absolute;left:0;right:0;top:2vh;margin:0;padding:0 2vw;text-align:center;font:700 min(6vw,11vh)/1.05 var(--display);
+  text-transform:uppercase;color:#FFF3B0;letter-spacing:.01em;text-shadow:.06em .06em 0 #FF4FB0,.12em .12em 0 #2FD8EE;
+  transition:top .6s steps(6),font-size .6s steps(6)}
+.ad.intro h2{top:34vh;font-size:min(11.5vw,21vh)}
+.ad .by{position:absolute;left:0;right:0;top:12.5vh;margin:0;text-align:center;font:400 min(4.4vw,7vh)/1 var(--pixserif);
+  color:#fff;text-shadow:.06em .06em 0 #12062E;transform:translateY(70vh);opacity:0}
+.ad.s2 .by{transform:none;opacity:1;transition:transform .8s steps(8),opacity .1s}
+.ad .qui{position:absolute;right:5vw;top:36vh;margin:0;font:700 min(4.6vw,8vh)/1 var(--display);text-transform:uppercase;color:#FFD84A;
+  text-shadow:.07em .07em 0 #FF4FB0;visibility:hidden;transform:rotate(-6deg)}
+.ad.s3 .qui{visibility:visible;animation:quipop .5s steps(4) both,adblink .6s steps(1) .5s infinite}
+@keyframes quipop{0%{transform:scale(.2) rotate(-6deg)}100%{transform:scale(1) rotate(-6deg)}}
 .ad.on h2{animation:adblink 1s steps(1) infinite}
 @keyframes adblink{50%{color:#FFFFFF}}
 .cartelle{position:absolute;left:2vw;right:2vw;bottom:3.5vh;display:flex;gap:1.6vw;justify-content:center;align-items:flex-end}
@@ -63,14 +70,16 @@ body.idle .aiuto{opacity:0}
 .cartella .gr i{aspect-ratio:1/.95;display:flex;align-items:center;justify-content:center;border-right:1px solid #B9B3A3;border-bottom:1px solid #B9B3A3;
   font:700 min(2.3vw,4.2vh)/1 "Arial Black","Helvetica Neue",Arial,sans-serif;font-style:normal}
 .cartella .pie{display:flex;justify-content:space-between;font:600 min(.9vw,1.7vh)/1.4 var(--display);letter-spacing:.08em;padding-top:.3vh}
-.ad.on .cartella{animation:cdrop .35s steps(5) both}
-.ad.on .cartella:nth-child(2){animation-delay:.45s}
-.ad.on .cartella:nth-child(3){animation-delay:.9s}
+.cartella{position:relative}
+.cartella .lab{position:absolute;left:0;right:0;top:-5.6vh;text-align:center;font:400 min(3vw,5vh)/1 var(--pixserif);color:#fff;text-shadow:.07em .07em 0 #12062E}
+.ad.s4 .cartella{animation:cdrop .35s steps(5) both}
+.ad.s4 .cartella:nth-child(2){animation-delay:1.8s}
+.ad.s4 .cartella:nth-child(3){animation-delay:3.6s}
 @keyframes cdrop{0%{opacity:0;transform:translateY(-14vh)}100%{opacity:1;transform:none}}
 #wipe{position:fixed;left:0;top:0;width:100%;height:100%;z-index:9;pointer-events:none;image-rendering:pixelated}
 body.adon .titolo,body.adon .aiuto{visibility:hidden}
 @media (orientation:portrait){
-  .ad h2{font-size:min(8vw,4.6vh);top:3vh}.ad p{top:17vh;font-size:min(7vw,4.4vh)}
+  .ad h2{font-size:min(8vw,4.6vh);top:3vh}.ad.intro h2{font-size:min(14vw,9vh)}.ad .by{top:14vh;font-size:min(7vw,4.4vh)}.ad .qui{top:30vh;font-size:min(8vw,5vh)}.cartella .lab{top:-3.4vh;font-size:min(6vw,3.4vh)}
   .cartelle{flex-direction:column;align-items:center;gap:1vh;bottom:2vh}
   .cartella{flex:none;width:92vw;max-width:none}
   .cartella .gr i{font-size:4.2vw}.cartella .pie{font-size:2.4vw}
@@ -80,7 +89,7 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
 <body>
 <canvas id="scena" aria-hidden="true"></canvas>
 <h1 class="titolo"><span class="d">Natale</span> <em>Carditese</em></h1>
-<div class="ad" id="ad" aria-hidden="true"><h2>Le Cartelle Fortunate di Nonna Ninna!</h2><p>Tombola 2026 · eccole qui, ragazzi!</p><div class="cartelle" id="cartelle"></div></div>
+<div class="ad" id="ad" aria-hidden="true"><h2>Le cartelle fortunate!</h2><p class="by">by Nonna Ninna</p><p class="qui">Eccole qui! ↓</p><div class="cartelle" id="cartelle"></div></div>
 <canvas id="wipe"></canvas>
 <p class="aiuto" id="aiuto"><b>Clic</b> o <b>F</b> schermo intero · <b>N</b> pubblicità · <b>M</b> audio · <b>D</b> giorno/notte</p>
 
@@ -781,7 +790,7 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     [8,  [[3,0,24,0,43,0,66,71,0],[0,12,0,39,0,57,0,78,80],[0,15,28,0,46,0,69,0,87]]]
   ];
   document.getElementById("cartelle").innerHTML = CARTELLE.map(([n, rows]) =>
-    `<div class="cartella"><div class="gr">${rows.map(r => r.map(v => `<i>${v || ""}</i>`).join("")).join("")}</div>` +
+    `<div class="cartella"><div class="lab">la n. ${n}!</div><div class="gr">${rows.map(r => r.map(v => `<i>${v || ""}</i>`).join("")).join("")}</div>` +
     `<div class="pie"><span>LA TOMBOLA NAPOLETANA</span><span>n. ${n}</span></div></div>`).join("");
   const ad = document.getElementById("ad"), wipeCv = document.getElementById("wipe");
   let adT = 0, adBusy = false, muted = false;
@@ -806,20 +815,22 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     if (!ac || muted) return;
     const t0 = ac.currentTime + .1, beat = .26;
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => blip(f, t0 + i * .09, .16, .12));     // ta-ta-ta-ta!
-    let t = t0 + 3.2;                                                                          // dopo la voce
+    let t = t0 + 2.6;                                                                          // parte con la voce
     TUNE.forEach(n => { const b = parseFloat(n.slice(1)); blip(NOTE[n[0]] * 2, t, Math.max(.1, b * beat * .85), .09); blip(NOTE[n[0]], t, b * beat * .8, .05, "triangle"); t += b * beat; });
-    musicStop = t0 + 3.2 + 32 * beat;
-    [0, 1, 2].forEach(i => setTimeout(() => { if (ac && !muted) blip(880 + i * 220, ac.currentTime, .1, .1); }, 500 + i * 450));   // plin a ogni cartella
+    musicStop = t0 + 2.6 + 32 * beat;
+    [0, 1, 2].forEach(i => setTimeout(() => { if (ac && !muted) { blip(880 + i * 220, ac.currentTime, .1, .12); blip(1320 + i * 220, ac.currentTime + .08, .14, .1); } }, 5800 + i * 1800));   // plin a ogni cartella
   }
-  function speak() {
+  function speak(text, delay) {
     if (muted || !("speechSynthesis" in window)) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance("Le cartelle fortunate di nonna Ninna! Eccole qui, ragazzi!");
-      u.lang = "it-IT"; u.rate = .95; u.pitch = 1.05;
-      const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith("it")); if (v) u.voice = v;
-      setTimeout(() => speechSynthesis.speak(u), 600);
-    } catch (e) {}
+    setTimeout(() => {
+      if (muted || !ad.classList.contains("on")) return;
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "it-IT"; u.rate = .95; u.pitch = 1.05;
+        const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith("it")); if (v) u.voice = v;
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    }, delay);
   }
   function stopAudio() { try { speechSynthesis.cancel(); } catch (e) {} if (ac && master) { master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(0, ac.currentTime, .05); setTimeout(() => { master.gain.value = .5; }, 600); } }
 
@@ -851,18 +862,25 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     };
     requestAnimationFrame(up);
   }
+  // la sequenza: "LE CARTELLE FORTUNATE!" grande → "by Nonna Ninna" sale da sotto → "Eccole qui!" → le cartelle una a una ("la n. 35!")
   function showAd() {
     if (adBusy || ad.classList.contains("on")) return;
     adBusy = true; unlockAudio();
     pixelWipe(() => {
-      ad.classList.add("on"); document.body.classList.add("adon");
-      if (ac && !muted) { playJingle(); speak(); }
-      adT = setTimeout(hideAd, 14000);
+      ad.classList.remove("s2", "s3", "s4"); ad.classList.add("on", "intro"); document.body.classList.add("adon");
+      const at = (ms, fn) => setTimeout(() => { if (ad.classList.contains("on")) fn(); }, ms);
+      if (ac && !muted) { try { speechSynthesis.cancel(); } catch (e) {} playJingle(); }
+      speak("Le cartelle fortunate!", 300);
+      at(2500, () => { ad.classList.remove("intro"); ad.classList.add("s2"); speak("di nonna Ninna!", 100); });
+      at(4500, () => { ad.classList.add("s3"); speak("Eccole qui!", 0); });
+      at(5800, () => { ad.classList.add("s4"); });
+      speak("La numero trentacinque!", 6300); speak("La ventuno!", 8100); speak("E la otto!", 9900);
+      adT = setTimeout(hideAd, 15500);
     });
   }
   function hideAd() {
     adBusy = true; stopAudio();
-    pixelWipe(() => { ad.classList.remove("on"); document.body.classList.remove("adon"); });
+    pixelWipe(() => { ad.classList.remove("on", "intro", "s2", "s3", "s4"); document.body.classList.remove("adon"); });
   }
   new Image().src = "nonna-ninna-sfondo.png";
   setInterval(showAd, 120000);
