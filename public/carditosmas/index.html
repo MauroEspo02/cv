@@ -96,7 +96,7 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
 <div class="ad" id="ad" aria-hidden="true"><h2>Le cartelle fortunate!</h2><p class="by">by Nonna Ninna</p><p class="qui">Eccole qui! ↓</p><div class="cartelle" id="cartelle"></div></div>
 <div class="vad" id="vad"><video id="vid" playsinline></video></div>
 <canvas id="wipe"></canvas>
-<p class="aiuto" id="aiuto"><b>Clic</b> o <b>F</b> schermo intero · <b>N</b> pubblicità · <b>M</b> audio · <b>D</b> giorno/notte</p>
+<p class="aiuto" id="aiuto"><b>Clic</b> o <b>F</b> schermo intero · <b>1-9, 0</b> video · <b>N</b> nonna Ninna · <b>Spazio</b> Natale · <b>M</b> audio · <b>D</b> giorno/notte</p>
 
 <script>
 /* Natale Carditese: il Vesuvio innevato visto da Cardito, in pixel art.
@@ -798,8 +798,7 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     `<div class="cartella"><div class="lab">la n. ${n}!</div><div class="gr">${rows.map(r => r.map(v => `<i>${v || ""}</i>`).join("")).join("")}</div>` +
     `<div class="pie"><span>LA TOMBOLA NAPOLETANA</span><span>n. ${n}</span></div></div>`).join("");
   const ad = document.getElementById("ad"), wipeCv = document.getElementById("wipe");
-  const AD_MS = 40000, AD_EVERY = 180000, VIDEO_EVERY = 300000;       // cartelle: 40 secondi ogni 3 minuti; video: uno ogni 5 minuti
-  let adT = 0, adBusy = false, muted = false;
+  let muted = false;
 
   // audio: jingle chiptune (Jingle Bells è di pubblico dominio) e la voce dell'annuncio
   let ac = null, master = null, musicStop = 0;
@@ -842,8 +841,8 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
 
   // transizione a pixel: i blocchi colorati coprono lo schermo a caso, si cambia scena, poi si scoprono
   const WIPE = ["#FF4FB0", "#2FD8EE", "#FFD84A", "#9B3FD6", "#12062E", "#FFFFFF"];
-  function pixelWipe(mid) {
-    if (still) { mid(); return; }
+  function pixelWipe(mid, done) {
+    if (still) { mid(); if (done) done(); return; }
     const w = wipeCv.width = Math.ceil(innerWidth / 8), h = wipeCv.height = Math.ceil(innerHeight / 8);
     const bs = 4, cols = Math.ceil(w / bs), rows = Math.ceil(h / bs), n = cols * rows;
     const t = [], col = []; for (let i = 0; i < n; i++) { t.push(Math.random()); col.push(WIPE[Math.floor(Math.random() * WIPE.length)]); }
@@ -864,63 +863,58 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     const down = now => {
       const p = Math.min(1, (now - s0) / T); paint(Math.floor(p * 6) / 6, false);
       if (p < 1) return requestAnimationFrame(down);
-      c2.clearRect(0, 0, w, h); adBusy = false;
+      c2.clearRect(0, 0, w, h); if (done) done();
     };
     requestAnimationFrame(up);
   }
-  // la sequenza: "LE CARTELLE FORTUNATE!" grande → "by Nonna Ninna" sale da sotto → "Eccole qui!" → le cartelle una a una ("la n. 35!")
-  function showAd() {
-    if (anyAd()) return;
-    adBusy = true; unlockAudio();
-    pixelWipe(() => {
-      ad.classList.remove("s2", "s3", "s4"); ad.classList.add("on", "intro"); document.body.classList.add("adon");
-      const at = (ms, fn) => setTimeout(() => { if (ad.classList.contains("on")) fn(); }, ms);
-      if (ac && !muted) { try { speechSynthesis.cancel(); } catch (e) {} playJingle(); }
-      speak("Le cartelle fortunate!", 300);
-      at(4500, () => { ad.classList.remove("intro"); ad.classList.add("s2"); speak("di nonna Ninna!", 100); });
-      at(9000, () => { ad.classList.add("s3"); speak("Eccole qui!", 0); });
-      at(12000, () => { ad.classList.add("s4"); });
-      speak("La numero trentacinque!", 12600); speak("La ventuno!", 19600); speak("E la otto!", 26600);
-      adT = setTimeout(hideAd, AD_MS);
-    });
-  }
-  function hideAd() {
-    adBusy = true; stopAudio();
-    pixelWipe(() => { ad.classList.remove("on", "intro", "s2", "s3", "s4"); document.body.classList.remove("adon"); });
-  }
+  // ---- il palinsesto: 10 minuti Natale Carditese → 5 minuti nonna Ninna → 5 minuti una pubblicità video → di nuovo Natale, e così via.
+  // I video girano a turno (1, 2, 3 ... 10); i tasti 1-9 e 0 (= 10) scelgono quale vedere, N chiama nonna Ninna, Spazio torna a Natale.
+  const MIN = 60000, DUR = { natale: 10 * MIN, nonna: 5 * MIN, video: 5 * MIN };
+  const NEXT = { natale: "nonna", nonna: "video", video: "natale" };
+  let phase = "natale", vN = 0, phaseT = 0, session = 0, goBusy = false, queued = null;
   new Image().src = "nonna-ninna-sfondo.png";
-  // pubblicità video: la cartella "pubblicita" con 1.mp4 ... 10.mp4, uno ogni 5 minuti a turno
   const vad = document.getElementById("vad"), vid = document.getElementById("vid");
-  let vIdx = 0;
-  const anyAd = () => adBusy || ad.classList.contains("on") || vad.classList.contains("on");
-  const later = fn => { if (anyAd()) setTimeout(() => later(fn), 15000); else fn(); };   // se ne sta andando un'altra, aspetta
-  async function nextVideo() {
-    for (let i = 0; i < 10; i++) {
-      const src = "pubblicita/" + (++vIdx > 10 ? (vIdx = 1) : vIdx) + ".mp4";
-      try { const r = await fetch(src, { method: "HEAD" }); if (r.ok && (r.headers.get("content-type") || "").includes("video")) return src; } catch (e) {}
-    }
-    return null;
+  vid.loop = true;
+
+  // la sequenza di nonna Ninna: "LE CARTELLE FORTUNATE!" grande → "by Nonna Ninna" sale da sotto → "Eccole qui!" → le cartelle una a una; poi resta lì
+  function startNonna() {
+    const me = ++session;
+    ad.classList.remove("s2", "s3", "s4"); ad.classList.add("on", "intro");
+    const at = (ms, fn) => setTimeout(() => { if (session === me && phase === "nonna") fn(); }, ms);
+    if (ac && !muted) { try { speechSynthesis.cancel(); } catch (e) {} playJingle(); }
+    const say = (t, ms) => at(ms, () => speak(t, 0));
+    say("Le cartelle fortunate!", 300);
+    at(4500, () => { ad.classList.remove("intro"); ad.classList.add("s2"); });
+    say("di nonna Ninna!", 4600);
+    at(9000, () => ad.classList.add("s3")); say("Eccole qui!", 9000);
+    at(12000, () => ad.classList.add("s4"));
+    say("La numero trentacinque!", 12600); say("La ventuno!", 19600); say("E la otto!", 26600);
   }
-  async function playVideoAd() {
-    if (anyAd()) return;
-    adBusy = true;
-    const src = await nextVideo();
-    if (!src) { adBusy = false; return; }
-    unlockAudio();
+  function startVideo() {
+    session++;
+    vid.src = "pubblicita/" + vN + ".mp4"; vid.muted = muted; vid.currentTime = 0;
+    vad.classList.add("on");
+    vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
+  }
+  function clearAll() {
+    session++; stopAudio();
+    ad.classList.remove("on", "intro", "s2", "s3", "s4");
+    vad.classList.remove("on"); try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch (e) {}
+  }
+  // passa a una fase con la transizione a pixel; se ne sta già facendo una, mette in coda l'ultima richiesta
+  function go(name, n) {
+    if (goBusy) { queued = [name, n]; return; }
+    goBusy = true; unlockAudio(); clearTimeout(phaseT);
     pixelWipe(() => {
-      vid.src = src; vid.muted = muted; vid.currentTime = 0;
-      vad.classList.add("on"); document.body.classList.add("adon");
-      vid.play().catch(() => { vid.muted = true; vid.play().catch(hideVideo); });
-    });
+      clearAll();
+      phase = name;
+      if (name === "video") { vN = n || (vN % 10) + 1; startVideo(); }
+      if (name === "nonna") startNonna();
+      document.body.classList.toggle("adon", name !== "natale");
+      phaseT = setTimeout(() => go(NEXT[name]), DUR[name]);
+    }, () => { goBusy = false; if (queued) { const q = queued; queued = null; go(q[0], q[1]); } });
   }
-  function hideVideo() {
-    if (!vad.classList.contains("on") || adBusy) return;
-    adBusy = true;
-    pixelWipe(() => { vad.classList.remove("on"); document.body.classList.remove("adon"); vid.pause(); vid.removeAttribute("src"); vid.load(); });
-  }
-  vid.addEventListener("ended", hideVideo); vid.addEventListener("error", hideVideo);
-  setInterval(() => later(showAd), AD_EVERY);
-  setInterval(() => later(playVideoAd), VIDEO_EVERY);
+  phaseT = setTimeout(() => go("nonna"), DUR.natale);
 
   addEventListener("click", () => { unlockAudio(); toggleFullscreen(); keepAwake(); });
   addEventListener("keydown", e => {
@@ -928,8 +922,9 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     unlockAudio();
     const k = e.key.toLowerCase();
     if (k === "f") { toggleFullscreen(); keepAwake(); }
-    else if (k === "n") showAd();
-    else if (k === "v") playVideoAd();
+    else if (k === "n") go("nonna");
+    else if (k === " ") go("natale");
+    else if (/^[0-9]$/.test(k)) go("video", k === "0" ? 10 : +k);
     else if (k === "m") { muted = !muted; vid.muted = muted; if (muted) stopAudio(); }
     else if (k === "d") { toggleTheme(); keepAwake(); }
     else return;
