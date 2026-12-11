@@ -77,7 +77,7 @@ body.idle .aiuto{opacity:0}
 .ad.s4 .cartella:nth-child(3){animation-delay:14s}
 @keyframes cdrop{0%{opacity:0;transform:translateY(-14vh)}100%{opacity:1;transform:none}}
 /* le pubblicità video */
-.vad{position:fixed;inset:0;z-index:5;background:#000;visibility:hidden;pointer-events:none}
+.vad{position:fixed;inset:0;z-index:5;background:#12062E;visibility:hidden;pointer-events:none}
 .vad.on{visibility:visible}
 .vad video{width:100%;height:100%;object-fit:contain;image-rendering:auto}
 #wipe{position:fixed;left:0;top:0;width:100%;height:100%;z-index:9;pointer-events:none;image-rendering:pixelated}
@@ -842,7 +842,7 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
   // transizione a pixel: i blocchi colorati coprono lo schermo a caso, si cambia scena, poi si scoprono
   const WIPE = ["#FF4FB0", "#2FD8EE", "#FFD84A", "#9B3FD6", "#12062E", "#FFFFFF"];
   function pixelWipe(mid, done) {
-    if (still) { mid(); if (done) done(); return; }
+    if (still) { try { mid(); } catch (e) { console.error(e); } if (done) done(); return; }
     const w = wipeCv.width = Math.ceil(innerWidth / 8), h = wipeCv.height = Math.ceil(innerHeight / 8);
     const bs = 4, cols = Math.ceil(w / bs), rows = Math.ceil(h / bs), n = cols * rows;
     const t = [], col = []; for (let i = 0; i < n; i++) { t.push(Math.random()); col.push(WIPE[Math.floor(Math.random() * WIPE.length)]); }
@@ -857,7 +857,7 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     const up = now => {
       const p = Math.min(1, (now - s0) / T); paint(Math.floor(p * 6) / 6, true);
       if (p < 1) return requestAnimationFrame(up);
-      c2.fillStyle = "#12062E"; c2.fillRect(0, 0, w, h); mid();
+      c2.fillStyle = "#12062E"; c2.fillRect(0, 0, w, h); try { mid(); } catch (e) { console.error(e); }
       setTimeout(() => { s0 = performance.now(); requestAnimationFrame(down); }, 120);
     };
     const down = now => {
@@ -875,6 +875,8 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
   new Image().src = "nonna-ninna-sfondo.png";
   const vad = document.getElementById("vad"), vid = document.getElementById("vid");
   vid.loop = true;
+  let vWatch = 0;
+  vid.addEventListener("error", () => { if (phase === "video") go("natale"); });
 
   // la sequenza di nonna Ninna: "LE CARTELLE FORTUNATE!" grande → "by Nonna Ninna" sale da sotto → "Eccole qui!" → le cartelle una a una; poi resta lì
   function startNonna() {
@@ -891,13 +893,15 @@ body.adon .titolo,body.adon .aiuto{visibility:hidden}
     say("La numero trentacinque!", 12600); say("La ventuno!", 19600); say("E la otto!", 26600);
   }
   function startVideo() {
-    session++;
+    const me = ++session;
+    clearTimeout(vWatch);
+    vWatch = setTimeout(() => { if (session === me && phase === "video" && (vid.paused || vid.readyState < 3)) go("natale"); }, 8000);
     vid.src = "pubblicita/" + vN + ".mp4"; vid.muted = muted; vid.currentTime = 0;
     vad.classList.add("on");
     vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
   }
   function clearAll() {
-    session++; stopAudio();
+    session++; stopAudio(); clearTimeout(vWatch);
     ad.classList.remove("on", "intro", "s2", "s3", "s4");
     vad.classList.remove("on"); try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch (e) {}
   }
