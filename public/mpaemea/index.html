@@ -664,6 +664,22 @@ body.show-attn .attn-note{max-height:120px;opacity:1;margin-top:10px;transition:
 
 
 /* research behind the map */
+.research{margin-top:72px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.research summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0}
+.research summary::-webkit-details-marker{display:none}
+.research .rs-t{display:grid;gap:6px}
+.research .rs-t b{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
+.research .rs-s{font-size:14px;color:var(--ink-3)}
+.research .rs-i{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);position:relative;transition:background .2s,transform .3s var(--ease)}
+.research .rs-i::before,.research .rs-i::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
+.research .rs-i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease)}
+.research[open] .rs-i::after{transform:translate(-50%,-50%) rotate(0)}
+.research summary:hover .rs-i{background:var(--green-2)}
+.research summary:focus-visible{outline:2px dashed var(--green);outline-offset:4px}
+.research .papers{margin-top:8px}
+.research .method{margin-top:48px;padding-bottom:32px}
+.research[open] > :not(summary){animation:rsin .45s var(--ease)}
+@keyframes rsin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .papers{row-gap:24px;margin-top:72px}
 .papers-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 .papers-head h3{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
@@ -1122,8 +1138,10 @@ body.show-attn .alegend{opacity:1;transform:none}
       </div>
     </div>
 
+    <details class="research">
+      <summary><span class="rs-t"><span class="mh-k">Method</span><b>The research behind the map</b><span class="rs-s">Three studies, four rules, and the next step with a real eye tracker</span></span><span class="rs-i" aria-hidden="true"></span></summary>
     <div class="grid papers">
-      <div class="papers-head rv"><h3>The research behind the map</h3><p>My maps are a simplified, rule-based version of what these studies measured with eye trackers and neural networks. Each rule on this page comes from one of them.</p></div>
+      <div class="papers-head rv"><p>My maps are a simplified, rule-based version of what these studies measured with eye trackers and neural networks. Each rule on this page comes from one of them.</p></div>
       <div class="paper rv">
         <span class="venue">IEEE TPAMI · 1998 · Caltech &amp; Johns Hopkins</span>
         <h4>A Model of Saliency-Based Visual Attention for Rapid Scene Analysis</h4>
@@ -1162,6 +1180,7 @@ body.show-attn .alegend{opacity:1;transform:none}
         <div><b>These maps are predictions based on the studies above.</b> <span class="muted">The next step is real data: my laptop has a Tobii eye tracker, so I can record where people actually look at a draft and compare it with the prediction.</span></div>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
