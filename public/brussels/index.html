@@ -2,59 +2,101 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mauro Esposito · Hello, Brussels</title>
 <meta name="robots" content="noindex">
+<script>(()=>{let t;try{t=localStorage.getItem("me-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="ok.gif">
 <style>
+:root{--gate-accent:#8E24C8;--gate-accent-soft:#F6ECFC;--gate-glow:rgba(142,36,200,.11);
+  --gate-bg:#FFFFFF;--gate-ink:#141418;--gate-dim:#5E5E6B;--gate-faint:#6B6B79;--gate-line:#E2E2EA}
+:root[data-theme="dark"]{--gate-accent:#C188F5;--gate-accent-soft:#1C1430;--gate-glow:rgba(193,136,245,.15);
+  --gate-bg:#0D0D12;--gate-ink:#F2F2F7;--gate-dim:#9C9CAC;--gate-faint:#8E8EA8;--gate-line:#242433}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:#fff;color:#14143a;font:500 19px/1.5 Figtree,system-ui,sans-serif;display:grid;place-items:center;padding:28px;text-align:left}
-main{max-width:32ch;width:100%}
-p{font-size:clamp(20px,4.4vw,26px);line-height:1.4;margin:0 0 16px}
-p.s{font-weight:800;color:#2b3cff;margin-bottom:30px}
-button{padding:0 26px;font:800 20px Figtree,system-ui,sans-serif;min-width:140px;min-height:56px;border:0;border-radius:999px;background:#2b3cff;color:#fff;cursor:pointer}
-button:focus-visible{outline:3px solid #ffd84d;outline-offset:4px}
-#gif{display:none}
-#gif img{width:160px;height:160px;image-rendering:pixelated}
-#gif p{font-weight:800;color:#2b3cff;margin-top:8px}
-.fn{all:unset;cursor:pointer;color:#2b3cff;font-weight:800;padding:0 4px}
-.fn:focus-visible{outline:2px solid #2b3cff}
-#gif{text-align:center}
-#pop{position:fixed;inset:0;background:rgba(20,20,58,.45);display:grid;place-items:center;padding:20px}
+body{margin:0;background:var(--gate-bg);color:var(--gate-ink);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+.card{position:relative;min-height:100%;display:grid;place-items:center;
+  padding:max(2.4rem,env(safe-area-inset-top)) max(1.2rem,env(safe-area-inset-right)) max(2rem,env(safe-area-inset-bottom)) max(1.2rem,env(safe-area-inset-left))}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(40rem 40rem at 50% 10%,var(--gate-glow),transparent 70%)}
+.inner{position:relative;width:min(100%,38rem);text-align:center;animation:up .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h1{margin:0;font-weight:800;letter-spacing:-.045em;line-height:.98;font-size:clamp(1.6rem,8vw,3rem)}
+h1 em{display:block;margin-top:.42em;font-style:italic;font-weight:600;letter-spacing:-.035em}
+.txt{margin:clamp(1.8rem,6vw,2.8rem) 0 0;text-align:left}
+.txt .lab{margin:0 0 1rem;font-weight:800;letter-spacing:-.02em;color:var(--gate-accent);font-size:clamp(1.05rem,4.4vw,1.32rem)}
+.txt p{margin:0 0 .9rem;font-size:.98rem;line-height:1.5;color:var(--gate-dim)}
+sup{font-size:.62em;line-height:0;vertical-align:super}
+.fn{appearance:none;background:none;border:0;padding:0 .15em;cursor:pointer;font:700 1em/1 inherit;color:var(--gate-accent)}
+.fn:focus-visible{outline:2px solid var(--gate-accent);outline-offset:2px;border-radius:3px}
+.opt{display:flex;align-items:flex-start;gap:1.1rem;width:100%;text-align:left;cursor:pointer;margin-top:1.4rem;
+  background:none;border:0;border-top:1.5px solid var(--gate-line);border-bottom:1.5px solid var(--gate-line);padding:1.1rem .6rem;
+  border-radius:.7rem;font-family:inherit;color:var(--gate-dim);transition:background .15s ease}
+.opt .tx{flex:1 1 auto;min-width:0}
+.opt .go{flex:none;align-self:center;font-size:1.15rem;line-height:1;color:var(--gate-accent);opacity:.55;transition:transform .2s ease,opacity .2s ease}
+.opt .ln{flex:none;width:1.7rem;height:1.5px;margin-top:.68rem;background:var(--gate-accent);transition:width .2s ease}
+.opt b{display:block;font-weight:700;font-size:.98rem;color:var(--gate-ink);letter-spacing:-.012em;transition:color .2s ease}
+.opt small{display:block;font-size:.84rem;line-height:1.4;margin-top:.2rem;color:var(--gate-dim)}
+.opt:hover,.opt:focus-visible{background:var(--gate-accent-soft)}
+.opt:hover .go,.opt:focus-visible .go{transform:translateX(4px);opacity:1}
+.opt:hover .ln,.opt:focus-visible .ln{width:3.4rem}
+.opt:hover b,.opt:focus-visible b{color:var(--gate-accent)}
+.opt:focus-visible{outline:2.5px solid var(--gate-accent);outline-offset:3px}
+#done{display:none;text-align:center}
+#done img{width:128px;height:128px;image-rendering:pixelated}
+#done p{margin:.6rem 0 0;font-weight:800;color:var(--gate-accent);font-size:1.1rem}
+.go-on #msg{display:none}.go-on #done{display:block}
+#pop{position:fixed;inset:0;z-index:10;background:rgba(20,20,24,.35);display:grid;place-items:center;padding:1.2rem}
 #pop[hidden]{display:none}
-.box{background:#fff;border-radius:18px;padding:24px 22px;max-width:420px;width:100%;text-align:center}
-.box h2{margin:0 0 12px;font-size:22px}
-.box ol{text-align:left;margin:0 0 18px}
-.box button{min-width:120px;min-height:48px;font-size:17px}
-
-ol{font-size:14px;line-height:1.45;color:#55557a;padding-left:18px}
-ol li{margin-bottom:6px}ol a{color:#55557a}
-.go #msg{display:none}.go #gif{display:block}
+.box{background:var(--gate-bg);color:var(--gate-ink);border:1.5px solid var(--gate-line);border-radius:.9rem;
+  width:min(100%,24rem);padding:1.1rem 1.1rem 1rem;text-align:left;box-shadow:0 12px 40px rgba(20,20,24,.18)}
+.box h2{margin:0 0 .6rem;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gate-faint)}
+.box ol{margin:0;padding-left:1.1rem;font-size:.78rem;line-height:1.45;color:var(--gate-dim)}
+.box li{margin-bottom:.45rem}
+.box a{color:var(--gate-accent)}
+.box .x{display:block;margin:.5rem 0 0 auto;appearance:none;background:none;border:0;cursor:pointer;
+  font:700 .74rem/1 inherit;letter-spacing:.1em;color:var(--gate-faint);padding:.5rem .55rem;border-radius:.4rem}
+.box .x:hover{color:var(--gate-accent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
- <div id="msg">
-  <p>Research shows that offices could save about 45% of the paper they use just by changing how they print.<sup><button id="fn" class="fn" type="button" aria-label="Show sources">1</button></sup></p>
-  <p>I don't love printing either. I brought this CV in person because I believe in what I can do, and I kept it to half a sheet so less paper goes to waste.</p>
-  <p class="s">Thanks for scanning!</p>
-  <button id="ok" type="button">Go to my full site</button>
-  
+<div class="card">
+ <div class="inner">
+  <div id="msg">
+   <h1>Hi!<em>Thanks for scanning</em></h1>
+   <div class="txt">
+    <p class="lab">Why half a sheet?</p>
+    <p>Research shows that offices could save about 45% of the paper they use just by changing how they print.<sup><button id="fn" class="fn" type="button" aria-label="Show sources">1</button></sup></p>
+    <p>I don't love printing either. I brought this CV in person because I believe in what I can do, and I kept it to half a sheet so less paper goes to waste.</p>
+    <button id="ok" class="opt" type="button"><span class="ln"></span><span class="tx"><b>See the whole site</b><small>Projects, work, graphics, passions: everything that is there.</small></span><span class="go" aria-hidden="true">→</span></button>
+   </div>
+  </div>
+  <div id="done"><img src="ok.gif" alt=""><p>Thank you!</p></div>
  </div>
- <div id="gif"><img src="ok.gif" alt=""><p>Thank you!</p></div>
-</main>
-<div id="pop" hidden><div class="box" role="dialog" aria-label="Sources"><h2>Sources</h2><ol>
+</div>
+<div id="pop" hidden>
+ <div class="box" role="dialog" aria-label="Sources">
+  <h2>Sources</h2>
+  <ol>
    <li>Shah, I. A., Amjed, S., &amp; Alkathiri, N. A. (2019). The economics of paper consumption in offices. <i>Journal of Business Economics and Management</i>, 20(1), 43–62. <a href="https://doi.org/10.3846/jbem.2019.6809">doi.org/10.3846/jbem.2019.6809</a></li>
    <li>See also Sellen, A. J., &amp; Harper, R. H. R. (2002). <i>The Myth of the Paperless Office</i>. MIT Press.</li>
-  </ol><button id="close" type="button">Close</button></div></div>
-
+  </ol>
+  <button id="close" class="x" type="button">CLOSE</button>
+ </div>
+</div>
 <script>
-const pop=document.getElementById('pop');document.getElementById('fn').onclick=()=>pop.hidden=false;document.getElementById('close').onclick=()=>pop.hidden=true;pop.onclick=e=>{if(e.target===pop)pop.hidden=true};
-document.getElementById('ok').addEventListener('click',()=>{document.body.classList.add('go');setTimeout(()=>{location.href='https://www.mauroesposito19.com/'},2000)});
+{
+const pop=document.getElementById('pop');
+document.getElementById('fn').onclick=()=>pop.hidden=false;
+document.getElementById('close').onclick=()=>pop.hidden=true;
+pop.onclick=e=>{if(e.target===pop)pop.hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pop.hidden=true});
+document.getElementById('ok').onclick=()=>{document.body.classList.add('go-on');setTimeout(()=>{location.href='https://www.mauroesposito19.com/'},1500)};
+}
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09fb650318bc4744b3683de9bfae88e6"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/track.js?v=1" defer></script>
