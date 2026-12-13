@@ -12,8 +12,8 @@
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:#fff;color:#14143a;font:500 19px/1.5 Figtree,system-ui,sans-serif;display:grid;place-items:center;padding:28px;text-align:center}
-main{max-width:30ch}
+body{margin:0;background:#fff;color:#14143a;font:500 19px/1.5 Figtree,system-ui,sans-serif;display:grid;place-items:center;padding:28px;text-align:left}
+main{max-width:32ch;width:100%}
 p{font-size:clamp(20px,4.4vw,26px);line-height:1.4;margin:0 0 16px}
 p.s{font-weight:800;color:#2b3cff;margin-bottom:30px}
 button{padding:0 26px;font:800 20px Figtree,system-ui,sans-serif;min-width:140px;min-height:56px;border:0;border-radius:999px;background:#2b3cff;color:#fff;cursor:pointer}
@@ -21,8 +21,17 @@ button:focus-visible{outline:3px solid #ffd84d;outline-offset:4px}
 #gif{display:none}
 #gif img{width:160px;height:160px;image-rendering:pixelated}
 #gif p{font-weight:800;color:#2b3cff;margin-top:8px}
-sup a{color:#2b3cff;text-decoration:none;font-weight:800}
-ol{text-align:left;font-size:13px;line-height:1.45;color:#55557a;margin:34px 0 0;padding-left:18px}
+.fn{all:unset;cursor:pointer;color:#2b3cff;font-weight:800;padding:0 4px}
+.fn:focus-visible{outline:2px solid #2b3cff}
+#gif{text-align:center}
+#pop{position:fixed;inset:0;background:rgba(20,20,58,.45);display:grid;place-items:center;padding:20px}
+#pop[hidden]{display:none}
+.box{background:#fff;border-radius:18px;padding:24px 22px;max-width:420px;width:100%;text-align:center}
+.box h2{margin:0 0 12px;font-size:22px}
+.box ol{text-align:left;margin:0 0 18px}
+.box button{min-width:120px;min-height:48px;font-size:17px}
+
+ol{font-size:14px;line-height:1.45;color:#55557a;padding-left:18px}
 ol li{margin-bottom:6px}ol a{color:#55557a}
 .go #msg{display:none}.go #gif{display:block}
 </style>
@@ -30,18 +39,21 @@ ol li{margin-bottom:6px}ol a{color:#55557a}
 <body>
 <main>
  <div id="msg">
-  <p>Research shows that offices could save about 45% of the paper they use just by changing how they print.<sup><a href="#refs">1</a></sup></p>
+  <p>Research shows that offices could save about 45% of the paper they use just by changing how they print.<sup><button id="fn" class="fn" type="button" aria-label="Show sources">1</button></sup></p>
   <p>I don't love printing either. I brought this CV in person because I believe in what I can do, and I kept it to half a sheet so less paper goes to waste.</p>
   <p class="s">Thanks for scanning!</p>
   <button id="ok" type="button">Go to my full site</button>
-  <ol id="refs">
-   <li>Shah, I. A., Amjed, S., &amp; Alkathiri, N. A. (2019). The economics of paper consumption in offices. <i>Journal of Business Economics and Management</i>, 20(1), 43–62. <a href="https://doi.org/10.3846/jbem.2019.6809">doi.org/10.3846/jbem.2019.6809</a></li>
-   <li>See also Sellen, A. J., &amp; Harper, R. H. R. (2002). <i>The Myth of the Paperless Office</i>. MIT Press.</li>
-  </ol>
+  
  </div>
  <div id="gif"><img src="ok.gif" alt=""><p>Thank you!</p></div>
 </main>
+<div id="pop" hidden><div class="box" role="dialog" aria-label="Sources"><h2>Sources</h2><ol>
+   <li>Shah, I. A., Amjed, S., &amp; Alkathiri, N. A. (2019). The economics of paper consumption in offices. <i>Journal of Business Economics and Management</i>, 20(1), 43–62. <a href="https://doi.org/10.3846/jbem.2019.6809">doi.org/10.3846/jbem.2019.6809</a></li>
+   <li>See also Sellen, A. J., &amp; Harper, R. H. R. (2002). <i>The Myth of the Paperless Office</i>. MIT Press.</li>
+  </ol><button id="close" type="button">Close</button></div></div>
+
 <script>
+const pop=document.getElementById('pop');document.getElementById('fn').onclick=()=>pop.hidden=false;document.getElementById('close').onclick=()=>pop.hidden=true;pop.onclick=e=>{if(e.target===pop)pop.hidden=true};
 document.getElementById('ok').addEventListener('click',()=>{document.body.classList.add('go');setTimeout(()=>{location.href='https://www.mauroesposito19.com/'},2000)});
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09fb650318bc4744b3683de9bfae88e6"}'></script><!-- End Cloudflare Web Analytics -->
