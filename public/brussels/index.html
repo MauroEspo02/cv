@@ -4,91 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mauro Esposito · Hello, Brussels</title>
-<meta name="description" content="Mauro Esposito, cultural economist and creative, relocating to Brussels. Full CV, projects and contacts.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="caschetto.gif">
 <style>
-:root{--blue:#2b3cff;--lav:#e9e6ff;--ink:#14143a;--mute:#55557a;--bg:#ffffff}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.w{max-width:980px;margin:0 auto;padding:0 20px}
-header{background:var(--blue);color:#fff;padding:44px 0 40px}
-h1{font-size:clamp(38px,7vw,64px);line-height:1.02;margin:0 0 12px;font-weight:800}
-.lead{font-size:clamp(18px,2.4vw,22px);max-width:40ch;margin:0 0 26px;color:#dfe2ff}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;background:#fff;color:var(--blue)}
-.btn.o{background:transparent;color:#fff;border:2px solid #fff}
-.btn:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
-section{padding:40px 0}
-h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 18px}
-.lav{background:var(--lav)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.facts b{display:block;font-size:30px;line-height:1.1;color:var(--blue)}
-.facts span{color:var(--mute);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
-.card{display:block;background:#fff;border:2px solid var(--lav);border-radius:16px;padding:18px;text-decoration:none;transition:border-color .15s}
-.lav .card{border-color:#fff}
-.card:hover,.card:focus-visible{border-color:var(--blue);outline:none}
-.card b{display:block;font-size:19px;margin-bottom:4px}
-.card span{color:var(--mute);font-size:15px}
-.card i{font-style:normal;color:var(--blue);font-weight:700;font-size:14px;display:block;margin-top:8px}
-.note{color:var(--mute);font-size:15px;max-width:62ch}
-footer{background:var(--ink);color:#c9c9e8;padding:28px 0;font-size:15px}
-footer a{color:#fff}
-@media(max-width:640px){.facts{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#2b3cff;color:#fff;font:500 19px/1.5 Figtree,system-ui,sans-serif;display:grid;place-items:center;padding:24px;text-align:center}
+main{max-width:34ch}
+p{font-size:clamp(21px,4.6vw,28px);line-height:1.35;margin:0 0 30px}
+button{font:800 20px Figtree,system-ui,sans-serif;min-width:140px;min-height:56px;border:0;border-radius:999px;background:#fff;color:#2b3cff;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd84d;outline-offset:4px}
+#gif{display:none}
+#gif img{width:192px;height:192px;image-rendering:pixelated}
+.go #msg{display:none}.go #gif{display:block}
 </style>
 </head>
 <body>
-<header>
- <div class="w">
-  <h1>Hi, thanks for scanning.</h1>
-  <p class="lead">I'm Mauro Esposito, a cultural economist and creative relocating to Brussels in January 2027. The half sheet you're holding is the short version; everything else is here.</p>
-  <div class="btns">
-   <a class="btn" href="Mauro_Esposito_CV.pdf">Full CV (PDF)</a>
-   <a class="btn o" href="https://www.linkedin.com/in/mauro-esposito-6890a825a" target="_blank" rel="noopener">LinkedIn</a>
-   <a class="btn o" href="https://www.mauroesposito19.com/">Portfolio</a>
-  </div>
+<main>
+ <div id="msg">
+  <p>Research by Xerox found that office workers throw away about 45% of what they print within a day. So I printed only half a sheet: the rest is online.</p>
+  <button id="ok" type="button">OK</button>
  </div>
-</header>
-
-<section>
- <div class="w">
-  <h2>In short</h2>
-  <div class="facts">
-   <div><b>MSc, March 2027</b><span>Cultural and Territorial Economics, University of Turin &amp; Politecnico di Torino. Thesis completed.</span></div>
-   <div><b>Since 2020</b><span>Social media, content and websites for small businesses; co-owner of PULLME UP.</span></div>
-   <div><b>EN · IT</b><span>English C1 (IELTS 7.0), Italian native. Advanced Excel, QGIS, Google Earth Engine.</span></div>
-  </div>
- </div>
-</section>
-
-<section class="lav">
- <div class="w">
-  <h2>Selected work</h2>
-  <div class="grid">
-   <a class="card" href="https://land.mauroesposito19.com/"><b>LAND</b><span>Agricultural land use in the West Bank: a Landsat NDVI analysis in Google Earth Engine, with an interactive map.</span><i>Open the project</i></a>
-   <a class="card" href="https://www.mauroesposito19.com/music-piracy/"><b>Music piracy in the streaming era</b><span>A behavioural economics paper on why people still pirate music.</span><i>Read the paper</i></a>
-   <a class="card" href="https://fritz.mauroesposito19.com/"><b>FRITZ</b><span>A web project on the FRITZ festival.</span><i>Visit the site</i></a>
-   <a class="card" href="https://passaportosabaudo.mauroesposito19.com/"><b>Passaporto Sabaudo</b><span>A visitor passport for the Royal Residences of Savoy, as a website.</span><i>Visit the site</i></a>
-   <a class="card" href="https://passatadipomodoro.mauroesposito19.com/"><b>Mercoleterry</b><span>The website of my own tomato passata brand.</span><i>Visit the site</i></a>
-   <div class="card"><b>Thesis</b><span>How Neapolitan neomelodic music represents urban space, built on a database of 1,000+ songs and lyrics.</span></div>
-  </div>
- </div>
-</section>
-
-<section>
- <div class="w">
-  <h2>Why half a sheet</h2>
-  <p class="note">Research by Xerox found that office workers throw away about 45% of what they print within a day. So I printed only what fits in your hand and put the rest online, where it can stay up to date.</p>
- </div>
-</section>
-
-<footer>
- <div class="w">Mauro Esposito · (+39) 379 197 9414 · <a href="https://www.mauroesposito19.com/">mauroesposito19.com</a></div>
-</footer>
+ <div id="gif"><img src="caschetto.gif" alt=""></div>
+</main>
+<script>
+document.getElementById('ok').addEventListener('click',()=>{document.body.classList.add('go');setTimeout(()=>{location.href='https://www.mauroesposito19.com/'},1800)});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09fb650318bc4744b3683de9bfae88e6"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/track.js?v=1" defer></script>
 </body>
