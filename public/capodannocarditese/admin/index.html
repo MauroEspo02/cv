@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="/capodannocarditese/stile.css">
+<title>Mauro Admin · Risposte di Capodanno</title>
+</head>
+<body>
+<main class="wide">
+  <h1>Mauro Admin: risposte di Capodanno</h1>
+  <p class="msg" id="msg" role="status">Carico…</p>
+
+  <form id="login" hidden style="max-width:24rem;margin:0 auto">
+    <label class="f" for="pw">Password</label>
+    <input type="password" id="pw" autocomplete="current-password" required>
+    <p class="hint" style="margin-top:.35rem">La stessa del pannello del portfolio.</p>
+    <button class="main" type="submit">Accedi</button>
+  </form>
+
+  <div id="panel" hidden>
+    <ul class="nums" id="nums"></ul>
+    <section><h2>Cosa serve</h2><p class="hint">Conta chi viene. I "forse" sono a parte.</p><div class="totals" id="totals"></div></section>
+    <section><h2>Risposte</h2><p class="hint">La più recente è in alto. La pagina si aggiorna da sola.</p><div id="answers"></div>
+      <div class="tools"><button type="button" id="csv">Scarica per Excel</button><button type="button" id="missing">Copia chi manca</button></div></section>
+    <section><h2>Attività</h2><ul class="acts" id="acts"></ul>
+      <form class="row" id="addAct"><input type="text" id="title" maxlength="70" aria-label="Nuova attività" placeholder="Nuova attività"><button type="submit">Aggiungi</button></form></section>
+    <section><h2>Lista invitati</h2>
+      <p class="hint">Incolla i nomi, uno per riga. Con due nomi uguali aggiungi l'iniziale del cognome: i doppioni vengono saltati.</p>
+      <form id="addGuests"><textarea id="names" aria-label="Nomi degli invitati" rows="6"></textarea><button class="main" type="submit">Aggiungi alla lista</button></form>
+      <ul class="people" id="people"></ul></section>
+    <section><h2>Informazioni della festa</h2><p class="hint">Luogo e indirizzo li vede solo chi ha scelto il suo nome. I campi vuoti non compaiono.</p>
+      <form id="info"></form></section>
+  </div>
+</main>
+<script src="/capodannocarditese/admin/admin.js"></script>
+</body>
+</html>

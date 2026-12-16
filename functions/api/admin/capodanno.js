@@ -1,0 +1,57 @@
+import { isAuthenticated, jsonResponse } from "../../_lib/auth.js";
+import { withCap, clean, keyOf, readInfo, readActivities, OPTIONS, INFO_KEYS } from "../../_lib/capodanno.js";
+
+async function full(env) {
+  const [info, activities, guests] = await Promise.all([
+    readInfo(env),
+    readActivities(env),
+    env.DB.prepare("SELECT id, name, token IS NOT NULL AS taken, answer, updated_at FROM cap_guests ORDER BY name COLLATE NOCASE").all(),
+  ]);
+  return {
+    info, activities, options: OPTIONS,
+    guests: guests.results.map((g) => ({ id: g.id, name: g.name, taken: !!g.taken, at: g.updated_at, answer: g.answer ? JSON.parse(g.answer) : null })),
+  };
+}
+
+const denied = () => jsonResponse({ error: "Non autorizzato" }, { status: 401 });
+const NO_STORE = { headers: { "Cache-Control": "no-store" } };
+
+export async function onRequestGet({ request, env }) {
+  if (!(await isAuthenticated(request, env))) return denied();
+  return withCap(env, async () => jsonResponse(await full(env), NO_STORE));
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!(await isAuthenticated(request, env))) return denied();
+  let b;
+  try { b = await request.json(); } catch (e) { return jsonResponse({ error: "Richiesta non valida." }, { status: 400 }); }
+  const id = Number(b.id) || 0;
+
+  return withCap(env, async () => {
+    if (b.action === "addGuests") {
+      const names = String(b.names || "").split(/[\n,;]+/).map((n) => clean(n.replace(/^\s*(?:\d+[.)]|[-•*])\s*/, ""), 40)).filter((n) => keyOf(n)).slice(0, 200);
+      if (names.length) await env.DB.batch(names.map((n) => env.DB.prepare("INSERT OR IGNORE INTO cap_guests (name, key) VALUES (?, ?)").bind(n, keyOf(n))));
+    } else if (b.action === "removeGuest") {
+      await env.DB.batch([
+        env.DB.prepare("DELETE FROM cap_votes WHERE guest_id = ?").bind(id),
+        env.DB.prepare("DELETE FROM cap_guests WHERE id = ?").bind(id),
+      ]);
+    } else if (b.action === "unlock") {
+      await env.DB.prepare("UPDATE cap_guests SET token = NULL WHERE id = ?").bind(id).run();
+    } else if (b.action === "addActivity") {
+      const t = clean(b.title, 70);
+      if (keyOf(t)) await env.DB.prepare("INSERT OR IGNORE INTO cap_activities (title, key) VALUES (?, ?)").bind(t, keyOf(t)).run();
+    } else if (b.action === "removeActivity") {
+      await env.DB.batch([
+        env.DB.prepare("DELETE FROM cap_votes WHERE activity_id = ?").bind(id),
+        env.DB.prepare("DELETE FROM cap_activities WHERE id = ?").bind(id),
+      ]);
+    } else if (b.action === "info") {
+      await env.DB.batch(INFO_KEYS.map((k) =>
+        env.DB.prepare("INSERT INTO cap_settings (k, v) VALUES (?, ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v").bind(k, clean(b.info && b.info[k], 400))));
+    } else {
+      return jsonResponse({ error: "Richiesta non valida." }, { status: 400 });
+    }
+    return jsonResponse(await full(env), NO_STORE);
+  });
+}

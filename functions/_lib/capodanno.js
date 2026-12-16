@@ -1,0 +1,86 @@
+/* Capodanno Carditese: lista invitati, risposte, attività e voti.
+   La lista dei nomi NON sta nel repository (che è pubblico): si incolla dal pannello e vive solo nel database. */
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS cap_guests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    key TEXT NOT NULL UNIQUE,
+    token TEXT,
+    answer TEXT,
+    updated_at INTEGER
+  )`,
+  `CREATE TABLE IF NOT EXISTS cap_activities (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    key TEXT NOT NULL UNIQUE,
+    by_guest INTEGER
+  )`,
+  `CREATE TABLE IF NOT EXISTS cap_votes (
+    activity_id INTEGER NOT NULL,
+    guest_id INTEGER NOT NULL,
+    PRIMARY KEY (activity_id, guest_id)
+  )`,
+  `CREATE TABLE IF NOT EXISTS cap_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)`,
+];
+
+const FIRST_ACTIVITIES = [
+  "Tombolata con Chicco Pazzariello",
+  "Asso che fugge",
+  "Sette e mezzo",
+  "Mercante in fiera",
+  "Karaoke neomelodico",
+  "Quizzone del 2026",
+  "Prima o dopo? (il gioco della timeline)",
+  "Torneo di beer pong",
+];
+
+export const OPTIONS = {
+  coming: ["Sì", "Forse", "No"],
+  arrival: ["19:00", "20:00", "21:00", "22:00", "23:00", "Dopo mezzanotte"],
+  drinks: ["Vino rosso", "Vino bianco", "Birra", "Spritz", "Gin tonic", "Rum e cola", "Amaro", "Spumante a mezzanotte", "Bibite analcoliche", "Solo acqua"],
+  food: ["Antipasti e salumi", "Rustici e fritti", "Pizza", "Panini", "Pasta al forno", "Carne", "Pesce", "Cotechino e lenticchie", "Piatti vegetariani", "Struffoli e dolci"],
+  help: ["Spesa", "Cucina", "Montare e decorare", "Musica e casse", "Pulizie del giorno dopo"],
+};
+
+export const INFO_KEYS = ["orario", "luogo", "indirizzo", "quota", "portare", "entro", "note"];
+/* senza registrarsi si vedono solo queste: l'indirizzo lo legge chi ha scelto il suo nome */
+export const PUBLIC_INFO = ["orario", "entro"];
+
+export const clean = (v, max) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
+export const keyOf = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/* Le tabelle si creano da sole alla prima richiesta, con le attività di partenza */
+export async function withCap(env, fn) {
+  try {
+    return await fn();
+  } catch (e) {
+    if (!/no such table/i.test(String(e && e.message))) throw e;
+    await env.DB.batch([
+      ...SCHEMA.map((s) => env.DB.prepare(s)),
+      ...FIRST_ACTIVITIES.map((t) => env.DB.prepare("INSERT OR IGNORE INTO cap_activities (title, key) VALUES (?, ?)").bind(t, keyOf(t))),
+    ]);
+    return await fn();
+  }
+}
+
+export async function sha(text) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export async function readInfo(env) {
+  const { results } = await env.DB.prepare("SELECT k, v FROM cap_settings").all();
+  return Object.fromEntries(results.map((r) => [r.k, r.v]));
+}
+
+export async function readActivities(env, guestId = 0) {
+  const { results } = await env.DB.prepare(
+    `SELECT a.id, a.title, g.name AS by, COUNT(v.guest_id) AS votes, COALESCE(MAX(v.guest_id = ?), 0) AS mine
+     FROM cap_activities a
+     LEFT JOIN cap_guests g ON g.id = a.by_guest
+     LEFT JOIN cap_votes v ON v.activity_id = a.id
+     GROUP BY a.id ORDER BY votes DESC, a.id`
+  ).bind(guestId).all();
+  return results.map((r) => ({ ...r, mine: !!r.mine }));
+}
