@@ -395,6 +395,14 @@ body[data-scene="clean"] .lang button{font-family:var(--display);font-weight:700
   text-transform:uppercase;font-size:clamp(.78rem,2vw,.95rem)}
 body[data-scene="clean"] .nav button[aria-expanded="true"],
 body[data-scene="clean"] .lang button[aria-pressed="true"]{border-radius:.7rem}
+/* la barra in alto e' la stessa della pagina del CV */
+body[data-scene="clean"] .lang{top:max(.75rem,env(safe-area-inset-top));right:.75rem;gap:.15rem;padding:.3rem;
+  border-radius:999px;box-shadow:0 6px 24px var(--shadow)}
+body[data-scene="clean"] .lang button,
+body[data-scene="clean"] .lang .cvlink{color:var(--ink);font:700 .8rem/1 var(--display);letter-spacing:.04em;
+  text-transform:uppercase;padding:.55rem .7rem;border-radius:999px;border:0;display:inline-flex;align-items:center}
+body[data-scene="clean"] .lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-radius:999px}
+body[data-scene="clean"] .lang .theme svg{width:14px;height:14px}
 body[data-scene="clean"] .panel h3{font-family:var(--display);font-weight:700;letter-spacing:.1em;
   font-size:.78rem;color:var(--muted)}
 body[data-scene="clean"] .panel h4,
@@ -671,8 +679,8 @@ html.gate-on,html.gate-on body{overflow:hidden}
 
 <div class="lang" role="group" aria-label="Language">
   <a href="/cv/" class="cvlink">CV</a>
-  <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
   <button type="button" data-set-lang="it" aria-pressed="false">IT</button>
+  <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
   <button type="button" class="scene" id="sceneBtn" aria-pressed="false">PX</button>
   <button type="button" class="theme" id="themeBtn" aria-label="Night mode" aria-pressed="false">
     <svg class="moon" viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h3v1H3zM2 1h2v1H2zM1 2h2v1H1zM1 3h2v2H1zM1 5h2v1H1zM2 6h2v1H2zM3 7h3V6h1v1H6v1H3z"/></svg>
