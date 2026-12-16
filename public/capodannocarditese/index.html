@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="/capodannocarditese/stile.css">
+<title>Capodanno Carditese</title>
+<meta name="description" content="Di' se vieni, a che ora, cosa bevi e cosa mangi. E vota le attività della serata.">
+<meta property="og:title" content="Capodanno Carditese">
+<meta property="og:description" content="Di' se vieni, a che ora, cosa bevi e cosa mangi. E vota le attività della serata.">
+<meta property="og:url" content="https://mauroesposito19.com/capodannocarditese/">
+</head>
+<body>
+<main>
+  <h1>Capodanno Carditese</h1>
+  <p class="lead" id="lead">31 dicembre 2026</p>
+  <noscript><p class="lead">Per rispondere serve JavaScript attivo.</p></noscript>
+  <p class="msg" id="load" role="status">Carico la lista…</p>
+
+  <section id="who" hidden>
+    <h2><label for="name">Chi sei?</label></h2>
+    <p class="hint">Scegli il tuo nome dalla lista. Da quel momento resta legato a questo telefono.</p>
+    <select id="name"></select>
+    <button class="main" id="claim" type="button">Sono io</button>
+    <p class="msg err" id="whoMsg" role="alert"></p>
+  </section>
+
+  <div id="inside" hidden>
+    <p class="lead"><span id="hello"></span> <button class="link" id="release" type="button">Non sei tu?</button></p>
+
+    <section>
+      <h2>La festa</h2>
+      <dl class="info" id="info"></dl>
+      <p class="hint" id="place" style="margin-top:.8rem"></p>
+    </section>
+
+    <form id="form" novalidate>
+      <fieldset><legend>Vieni?</legend><div class="chips" data-one="coming"></div></fieldset>
+      <div id="yes" style="margin-top:2.75rem" hidden>
+        <fieldset><legend>Verso che ora arrivi?</legend><div class="chips" data-one="arrival"></div></fieldset>
+        <fieldset style="margin-top:2.75rem"><legend>Cosa vuoi bere?</legend><div class="chips" data-many="drinks"></div>
+          <input type="text" name="drinksOther" maxlength="120" aria-label="Altro da bere" placeholder="Altro da bere"></fieldset>
+        <fieldset style="margin-top:2.75rem"><legend>Cosa vuoi mangiare?</legend><div class="chips" data-many="food"></div>
+          <input type="text" name="foodOther" maxlength="120" aria-label="Altro da mangiare" placeholder="Altro da mangiare">
+          <label class="f" for="allergies">Allergie o cose che non puoi mangiare</label>
+          <input type="text" id="allergies" name="allergies" maxlength="200">
+          <p class="hint" style="margin-top:.35rem">Lo legge solo chi organizza.</p></fieldset>
+        <fieldset style="margin-top:1.5rem"><legend>Dai una mano?</legend><div class="chips" data-many="help"></div></fieldset>
+      </div>
+      <label class="f" for="notes" style="margin-top:2.25rem">Vuoi dirci altro?</label>
+      <textarea id="notes" name="notes" maxlength="300"></textarea>
+      <button class="main" type="submit" id="send">Invia la risposta</button>
+      <p class="msg" id="formMsg" role="status"></p>
+    </form>
+
+    <section>
+      <h2>Cosa facciamo?</h2>
+      <p class="hint">Vota tutto quello che ti va: il voto si salva subito. Se manca qualcosa, aggiungilo e lo votano gli altri.</p>
+      <ul class="acts" id="acts"></ul>
+      <form class="row" id="propose">
+        <input type="text" id="title" maxlength="70" aria-label="Nuova attività" placeholder="Nuova attività">
+        <button type="submit">Aggiungi</button>
+      </form>
+      <p class="msg err" id="actMsg" role="alert"></p>
+    </section>
+  </div>
+</main>
+<script src="/capodannocarditese/festa.js"></script>
+</body>
+</html>

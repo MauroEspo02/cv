@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/admin/
+Disallow: /capodannocarditese/admin/
 
 Sitemap: https://mauroesposito19.com/sitemap.xml
