@@ -4,7 +4,7 @@ const INFO = { orario: "Ora di inizio (es. 20:30)", luogo: "Luogo", indirizzo: "
 let S = null;
 
 async function call(url, body) {
-  const r = await fetch(url, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" });
+  const r = await fetch(url, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true } : { cache: "no-store" });
   const d = await r.json().catch(() => ({}));
   if (r.status === 401 && url.endsWith("/capodanno")) { $("#panel").hidden = true; $("#login").hidden = false; }
   if (!r.ok) throw Object.assign(new Error(d.error || "Qualcosa non ha funzionato."), { status: r.status });
@@ -60,20 +60,29 @@ function draw() {
     return el("li", {}, t, el("b", { textContent: a.votes }), el("button", { className: "link", type: "button", textContent: "Elimina", ariaLabel: "Elimina " + a.title, onclick: (e) => sure(e.target, () => run({ action: "removeActivity", id: a.id }, "Attività eliminata.")) }));
   }));
 
+  const todo = S.guests.filter((g) => !g.sent && !g.opened).length;
+  $("#left").textContent = todo ? `${todo} da inviare` : "tutti inviati";
   $("#people").replaceChildren(...[...S.guests].sort((a, b) => a.name.localeCompare(b.name, "it")).map((g) => {
-    const li = el("li", {}, el("span", {}, g.name + " ", el("small", { textContent: g.answer ? "ha risposto" : g.taken ? "registrato, senza risposta" : "manca" })));
-    if (g.taken) li.append(el("button", { className: "link", type: "button", textContent: "Sblocca", title: "Permette di registrarsi da un altro telefono. La risposta resta.", onclick: () => run({ action: "unlock", id: g.id }, g.name + " può registrarsi di nuovo.") }));
-    li.append(el("button", { className: "link", type: "button", textContent: "Elimina", ariaLabel: "Elimina " + g.name, onclick: (e) => sure(e.target, () => run({ action: "removeGuest", id: g.id }, g.name + " tolto dalla lista.")) }));
-    return li;
+    const url = location.origin + "/capodannocarditese/#" + g.code;
+    const text = `Capodanno Carditese, invito per ${g.name}. Di' se vieni, a che ora, cosa bevi e cosa mangi, e vota le attività. Il link è solo tuo, non girarlo: ${url}`;
+    const sent = () => { if (!g.sent) run({ action: "sent", id: g.id }); };
+    const status = g.answer ? (g.sent || g.opened ? "ha risposto" : "ha risposto, link da inviare") : g.opened ? "ha aperto il link" : g.sent ? "inviato" : "da inviare";
+    return el("li", {}, el("span", {}, g.name + " ", el("small", { textContent: status })),
+      el("div", { className: "acts-row" },
+        el("a", { className: "btn" + (g.sent || g.opened ? "" : " on"), href: "https://wa.me/?text=" + encodeURIComponent(text), target: "_blank", rel: "noopener", textContent: g.sent ? "Reinvia" : "Invia su WhatsApp", onclick: sent }),
+        el("button", { className: "link", type: "button", textContent: "Copia", ariaLabel: "Copia il link di " + g.name, onclick: async () => {
+          try { await navigator.clipboard.writeText(url); say("Link di " + g.name + " copiato."); sent(); } catch (e) { say(url); } } }),
+        el("button", { className: "link", type: "button", textContent: "Nuovo link", ariaLabel: "Nuovo link per " + g.name, onclick: (e) => sure(e.target, () => run({ action: "newLink", id: g.id }, "Link nuovo per " + g.name + ": quello vecchio non funziona più.")) }),
+        el("button", { className: "link", type: "button", textContent: "Elimina", ariaLabel: "Elimina " + g.name, onclick: (e) => sure(e.target, () => run({ action: "removeGuest", id: g.id }, g.name + " tolto dalla lista.")) })));
   }));
 }
 
-/* doppio tocco per eliminare; intanto l'aggiornamento automatico aspetta */
+/* doppio tocco per eliminare o cambiare link; intanto l'aggiornamento automatico aspetta */
 let armed = 0;
 function sure(b, fn) {
   if (b.dataset.sure) { armed = 0; return fn(); }
-  b.dataset.sure = 1; b.textContent = "Sicuro?"; b.classList.add("warn"); armed = Date.now();
-  setTimeout(() => { delete b.dataset.sure; b.textContent = "Elimina"; b.classList.remove("warn"); }, 4000);
+  const was = b.textContent; b.dataset.sure = 1; b.textContent = "Sicuro?"; b.classList.add("warn"); armed = Date.now();
+  setTimeout(() => { delete b.dataset.sure; b.textContent = was; b.classList.remove("warn"); }, 4000);
 }
 
 function infoForm() {
@@ -83,7 +92,7 @@ function infoForm() {
 }
 
 async function open() {
-  try { S = await call("/api/admin/capodanno"); $("#login").hidden = true; $("#panel").hidden = false; say(""); draw(); infoForm(); }
+  try { S = await call("/api/admin/capodanno"); $("#login").hidden = true; $("#panel").hidden = false; say(""); draw(); infoForm(); $("#invites").open = S.guests.some((g) => !g.sent && !g.opened); }
   catch (e) { say(e.status === 401 ? "" : e.message, true); }
 }
 

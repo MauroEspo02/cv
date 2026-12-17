@@ -27,16 +27,18 @@
 
   <div id="panel" hidden>
     <ul class="nums" id="nums"></ul>
+    <details id="invites"><summary><h2>Inviti</h2> <span id="left"></span></summary>
+      <p class="hint">Ognuno ha il suo link: chi lo apre entra già con quel nome. Mandalo in privato, mai nel gruppo.</p>
+      <ul class="people" id="people"></ul>
+      <form id="addGuests"><label class="f" for="names">Aggiungi invitati</label><textarea id="names" rows="3"></textarea>
+        <p class="hint" style="margin:.35rem 0 0">Uno per riga. Con due nomi uguali metti l'iniziale del cognome: i doppioni vengono saltati.</p>
+        <button class="main" type="submit">Aggiungi alla lista</button></form></details>
     <section><h2>Cosa serve</h2><p class="hint">Conta chi viene. I "forse" sono a parte.</p><div class="totals" id="totals"></div></section>
     <section><h2>Risposte</h2><p class="hint">La più recente è in alto. La pagina si aggiorna da sola.</p><div id="answers"></div>
       <div class="tools"><button type="button" id="csv">Scarica per Excel</button><button type="button" id="missing">Copia chi manca</button></div></section>
     <section><h2>Attività</h2><ul class="acts" id="acts"></ul>
       <form class="row" id="addAct"><input type="text" id="title" maxlength="70" aria-label="Nuova attività" placeholder="Nuova attività"><button type="submit">Aggiungi</button></form></section>
-    <section><h2>Lista invitati</h2>
-      <p class="hint">Incolla i nomi, uno per riga. Con due nomi uguali aggiungi l'iniziale del cognome: i doppioni vengono saltati.</p>
-      <form id="addGuests"><textarea id="names" aria-label="Nomi degli invitati" rows="6"></textarea><button class="main" type="submit">Aggiungi alla lista</button></form>
-      <ul class="people" id="people"></ul></section>
-    <section><h2>Informazioni della festa</h2><p class="hint">Luogo e indirizzo li vede solo chi ha scelto il suo nome. I campi vuoti non compaiono.</p>
+    <section><h2>Informazioni della festa</h2><p class="hint">Luogo e indirizzo li vede solo chi entra dal suo link. I campi vuoti non compaiono.</p>
       <form id="info"></form></section>
   </div>
 </main>

@@ -64,3 +64,11 @@ main:not(.wide) .chips{justify-content:center}
 main:not(.wide) legend{width:100%}
 main:not(.wide) :is(dl.info,.acts){text-align:left}
 main:not(.wide) dl.info{width:fit-content;margin-inline:auto}
+/* inviti */
+details{margin-top:2.75rem}
+summary{cursor:pointer;padding:.5rem 0}summary h2{display:inline;margin:0}summary span{color:var(--soft);margin-left:.5rem}
+.people li{flex-wrap:wrap;padding:.5rem 0;gap:.2rem .8rem}
+.people li>span{flex:1 1 9rem}
+.acts-row{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem}
+.btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem .9rem;border:1px solid var(--pick);border-radius:8px;font-weight:600;text-decoration:none;color:var(--pick)}
+.btn.on{background:var(--pick);color:#fff}

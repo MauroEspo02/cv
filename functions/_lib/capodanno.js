@@ -7,6 +7,9 @@ const SCHEMA = [
     name TEXT NOT NULL,
     key TEXT NOT NULL UNIQUE,
     token TEXT,
+    code TEXT,
+    sent_at INTEGER,
+    opened_at INTEGER,
     answer TEXT,
     updated_at INTEGER
   )`,
@@ -55,7 +58,16 @@ export async function withCap(env, fn) {
   try {
     return await fn();
   } catch (e) {
-    if (!/no such table/i.test(String(e && e.message))) throw e;
+    const msg = String(e && e.message);
+    if (/no such column|has no column named/i.test(msg)) {
+      /* tabella nata prima dei link personali: si aggiungono le colonne che mancano */
+      for (const c of ["code TEXT", "sent_at INTEGER", "opened_at INTEGER"]) {
+        try { await env.DB.prepare("ALTER TABLE cap_guests ADD COLUMN " + c).run(); }
+        catch (x) { if (!/duplicate column/i.test(String(x && x.message))) throw x; }
+      }
+      return await fn();
+    }
+    if (!/no such table/i.test(msg)) throw e;
     await env.DB.batch([
       ...SCHEMA.map((s) => env.DB.prepare(s)),
       ...FIRST_ACTIVITIES.map((t) => env.DB.prepare("INSERT OR IGNORE INTO cap_activities (title, key) VALUES (?, ?)").bind(t, keyOf(t))),
@@ -64,9 +76,10 @@ export async function withCap(env, fn) {
   }
 }
 
-export async function sha(text) {
-  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+/* Il codice del link personale: 16 caratteri a caso, 80 bit, niente lettere ambigue */
+export function newCode() {
+  const abc = "abcdefghijkmnpqrstuvwxyz23456789";
+  return [...crypto.getRandomValues(new Uint8Array(16))].map((b) => abc[b % 32]).join("");
 }
 
 export async function readInfo(env) {
