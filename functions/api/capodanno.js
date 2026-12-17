@@ -1,5 +1,5 @@
 import { jsonResponse } from "../_lib/auth.js";
-import { withCap, sha, clean, keyOf, readInfo, readActivities, OPTIONS, PUBLIC_INFO } from "../_lib/capodanno.js";
+import { withCap, clean, keyOf, readInfo, readActivities, OPTIONS, PUBLIC_INFO } from "../_lib/capodanno.js";
 
 const COOKIE = "capodanno";
 const MAX_PROPOSALS = 3;
@@ -14,26 +14,27 @@ function cookie(request, value, maxAge) {
   return `${COOKIE}=${value}; HttpOnly; SameSite=Lax; Path=/api/capodanno; Max-Age=${maxAge}${secure}`;
 }
 
-/* Il primo che sceglie un nome lo blocca sul suo telefono: il cookie è la prova */
+/* Ognuno entra solo dal suo link personale: il codice del link finisce nel cookie ed è la prova */
+const CODE = /^[a-z0-9]{16}$/;
+
+const byCode = (env, code) => env.DB.prepare("SELECT id, name, answer, code FROM cap_guests WHERE code = ?").bind(code).first();
+
 async function currentGuest(request, env) {
-  const m = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)capodanno=([a-f0-9]{64})/);
-  if (!m) return null;
-  return env.DB.prepare("SELECT id, name, answer FROM cap_guests WHERE token = ?").bind(await sha(m[1])).first();
+  const m = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)capodanno=([a-z0-9]{16})(?:;|$)/);
+  return m ? byCode(env, m[1]) : null;
 }
 
 async function state(env, me) {
-  const [info, activities, guests] = await Promise.all([
+  const [info, activities, count] = await Promise.all([
     readInfo(env),
-    readActivities(env, me ? me.id : 0),
-    env.DB.prepare("SELECT id, name, token IS NOT NULL AS taken, answer IS NOT NULL AS answered FROM cap_guests ORDER BY name COLLATE NOCASE").all(),
+    me ? readActivities(env, me.id) : [],
+    env.DB.prepare("SELECT COUNT(*) AS total, COUNT(answer) AS answered FROM cap_guests").first(),
   ]);
-  const list = guests.results;
   return {
     me: me ? { name: me.name, answer: me.answer ? JSON.parse(me.answer) : null } : null,
     info: me ? info : Object.fromEntries(PUBLIC_INFO.filter((k) => info[k]).map((k) => [k, info[k]])),
-    guests: me ? [] : list.map((g) => ({ id: g.id, name: g.name, taken: !!g.taken })),
-    total: list.length,
-    answered: list.filter((g) => g.answered).length,
+    total: count.total,
+    answered: count.answered,
     activities,
     options: OPTIONS,
   };
@@ -57,27 +58,15 @@ function readAnswer(a) {
 }
 
 async function act(request, env, body) {
+  if (body.action === "enter") {
+    const guest = CODE.test(body.code || "") ? await byCode(env, body.code) : null;
+    if (!guest) throw new Refuse("Questo link non è più valido. Chiedi a Mauro di rimandartelo.", 404);
+    await env.DB.prepare("UPDATE cap_guests SET opened_at = COALESCE(opened_at, ?) WHERE id = ?").bind(Date.now(), guest.id).run();
+    return { guest, setCookie: cookie(request, guest.code, 60 * 24 * 3600) };
+  }
+
   const me = await currentGuest(request, env);
-
-  if (body.action === "claim") {
-    if (me) throw new Refuse(`Su questo telefono sei già ${me.name}.`, 409);
-    const token = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join("");
-    const r = await env.DB.prepare("UPDATE cap_guests SET token = ? WHERE id = ? AND token IS NULL").bind(await sha(token), Number(body.id) || 0).run();
-    if (!r.meta.changes) throw new Refuse("Questo nome è già stato preso. Se sei tu, scrivi a Mauro e te lo sblocca.", 409);
-    const guest = await env.DB.prepare("SELECT id, name, answer FROM cap_guests WHERE id = ?").bind(Number(body.id)).first();
-    return { guest, setCookie: cookie(request, token, 60 * 24 * 3600) };
-  }
-
-  if (!me) throw new Refuse("Scegli prima il tuo nome.", 401);
-
-  if (body.action === "release") {
-    if (me.answer) throw new Refuse("Hai già risposto: per cambiare nome scrivi a Mauro.", 409);
-    await env.DB.batch([
-      env.DB.prepare("DELETE FROM cap_votes WHERE guest_id = ?").bind(me.id),
-      env.DB.prepare("UPDATE cap_guests SET token = NULL WHERE id = ?").bind(me.id),
-    ]);
-    return { guest: null, setCookie: cookie(request, "", 0) };
-  }
+  if (!me) throw new Refuse("Apri il link personale che ti ha mandato Mauro.", 401);
 
   if (body.action === "answer") {
     const answer = JSON.stringify(readAnswer(body.answer));

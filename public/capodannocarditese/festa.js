@@ -70,37 +70,21 @@ function acts() {
   }));
 }
 
+function stop(text) {
+  $("#load").hidden = false;
+  $("#load").textContent = text;
+}
+
 function draw() {
   $("#load").hidden = true;
   $("#lead").textContent = "31 dicembre 2026" + (S.info.orario ? ", dalle " + S.info.orario : "") + (S.total ? `. Risposte arrivate: ${S.answered} su ${S.total}` : "");
-  $("#who").hidden = !!S.me || !S.total;
   $("#inside").hidden = !S.me;
-  if (!S.me) {
-    if (!S.total) { $("#load").hidden = false; $("#load").textContent = "La lista degli invitati non è ancora pronta. Torna tra poco."; }
-    $("#name").replaceChildren(el("option", { value: "", textContent: "Scegli il tuo nome" }),
-      ...S.guests.sort((a, b) => a.name.localeCompare(b.name, "it")).map((g) => el("option", { value: g.id, disabled: g.taken, textContent: g.name + (g.taken ? " (già registrato)" : "") })));
-    return;
-  }
+  if (!S.me) return stop("Per entrare apri il link personale che ti ha mandato Mauro. Se non ce l'hai, chiediglielo.");
   if (!built) { chips(); built = true; }
   $("#hello").textContent = "Ciao " + S.me.name + "!";
-  $("#release").hidden = !!S.me.answer;
   $("#send").textContent = S.me.answer ? "Aggiorna la risposta" : "Invia la risposta";
   info(); acts(); toggle();
 }
-
-$("#claim").onclick = async () => {
-  const id = $("#name").value, m = $("#whoMsg");
-  m.textContent = "";
-  if (!id) { m.textContent = "Scegli prima il tuo nome."; return; }
-  $("#claim").disabled = true;
-  try { S = await api({ action: "claim", id: +id }); draw(); fill(S.me.answer); toggle(); scrollTo(0, 0); }
-  catch (e) { const t = reason(e); try { S = await api(); draw(); } catch (_) {} m.textContent = t; }
-  $("#claim").disabled = false;
-};
-
-$("#release").onclick = async () => {
-  try { S = await api({ action: "release" }); form.reset(); draw(); } catch (e) { $("#formMsg").textContent = reason(e); }
-};
 
 form.addEventListener("change", toggle);
 form.addEventListener("input", () => { $("#formMsg").textContent = ""; });
@@ -126,5 +110,22 @@ $("#propose").onsubmit = async (ev) => {
   b.disabled = false;
 };
 
-api().then((d) => { S = d; draw(); if (S.me) { fill(S.me.answer); toggle(); } })
-  .catch((e) => { $("#load").className = "msg err"; $("#load").textContent = reason(e); });
+/* Il link personale è /capodannocarditese/#codice. Una volta letto, il codice sparisce dalla barra:
+   così chi condivide la pagina dal browser non regala il proprio accesso. */
+async function start() {
+  const code = location.hash.slice(1);
+  let bad = "";
+  try {
+    if (code) {
+      try { S = await api({ action: "enter", code }); history.replaceState(null, "", location.pathname); }
+      catch (e) { if (e instanceof TypeError) throw e; bad = e.message; }
+    }
+    if (!S) S = await api();
+    if (bad) S.me = null;
+    draw();
+    if (bad) stop(bad);
+    if (S.me) { form.reset(); fill(S.me.answer); toggle(); }
+  } catch (e) { stop(reason(e)); }
+}
+addEventListener("hashchange", () => { if (location.hash.length > 1) { S = null; start(); } });
+start();
