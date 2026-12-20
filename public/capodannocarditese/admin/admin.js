@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s);
-const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k || k === 0)); return n; };
 const INFO = { orario: "Ora di inizio (es. 20:30)", luogo: "Luogo", indirizzo: "Indirizzo (diventa un link a Maps)", quota: "Quota a testa", portare: "Da portare", entro: "Rispondere entro", note: "Note" };
 let S = null;
 
@@ -31,6 +31,15 @@ function tally(title, key) {
   return box;
 }
 
+const COLORS = ["#174c38", "#8a3b12", "#24456e", "#6b2d5c", "#4f5b16", "#7a1f2b", "#0f5e63", "#5a3a8a"];
+function face(p) {
+  const box = el("span", { className: "face small" });
+  if (p.photo) box.append(el("img", { src: `/api/capodanno/foto?id=${p.id}&v=${p.photo}`, alt: "" }));
+  else { box.textContent = (p.nick || p.name).trim().charAt(0).toUpperCase(); box.style.background = COLORS[p.id % COLORS.length]; }
+  return box;
+}
+const who = (g) => g.name + (g.nick ? ` "${g.nick}"` : "");
+
 const when = (t) => new Date(t).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 function draw() {
@@ -48,7 +57,7 @@ function draw() {
   $("#answers").replaceChildren(...(done.length ? done.map((g) => {
     const a = g.answer;
     return el("article", { className: "ans" },
-      el("header", {}, el("b", { textContent: g.name }), el("span", { textContent: a.coming === "No" ? "non viene" : (a.coming === "Forse" ? "forse, " : "viene, ") + (a.arrival === "Dopo mezzanotte" ? "dopo mezzanotte" : "alle " + a.arrival) }), el("time", { textContent: when(g.at) })),
+      el("header", {}, face(g), el("b", { textContent: who(g) }), el("span", { textContent: a.coming === "No" ? "non viene" : (a.coming === "Forse" ? "forse, " : "viene, ") + (a.arrival === "Dopo mezzanotte" ? "dopo mezzanotte" : "alle " + a.arrival) }), el("time", { textContent: when(g.at) })),
       line("Beve", join(a.drinks, a.drinksOther)), line("Mangia", join(a.food, a.foodOther)),
       a.allergies ? el("p", { className: "warn", textContent: "Allergie: " + a.allergies }) : "",
       line("Aiuta con", join(a.help)), line("Dice", a.notes));
@@ -67,11 +76,12 @@ function draw() {
     const text = `Capodanno Carditese, invito per ${g.name}. Di' se vieni, a che ora, cosa bevi e cosa mangi, e vota le attività. Il link è solo tuo, non girarlo: ${url}`;
     const sent = () => { if (!g.sent) run({ action: "sent", id: g.id }); };
     const status = g.answer ? (g.sent || g.opened ? "ha risposto" : "ha risposto, link da inviare") : g.opened ? "ha aperto il link" : g.sent ? "inviato" : "da inviare";
-    return el("li", {}, el("span", {}, g.name + " ", el("small", { textContent: status })),
+    return el("li", {}, face(g), el("span", {}, who(g) + " ", el("small", { textContent: status })),
       el("div", { className: "acts-row" },
         el("a", { className: "btn" + (g.sent || g.opened ? "" : " on"), href: "https://wa.me/?text=" + encodeURIComponent(text), target: "_blank", rel: "noopener", textContent: g.sent ? "Reinvia" : "Invia su WhatsApp", onclick: sent }),
         el("button", { className: "link", type: "button", textContent: "Copia", ariaLabel: "Copia il link di " + g.name, onclick: async () => {
           try { await navigator.clipboard.writeText(url); say("Link di " + g.name + " copiato."); sent(); } catch (e) { say(url); } } }),
+        (g.nick || g.photo) ? el("button", { className: "link", type: "button", textContent: "Togli foto e soprannome", onclick: (e) => sure(e.target, () => run({ action: "clearProfile", id: g.id }, "Foto e soprannome di " + g.name + " tolti.")) }) : "",
         el("button", { className: "link", type: "button", textContent: "Nuovo link", ariaLabel: "Nuovo link per " + g.name, onclick: (e) => sure(e.target, () => run({ action: "newLink", id: g.id }, "Link nuovo per " + g.name + ": quello vecchio non funziona più.")) }),
         el("button", { className: "link", type: "button", textContent: "Elimina", ariaLabel: "Elimina " + g.name, onclick: (e) => sure(e.target, () => run({ action: "removeGuest", id: g.id }, g.name + " tolto dalla lista.")) })));
   }));

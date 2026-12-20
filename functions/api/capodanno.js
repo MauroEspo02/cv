@@ -1,5 +1,5 @@
 import { jsonResponse } from "../_lib/auth.js";
-import { withCap, clean, keyOf, readInfo, readActivities, OPTIONS, PUBLIC_INFO } from "../_lib/capodanno.js";
+import { withCap, clean, keyOf, readInfo, readActivities, readPeople, readPhoto, OPTIONS, PUBLIC_INFO } from "../_lib/capodanno.js";
 
 const COOKIE = "capodanno";
 const MAX_PROPOSALS = 3;
@@ -17,21 +17,23 @@ function cookie(request, value, maxAge) {
 /* Ognuno entra solo dal suo link personale: il codice del link finisce nel cookie ed è la prova */
 const CODE = /^[a-z0-9]{16}$/;
 
-const byCode = (env, code) => env.DB.prepare("SELECT id, name, answer, code FROM cap_guests WHERE code = ?").bind(code).first();
+const byCode = (env, code) => env.DB.prepare("SELECT id, name, answer, code, nick, photo_at FROM cap_guests WHERE code = ?").bind(code).first();
 
-async function currentGuest(request, env) {
+export async function currentGuest(request, env) {
   const m = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)capodanno=([a-z0-9]{16})(?:;|$)/);
   return m ? byCode(env, m[1]) : null;
 }
 
 async function state(env, me) {
-  const [info, activities, count] = await Promise.all([
+  const [info, activities, count, people] = await Promise.all([
     readInfo(env),
     me ? readActivities(env, me.id) : [],
     env.DB.prepare("SELECT COUNT(*) AS total, COUNT(answer) AS answered FROM cap_guests").first(),
+    me ? readPeople(env) : [],
   ]);
   return {
-    me: me ? { name: me.name, answer: me.answer ? JSON.parse(me.answer) : null } : null,
+    me: me ? { id: me.id, name: me.name, nick: me.nick || "", photo: me.photo_at || 0, answer: me.answer ? JSON.parse(me.answer) : null } : null,
+    people,
     info: me ? info : Object.fromEntries(PUBLIC_INFO.filter((k) => info[k]).map((k) => [k, info[k]])),
     total: count.total,
     answered: count.answered,
@@ -74,6 +76,18 @@ async function act(request, env, body) {
     return { guest: { ...me, answer } };
   }
 
+  if (body.action === "profile") {
+    const nick = clean(body.nick, 24);
+    if ("photo" in body) {
+      const photo = readPhoto(body.photo);
+      if (photo === undefined) throw new Refuse("Questa foto non va bene: prova con un'altra.");
+      await env.DB.prepare("UPDATE cap_guests SET nick = ?, photo = ?, photo_at = ? WHERE id = ?").bind(nick || null, photo, photo ? Date.now() : null, me.id).run();
+    } else {
+      await env.DB.prepare("UPDATE cap_guests SET nick = ? WHERE id = ?").bind(nick || null, me.id).run();
+    }
+    return { guest: await byCode(env, me.code) };
+  }
+
   if (body.action === "vote") {
     const id = Number(body.id) || 0;
     if (body.on) await env.DB.prepare("INSERT OR IGNORE INTO cap_votes (activity_id, guest_id) SELECT id, ? FROM cap_activities WHERE id = ?").bind(me.id, id).run();
@@ -107,7 +121,8 @@ export async function onRequestPost({ request, env }) {
   if (!/^application\/json/i.test(request.headers.get("Content-Type") || "")) return jsonResponse({ error: "Richiesta non valida." }, { status: 415 });
   const raw = await request.text();
   let body = null;
-  try { if (raw.length <= 8192) body = JSON.parse(raw); } catch (e) {}
+  try { if (raw.length <= 150000) body = JSON.parse(raw); } catch (e) {}
+  if (body && body.action !== "profile" && raw.length > 8192) body = null;
   if (!body || typeof body !== "object") return jsonResponse({ error: "Richiesta non valida." }, { status: 400 });
   try {
     return await withCap(env, async () => {

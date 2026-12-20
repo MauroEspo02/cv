@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s);
-const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k || k === 0)); return n; };
 const form = $("#form");
 let S = null, built = false;
 
@@ -75,15 +75,35 @@ function stop(text) {
   $("#load").textContent = text;
 }
 
+/* foto o, se manca, l'iniziale su un colore fisso per ogni persona */
+const COLORS = ["#174c38", "#8a3b12", "#24456e", "#6b2d5c", "#4f5b16", "#7a1f2b", "#0f5e63", "#5a3a8a"];
+function face(p) {
+  const box = el("span", { className: "face" });
+  if (p.photo) box.append(el("img", { src: `/api/capodanno/foto?id=${p.id}&v=${p.photo}`, alt: "" }));
+  else { box.textContent = (p.nick || p.name).trim().charAt(0).toUpperCase(); box.style.background = COLORS[p.id % COLORS.length]; }
+  return box;
+}
+
+function people() {
+  const list = S.people.filter((p) => p.coming === "Sì" || p.coming === "Forse")
+    .sort((a, b) => (a.coming === "Forse") - (b.coming === "Forse") || !!b.photo - !!a.photo || (a.nick || a.name).localeCompare(b.nick || b.name, "it"));
+  const yes = list.filter((p) => p.coming === "Sì").length, maybe = list.length - yes;
+  $("#whoHint").textContent = list.length ? `${yes} sì` + (maybe ? `, ${maybe} forse` : "") + (S.total - S.answered === 1 ? ". Manca ancora una risposta." : S.total > S.answered ? `. Mancano ancora ${S.total - S.answered} risposte.` : ". Hanno risposto tutti!") : "Ancora nessuno: rispondi tu per primo!";
+  $("#faces").replaceChildren(...list.map((p) => el("li", { className: p.coming === "Forse" ? "maybe" : "" }, face(p),
+    el("b", { textContent: p.nick || p.name }), el("small", { textContent: p.coming === "Forse" ? (p.nick ? p.name + ", forse" : "forse") : (p.nick ? p.name : "") }))));
+}
+
 function draw() {
   $("#load").hidden = true;
   $("#lead").textContent = "31 dicembre 2026" + (S.info.orario ? ", dalle " + S.info.orario : "") + (S.total ? `. Risposte arrivate: ${S.answered} su ${S.total}` : "");
   $("#inside").hidden = !S.me;
   if (!S.me) return stop("Per entrare apri il link personale che ti ha mandato Mauro. Se non ce l'hai, chiediglielo.");
   if (!built) { chips(); built = true; }
-  $("#hello").textContent = "Ciao " + S.me.name + "!";
+  $("#hello").textContent = "Ciao " + (S.me.nick || S.me.name) + "!";
+  $("#myFace").replaceChildren(face(S.me));
+  if (document.activeElement !== $("#nick")) $("#nick").value = S.me.nick;
   $("#send").textContent = S.me.answer ? "Aggiorna la risposta" : "Invia la risposta";
-  info(); acts(); toggle();
+  info(); acts(); people(); toggle();
 }
 
 form.addEventListener("change", toggle);
@@ -99,6 +119,34 @@ form.onsubmit = async (ev) => {
     m.textContent = answer.coming === "No" ? "Risposta inviata. Se cambi idea, torna qui e aggiornala." : "Risposta inviata! Puoi cambiarla quando vuoi. Ora vota le attività qui sotto.";
   } catch (e) { m.className = "msg err"; m.textContent = reason(e); }
   $("#send").disabled = false;
+};
+
+/* la foto si ritaglia quadrata e si rimpicciolisce sul telefono: al server arrivano pochi KB */
+async function shrink(file) {
+  const img = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const side = Math.min(img.width, img.height), c = document.createElement("canvas");
+  c.width = c.height = 256;
+  c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+  return c.toDataURL("image/jpeg", 0.8);
+}
+
+$("#file").onchange = async () => {
+  const f = $("#file").files[0], m = $("#meMsg");
+  if (!f) return;
+  m.className = "msg"; m.textContent = "Carico la foto…";
+  try {
+    S = await api({ action: "profile", nick: $("#nick").value, photo: await shrink(f) });
+    draw(); m.textContent = "Foto salvata!";
+  } catch (e) { m.className = "msg err"; m.textContent = e instanceof DOMException ? "Non riesco a leggere questa foto: prova con un'altra." : reason(e); }
+  $("#file").value = "";
+};
+
+$("#nickForm").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const m = $("#meMsg");
+  m.className = "msg"; m.textContent = "";
+  try { S = await api({ action: "profile", nick: $("#nick").value }); draw(); m.textContent = S.me.nick ? "Soprannome salvato!" : "Soprannome tolto."; }
+  catch (e) { m.className = "msg err"; m.textContent = reason(e); }
 };
 
 $("#propose").onsubmit = async (ev) => {
