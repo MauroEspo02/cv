@@ -139,3 +139,6 @@ h2.ask{font-size:1.7rem;margin:1.2rem 0 1.4rem}
 @keyframes sob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.cat,.cat .tear{animation:none}}
 .tabs button{min-width:4.2rem;padding:.35rem .55rem}
+.plan li{grid-template-columns:3.4rem 1fr}
+.plan time small{display:block;font-size:.82rem;font-weight:600;color:var(--soft)}
+.plan time small::before{content:"– "}
