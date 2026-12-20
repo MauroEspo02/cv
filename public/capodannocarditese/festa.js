@@ -36,7 +36,7 @@ function info() {
   const i = S.info, box = $("#info");
   box.replaceChildren();
   const add = (k, v) => v && box.append(el("dt", { textContent: k }), el("dd", {}, v));
-  add("Quando", "31 dicembre 2026" + (i.orario ? ", dalle " + i.orario : ""));
+  add("Quando", "Notte tra il 31 dicembre e il 1° gennaio" + (i.orario ? ", dalle " + i.orario + " in poi" : ""));
   add("Dove", i.luogo);
   if (i.indirizzo) add("Indirizzo", el("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(i.indirizzo), target: "_blank", rel: "noopener", textContent: i.indirizzo }));
   add("Quota", i.quota);
@@ -93,9 +93,39 @@ function people() {
     el("b", { textContent: p.nick || p.name }), el("small", { textContent: p.coming === "Forse" ? (p.nick ? p.name + ", forse" : "forse") : (p.nick ? p.name : "") }))));
 }
 
+let open = "";
+function stage() {
+  const box = $("#stage"), groups = {};
+  S.stage.forEach((s) => (groups[s.label] = groups[s.label] || []).push(s));
+  box.replaceChildren(...Object.entries(groups).map(([label, list]) => el("div", { className: "block" }, el("h3", { className: "sub", textContent: label }),
+    el("ul", { className: "slots" }, ...list.map((s) => {
+      const b = s.booked, li = el("li", { className: b ? "taken" : "" }, el("time", { textContent: s.time }));
+      if (b) {
+        li.append(face(b), el("div", { className: "t" }, el("b", { textContent: b.title }), el("small", { textContent: (b.kind === "Karaoke" ? "Karaoke · " : "Presentazione · ") + (b.nick || b.name) })));
+        if (b.mine) li.append(el("button", { className: "link", type: "button", textContent: "Cancella", ariaLabel: "Cancella il tuo turno delle " + s.time, onclick: () => book({ action: "unbook", slot: s.id }) }));
+      } else if (open === s.id) {
+        const f = el("form", { className: "bookf" },
+          el("div", { className: "chips" }, ...S.options.stage.map((k, i) => el("label", {}, el("input", { type: "radio", name: "kind", value: k, checked: !i }), el("span", { textContent: k })))),
+          el("div", { className: "row" }, el("input", { type: "text", name: "title", maxLength: 80, ariaLabel: "Canzone o titolo", placeholder: "Che canzone? O di cosa parli?" }), el("button", { type: "submit", textContent: "Prenota" })),
+          el("button", { className: "link", type: "button", textContent: "Annulla", onclick: () => { open = ""; stage(); } }));
+        f.onsubmit = (e) => { e.preventDefault(); const d = new FormData(f); book({ action: "book", slot: s.id, kind: d.get("kind"), title: d.get("title") }); };
+        li.append(f); setTimeout(() => f.elements.title.focus(), 0);
+      } else {
+        li.append(el("span", { className: "t free", textContent: "Libero" }), el("button", { type: "button", textContent: "Prenota", ariaLabel: "Prenota il turno delle " + s.time, onclick: () => { open = s.id; $("#stageMsg").textContent = ""; stage(); } }));
+      }
+      return li;
+    })))));
+}
+
+async function book(body) {
+  $("#stageMsg").textContent = "";
+  try { S = await api(body); open = ""; stage(); }
+  catch (e) { $("#stageMsg").textContent = reason(e); try { S = await api(); stage(); } catch (_) {} }
+}
+
 function draw() {
   $("#load").hidden = true;
-  $("#lead").textContent = "31 dicembre 2026" + (S.info.orario ? ", dalle " + S.info.orario : "") + (S.total ? `. Risposte arrivate: ${S.answered} su ${S.total}` : "");
+  $("#lead").textContent = "Notte tra il 31 dicembre e il 1° gennaio" + (S.info.orario ? ", dalle " + S.info.orario + " in poi" : "") + (S.total ? `. Risposte arrivate: ${S.answered} su ${S.total}` : "");
   $("#inside").hidden = !S.me;
   if (!S.me) return stop("Per entrare apri il link personale che ti ha mandato Mauro. Se non ce l'hai, chiediglielo.");
   if (!built) { chips(); built = true; }
@@ -103,7 +133,7 @@ function draw() {
   $("#myFace").replaceChildren(face(S.me));
   if (document.activeElement !== $("#nick")) $("#nick").value = S.me.nick;
   $("#send").textContent = S.me.answer ? "Aggiorna la risposta" : "Invia la risposta";
-  info(); acts(); people(); toggle();
+  info(); acts(); people(); stage(); toggle();
 }
 
 form.addEventListener("change", toggle);

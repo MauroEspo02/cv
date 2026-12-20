@@ -63,6 +63,11 @@ function draw() {
       line("Aiuta con", join(a.help)), line("Dice", a.notes));
   }) : [el("p", { textContent: "Ancora nessuna risposta." })]));
 
+  const booked = S.stage.filter((x) => x.booked);
+  $("#stage").replaceChildren(...(booked.length ? booked.map((x) => el("li", {}, el("div", { className: "t", textContent: `${x.time} · ${x.booked.kind}: ${x.booked.title}` }, el("small", { textContent: x.label + " · " + who(x.booked) })),
+    el("button", { className: "link", type: "button", textContent: "Elimina", ariaLabel: "Elimina il turno delle " + x.time, onclick: (e) => sure(e.target, () => run({ action: "unbookStage", slot: x.id }, "Turno delle " + x.time + " liberato.")) })))
+    : [el("li", {}, el("div", { className: "t", textContent: "Nessuno si è ancora prenotato." }))]));
+
   $("#acts").replaceChildren(...S.activities.map((a) => {
     const t = el("div", { className: "t", textContent: a.title });
     if (a.by) t.append(el("small", { textContent: "proposta da " + a.by }));

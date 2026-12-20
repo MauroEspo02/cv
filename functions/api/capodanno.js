@@ -1,5 +1,5 @@
 import { jsonResponse } from "../_lib/auth.js";
-import { withCap, clean, keyOf, readInfo, readActivities, readPeople, readPhoto, OPTIONS, PUBLIC_INFO } from "../_lib/capodanno.js";
+import { withCap, clean, keyOf, readInfo, readActivities, readPeople, readPhoto, readStage, SLOTS, MAX_STAGE, OPTIONS, PUBLIC_INFO } from "../_lib/capodanno.js";
 
 const COOKIE = "capodanno";
 const MAX_PROPOSALS = 3;
@@ -25,15 +25,17 @@ export async function currentGuest(request, env) {
 }
 
 async function state(env, me) {
-  const [info, activities, count, people] = await Promise.all([
+  const [info, activities, count, people, stage] = await Promise.all([
     readInfo(env),
     me ? readActivities(env, me.id) : [],
     env.DB.prepare("SELECT COUNT(*) AS total, COUNT(answer) AS answered FROM cap_guests").first(),
     me ? readPeople(env) : [],
+    me ? readStage(env, me.id) : [],
   ]);
   return {
     me: me ? { id: me.id, name: me.name, nick: me.nick || "", photo: me.photo_at || 0, answer: me.answer ? JSON.parse(me.answer) : null } : null,
     people,
+    stage,
     info: me ? info : Object.fromEntries(PUBLIC_INFO.filter((k) => info[k]).map((k) => [k, info[k]])),
     total: count.total,
     answered: count.answered,
@@ -86,6 +88,24 @@ async function act(request, env, body) {
       await env.DB.prepare("UPDATE cap_guests SET nick = ? WHERE id = ?").bind(nick || null, me.id).run();
     }
     return { guest: await byCode(env, me.code) };
+  }
+
+  if (body.action === "book") {
+    const slot = SLOTS.find((s) => s.id === body.slot);
+    const title = clean(body.title, 80);
+    if (!slot) throw new Refuse("Questo turno non esiste.");
+    if (!OPTIONS.stage.includes(body.kind)) throw new Refuse("Scegli se è karaoke o presentazione.");
+    if (title.length < 2) throw new Refuse(body.kind === "Karaoke" ? "Scrivi che canzone canti." : "Scrivi di cosa parli.");
+    const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM cap_stage WHERE guest_id = ?").bind(me.id).first();
+    if (n >= MAX_STAGE) throw new Refuse(`Hai già ${MAX_STAGE} turni sul palco: lascia spazio agli altri.`);
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO cap_stage (slot, guest_id, kind, title, at) VALUES (?, ?, ?, ?, ?)").bind(slot.id, me.id, body.kind, title, Date.now()).run();
+    if (!r.meta.changes) throw new Refuse("Qualcuno ha appena preso questo turno: scegline un altro.", 409);
+    return { guest: me };
+  }
+
+  if (body.action === "unbook") {
+    await env.DB.prepare("DELETE FROM cap_stage WHERE slot = ? AND guest_id = ?").bind(String(body.slot || ""), me.id).run();
+    return { guest: me };
   }
 
   if (body.action === "vote") {

@@ -20,7 +20,7 @@
 <body>
 <main>
   <h1>Capodanno Carditese</h1>
-  <p class="lead" id="lead">31 dicembre 2026</p>
+  <p class="lead" id="lead">Notte tra il 31 dicembre e il 1° gennaio</p>
   <noscript><p class="lead">Per rispondere serve JavaScript attivo.</p></noscript>
   <p class="msg" id="load" role="status">Carico…</p>
 
@@ -44,6 +44,20 @@
       <h2>La festa</h2>
       <dl class="info" id="info"></dl>
       <p class="hint" id="place" style="margin-top:.8rem"></p>
+    </section>
+
+    <section>
+      <h2>Il programma</h2>
+      <p class="hint">Più o meno. I giochi si decidono lì, sul momento.</p>
+      <ol class="plan">
+        <li><time>22:30</time><div><b>Si arriva</b><p>Ci si sistema, si mangia e si beve. Intanto metti la tua foto qui sopra.</p></div></li>
+        <li><time>00:00</time><div><b>Mezzanotte</b><p>Conto alla rovescia, spumante e auguri.</p></div></li>
+        <li><time>01:00</time><div><b>Si comincia: giochi ai tavoli</b><p>Burraco, poker, scopa e quello che viene. Si sceglie in serata, guardando anche i voti qui sotto.</p></div></li>
+        <li><time>02:00</time><div><b>Tombolata con Chicco Pazzariello</b><p>Tutti insieme. Se c'è voglia, si fa un'altra mano.</p></div></li>
+        <li><time>03:00</time><div><b>Spazio libero</b><p>Per 30-45 minuti si gira tra le postazioni: tavoli da gioco (scopa, burraco, SINCO...), angolo fumatori e Area palco con il proiettore. Sul palco ognuno ha 5 minuti per cantare al karaoke o portare una presentazione, tipo unpopular opinion. I turni si prenotano qui sotto.</p></div></li>
+        <li><time>04:00</time><div><b>La grande mano di Asso che fugge</b><p>Tutti in cerchio, una carta a testa. Il gran finale.</p></div></li>
+        <li><time>Dopo</time><div><b>Spazio libero</b><p>Di nuovo postazioni e palco, fino a quando si regge.</p></div></li>
+      </ol>
     </section>
 
     <form id="form" novalidate>
@@ -72,8 +86,15 @@
     </section>
 
     <section>
-      <h2>Cosa facciamo?</h2>
-      <p class="hint">Vota tutto quello che ti va: il voto si salva subito. Se manca qualcosa, aggiungilo e lo votano gli altri.</p>
+      <h2>Prenota il palco</h2>
+      <p class="hint">Turni da 5 minuti negli spazi liberi, al massimo 2 a testa. Gli orari sono indicativi.</p>
+      <div id="stage"></div>
+      <p class="msg err" id="stageMsg" role="alert"></p>
+    </section>
+
+    <section>
+      <h2>A cosa giochiamo?</h2>
+      <p class="hint">Non si prenota niente: si decide in serata. Intanto vota quello che ti va, così sappiamo cosa preparare. il voto si salva subito. Se manca qualcosa, aggiungilo e lo votano gli altri.</p>
       <ul class="acts" id="acts"></ul>
       <form class="row" id="propose">
         <input type="text" id="title" maxlength="70" aria-label="Nuova attività" placeholder="Nuova attività">
