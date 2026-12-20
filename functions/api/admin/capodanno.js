@@ -7,11 +7,11 @@ async function full(env) {
   const [info, activities, guests] = await Promise.all([
     readInfo(env),
     readActivities(env),
-    env.DB.prepare("SELECT id, name, code, sent_at, opened_at, answer, updated_at FROM cap_guests ORDER BY name COLLATE NOCASE").all(),
+    env.DB.prepare("SELECT id, name, nick, photo_at, code, sent_at, opened_at, answer, updated_at FROM cap_guests ORDER BY name COLLATE NOCASE").all(),
   ]);
   return {
     info, activities, options: OPTIONS,
-    guests: guests.results.map((g) => ({ id: g.id, name: g.name, code: g.code, sent: !!g.sent_at, opened: !!g.opened_at, at: g.updated_at, answer: g.answer ? JSON.parse(g.answer) : null })),
+    guests: guests.results.map((g) => ({ id: g.id, name: g.name, nick: g.nick || "", photo: g.photo_at || 0, code: g.code, sent: !!g.sent_at, opened: !!g.opened_at, at: g.updated_at, answer: g.answer ? JSON.parse(g.answer) : null })),
   };
 }
 
@@ -38,6 +38,8 @@ export async function onRequestPost({ request, env }) {
         env.DB.prepare("DELETE FROM cap_votes WHERE guest_id = ?").bind(id),
         env.DB.prepare("DELETE FROM cap_guests WHERE id = ?").bind(id),
       ]);
+    } else if (b.action === "clearProfile") {
+      await env.DB.prepare("UPDATE cap_guests SET nick = NULL, photo = NULL, photo_at = NULL WHERE id = ?").bind(id).run();
     } else if (b.action === "sent") {
       await env.DB.prepare("UPDATE cap_guests SET sent_at = ? WHERE id = ?").bind(Date.now(), id).run();
     } else if (b.action === "newLink") {

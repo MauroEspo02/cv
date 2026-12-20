@@ -27,6 +27,19 @@
   <div id="inside" hidden>
     <p class="lead" id="hello"></p>
 
+    <section id="me">
+      <label class="face big" id="pick" title="Cambia foto">
+        <input type="file" id="file" accept="image/*" aria-label="Scegli la tua foto profilo">
+        <span id="myFace"></span>
+      </label>
+      <p class="hint" style="margin:.6rem 0 0">Tocca il cerchio per mettere la tua foto.</p>
+      <form class="row" id="nickForm" style="max-width:22rem;margin-inline:auto">
+        <input type="text" id="nick" maxlength="24" aria-label="Soprannome" placeholder="Il tuo soprannome (se vuoi)">
+        <button type="submit">Salva</button>
+      </form>
+      <p class="msg" id="meMsg" role="status"></p>
+    </section>
+
     <section>
       <h2>La festa</h2>
       <dl class="info" id="info"></dl>
@@ -51,6 +64,12 @@
       <button class="main" type="submit" id="send">Invia la risposta</button>
       <p class="msg" id="formMsg" role="status"></p>
     </form>
+
+    <section>
+      <h2>Chi viene</h2>
+      <p class="hint" id="whoHint"></p>
+      <ul class="faces" id="faces"></ul>
+    </section>
 
     <section>
       <h2>Cosa facciamo?</h2>
