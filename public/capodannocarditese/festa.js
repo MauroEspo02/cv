@@ -38,7 +38,7 @@ function info() {
   const add = (k, v) => v && box.append(el("dt", { textContent: k }), el("dd", {}, v));
   add("Quando", "31,5 dicembre" + (i.orario ? ", dalle " + i.orario + " in poi" : ""));
   add("Dove", i.luogo);
-  if (i.indirizzo) add("Indirizzo", el("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(i.indirizzo), target: "_blank", rel: "noopener", textContent: i.indirizzo }));
+  if (i.indirizzo) add(i.luogo ? "Indirizzo" : "Dove", el("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(i.indirizzo), target: "_blank", rel: "noopener", textContent: i.indirizzo }));
   add("Quota", i.quota);
   add("Da portare", i.portare);
   add("Rispondi entro", i.entro);
@@ -139,7 +139,7 @@ function draw() {
   $("#load").hidden = true;
   $("#lead").textContent = "31,5 dicembre" + (S.info.orario ? ", dalle " + S.info.orario + " in poi" : "") + (S.total ? `. Risposte arrivate: ${S.answered} su ${S.total}` : "");
   $("#inside").hidden = !S.me;
-  $("#tabs").hidden = !S.me;
+  if (!S.me) { $("#tabs").hidden = true; }
   if (!S.me) return stop("Per entrare apri il link personale che ti ha mandato Mauro. Se non ce l'hai, chiediglielo.");
   if (!built) { chips(); built = true; }
   $("#hello").textContent = "Ciao " + (S.me.nick || S.me.name) + "!";
@@ -147,7 +147,25 @@ function draw() {
   if (document.activeElement !== $("#nick")) $("#nick").value = S.me.nick;
   $("#send").textContent = S.me.answer ? "Aggiorna la risposta" : "Invia la risposta";
   info(); acts(); people(); stage(); toggle();
+  /* prima la domanda "vieni?": con il no si vede solo il micio triste */
+  const c = S.me.answer && S.me.answer.coming;
+  const mode = changing || !c ? "gate" : c === "No" ? "nope" : "in";
+  $("#gate").hidden = mode !== "gate";
+  $("#nope").hidden = mode !== "nope";
+  $("#views").hidden = $("#tabs").hidden = mode !== "in";
 }
+
+let changing = false;
+document.querySelectorAll("[data-coming]").forEach((b) => b.onclick = async () => {
+  $("#gateMsg").textContent = "";
+  document.querySelectorAll("[data-coming]").forEach((x) => (x.disabled = true));
+  try {
+    S = await api({ action: "coming", coming: b.dataset.coming });
+    changing = false; draw(); fill(S.me.answer); toggle(); go("info");
+  } catch (e) { $("#gateMsg").textContent = reason(e); }
+  document.querySelectorAll("[data-coming]").forEach((x) => (x.disabled = false));
+});
+$("#again").onclick = () => { changing = true; draw(); scrollTo(0, 0); };
 
 form.addEventListener("change", toggle);
 form.addEventListener("input", () => { $("#formMsg").textContent = ""; });
@@ -158,8 +176,8 @@ form.onsubmit = async (ev) => {
   ["drinks", "food", "help"].forEach((k) => { answer[k] = f.getAll(k); });
   $("#send").disabled = true; m.className = "msg"; m.textContent = "Invio…";
   try {
-    S = await api({ action: "answer", answer }); draw();
-    m.textContent = answer.coming === "No" ? "Risposta inviata. Se cambi idea, torna qui e aggiornala." : "Risposta inviata! Puoi cambiarla quando vuoi. Ora vota le attività qui sotto.";
+    S = await api({ action: "answer", answer }); draw(); if (answer.coming === "No") scrollTo(0, 0);
+    m.textContent = answer.coming === "No" ? "Risposta inviata. Se cambi idea, torna qui e aggiornala." : "Risposta inviata! Puoi cambiarla quando vuoi. Ora apri Programma e vota i giochi.";
   } catch (e) { m.className = "msg err"; m.textContent = reason(e); }
   $("#send").disabled = false;
 };

@@ -57,7 +57,7 @@ function draw() {
   $("#answers").replaceChildren(...(done.length ? done.map((g) => {
     const a = g.answer;
     return el("article", { className: "ans" },
-      el("header", {}, face(g), el("b", { textContent: who(g) }), el("span", { textContent: a.coming === "No" ? "non viene" : (a.coming === "Forse" ? "forse, " : "viene, ") + (a.arrival === "Dopo mezzanotte" ? "dopo mezzanotte" : "alle " + a.arrival) }), el("time", { textContent: when(g.at) })),
+      el("header", {}, face(g), el("b", { textContent: who(g) }), el("span", { textContent: a.coming === "No" ? "non viene" : (a.coming === "Forse" ? "forse, " : "viene, ") + (!a.arrival ? "orario da decidere" : /^\d/.test(a.arrival) ? "alle " + a.arrival : a.arrival.toLowerCase()) }), el("time", { textContent: when(g.at) })),
       line("Beve", join(a.drinks, a.drinksOther)), line("Mangia", join(a.food, a.foodOther)),
       a.allergies ? el("p", { className: "warn", textContent: "Allergie: " + a.allergies }) : "",
       line("Aiuta con", join(a.help)), line("Dice", a.notes));

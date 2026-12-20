@@ -49,10 +49,9 @@ const pick = (v, allowed) => (Array.isArray(v) ? allowed.filter((o) => v.include
 function readAnswer(a) {
   if (!a || !OPTIONS.coming.includes(a.coming)) throw new Refuse("Dicci prima se vieni.");
   if (a.coming === "No") return { coming: "No", notes: clean(a.notes, 300) };
-  if (!OPTIONS.arrival.includes(a.arrival)) throw new Refuse("Scegli a che ora pensi di arrivare.");
   return {
     coming: a.coming,
-    arrival: a.arrival,
+    arrival: OPTIONS.arrival.includes(a.arrival) ? a.arrival : "",
     drinks: pick(a.drinks, OPTIONS.drinks), drinksOther: clean(a.drinksOther, 120),
     food: pick(a.food, OPTIONS.food), foodOther: clean(a.foodOther, 120),
     allergies: clean(a.allergies, 200),
@@ -71,6 +70,14 @@ async function act(request, env, body) {
 
   const me = await currentGuest(request, env);
   if (!me) throw new Refuse("Apri il link personale che ti ha mandato Mauro.", 401);
+
+  if (body.action === "coming") {
+    /* la domanda d'ingresso: cambia solo "vieni?" e tiene il resto della risposta */
+    const old = me.answer ? JSON.parse(me.answer) : {};
+    const answer = JSON.stringify(readAnswer({ ...old, coming: body.coming }));
+    await env.DB.prepare("UPDATE cap_guests SET answer = ?, updated_at = ? WHERE id = ?").bind(answer, Date.now(), me.id).run();
+    return { guest: { ...me, answer } };
+  }
 
   if (body.action === "answer") {
     const answer = JSON.stringify(readAnswer(body.answer));
