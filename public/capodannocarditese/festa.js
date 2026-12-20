@@ -95,11 +95,13 @@ function people() {
 
 let open = "", stageErr = { block: "", text: "" };
 function stage() {
-  document.querySelectorAll("details.palco").forEach((d) => {
-    const block = d.dataset.block, box = d.querySelector(".stagebox");
+  document.querySelectorAll(".palcobox").forEach((box) => {
+    const block = box.dataset.block;
     const list = S.stage.filter((s) => s.block === block);
-    d.querySelector("summary").dataset.n = list.filter((s) => s.booked).length + "/" + list.length;
-    box.replaceChildren(el("ul", { className: "slots" }, ...list.map((s) => {
+    if (!list.length) return box.replaceChildren();
+    const taken = list.filter((s) => s.booked).length;
+    box.replaceChildren(el("h3", { className: "sub", textContent: list[0].label }, el("span", { className: "count", textContent: ` ${taken}/${list.length} presi` })),
+      el("ul", { className: "slots" }, ...list.map((s) => {
       const b = s.booked, li = el("li", { className: b ? "taken" : "" }, el("time", { textContent: s.time }));
       if (b) {
         li.append(face(b), el("div", { className: "t" }, el("b", { textContent: b.title }), el("small", { textContent: b.kind + " · " + (b.nick || b.name) })));
@@ -119,16 +121,25 @@ function stage() {
   });
 }
 
+/* le tre sezioni della barra in basso */
+function go(tab) {
+  document.querySelectorAll(".view").forEach((v) => { v.hidden = v.id !== "v-" + tab; });
+  document.querySelectorAll("#tabs button").forEach((b) => { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  scrollTo(0, 0);
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+
 async function book(block, body) {
   stageErr = { block, text: "" };
   try { S = await api(body); open = ""; stage(); }
-  catch (e) { stageErr.text = reason(e); try { S = await api(); } catch (_) {} stage(); }
+  catch (e) { stageErr.text = reason(e); open = ""; try { S = await api(); } catch (_) {} stage(); }
 }
 
 function draw() {
   $("#load").hidden = true;
   $("#lead").textContent = "31,5 dicembre" + (S.info.orario ? ", dalle " + S.info.orario + " in poi" : "") + (S.total ? `. Risposte arrivate: ${S.answered} su ${S.total}` : "");
   $("#inside").hidden = !S.me;
+  $("#tabs").hidden = !S.me;
   if (!S.me) return stop("Per entrare apri il link personale che ti ha mandato Mauro. Se non ce l'hai, chiediglielo.");
   if (!built) { chips(); built = true; }
   $("#hello").textContent = "Ciao " + (S.me.nick || S.me.name) + "!";

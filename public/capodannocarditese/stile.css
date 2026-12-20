@@ -115,3 +115,15 @@ details.palco summary:hover{background:#a91f1f}
 details.palco .hint{margin:.6rem 0 0}
 details.palco .slots time{color:var(--ink)}
 .plan details.palco{grid-column:1/-1;margin-top:0}
+/* barra delle sezioni */
+#inside{padding-bottom:5.5rem}
+.tabs{position:fixed;left:50%;bottom:max(.9rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:flex;gap:.25rem;padding:.35rem;background:#fff;border:1px solid #e1e3ea;border-radius:999px;box-shadow:0 8px 28px rgba(20,20,60,.12)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:4.6rem;min-height:3.4rem;padding:.35rem .8rem;border:0;border-radius:999px;background:none;color:var(--soft);font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tabs svg{width:1.7rem;height:1.7rem}
+.tabs button[aria-current]{color:#1a1adb;background:#eef0ff}
+button.palco{margin-top:.7rem;background:#c62828;border-color:#c62828;color:#fff;font-weight:800;letter-spacing:.06em}
+button.palco::after{content:"  →";white-space:pre}
+button.palco:hover{background:#a91f1f}
+.plan button.palco{grid-column:1/-1;justify-self:start;margin-top:0}
+.palcobox+.palcobox{margin-top:2rem}
+.palcobox .count{font-weight:500;color:var(--soft)}
