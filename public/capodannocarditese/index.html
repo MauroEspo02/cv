@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
-<link rel="stylesheet" href="/capodannocarditese/stile.css?v=3">
+<link rel="stylesheet" href="/capodannocarditese/stile.css?v=4">
 <title>Capodanno Carditese</title>
 <meta name="description" content="Di' se vieni, a che ora, cosa bevi e cosa mangi. E vota le attività della serata.">
 <meta property="og:title" content="Capodanno Carditese">
@@ -20,7 +20,7 @@
 <body>
 <main>
   <h1>Capodanno Carditese</h1>
-  <p class="lead" id="lead">Notte tra il 31 dicembre e il 1° gennaio</p>
+  <p class="lead" id="lead">31,5 dicembre</p>
   <noscript><p class="lead">Per rispondere serve JavaScript attivo.</p></noscript>
   <p class="msg" id="load" role="status">Carico…</p>
 
@@ -54,9 +54,11 @@
         <li><time>00:00</time><div><b>Mezzanotte</b><p>Conto alla rovescia, spumante e auguri.</p></div></li>
         <li><time>01:00</time><div><b>Si comincia: giochi ai tavoli</b><p>Burraco, poker, scopa e quello che viene. Si sceglie in serata, guardando anche i voti qui sotto.</p></div></li>
         <li><time>02:00</time><div><b>Tombolata con Chicco Pazzariello</b><p>Tutti insieme. Se c'è voglia, si fa un'altra mano.</p></div></li>
-        <li><time>03:00</time><div><b>Spazio libero</b><p>Per 30-45 minuti si gira tra le postazioni: tavoli da gioco (scopa, burraco, SINCO...), angolo fumatori e Area palco con il proiettore. Sul palco ognuno ha 5 minuti per cantare al karaoke o portare una presentazione, tipo unpopular opinion. I turni si prenotano qui sotto.</p></div></li>
+        <li><time>03:00</time><div><b>Spazio libero</b><p>Per 30-45 minuti si gira tra le postazioni: tavoli da gioco (scopa, burraco, SINCO...), angolo fumatori e Area palco con il proiettore. Sul palco ognuno ha 5 minuti per cantare al karaoke o portare una presentazione, tipo unpopular opinion.</p></div>
+          <details class="palco" data-block="primo"><summary>AREA PALCO</summary><p class="hint">Turni da 5 minuti, al massimo 2 a testa. Scegli l'orario e prenota.</p><div class="stagebox"></div></details></li>
         <li><time>04:00</time><div><b>La grande mano di Asso che fugge</b><p>Tutti in cerchio, una carta a testa. Il gran finale.</p></div></li>
-        <li><time>Dopo</time><div><b>Spazio libero</b><p>Di nuovo postazioni e palco, fino a quando si regge.</p></div></li>
+        <li><time>Dopo</time><div><b>Spazio libero</b><p>Di nuovo postazioni e palco, fino a quando si regge.</p></div>
+          <details class="palco" data-block="secondo"><summary>AREA PALCO</summary><p class="hint">Turni da 5 minuti, al massimo 2 a testa. Scegli l'orario e prenota.</p><div class="stagebox"></div></details></li>
       </ol>
     </section>
 
@@ -86,13 +88,6 @@
     </section>
 
     <section>
-      <h2>Prenota il palco</h2>
-      <p class="hint">Turni da 5 minuti negli spazi liberi, al massimo 2 a testa. Gli orari sono indicativi.</p>
-      <div id="stage"></div>
-      <p class="msg err" id="stageMsg" role="alert"></p>
-    </section>
-
-    <section>
       <h2>A cosa giochiamo?</h2>
       <p class="hint">Non si prenota niente: si decide in serata. Intanto vota quello che ti va, così sappiamo cosa preparare. Il voto si salva subito. Se manca qualcosa, aggiungilo e lo votano gli altri.</p>
       <ul class="acts" id="acts"></ul>
@@ -104,6 +99,6 @@
     </section>
   </div>
 </main>
-<script src="/capodannocarditese/festa.js?v=3"></script>
+<script src="/capodannocarditese/festa.js?v=4"></script>
 </body>
 </html>

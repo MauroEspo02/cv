@@ -105,3 +105,13 @@ label.big::after{content:"+";position:absolute;right:.1rem;bottom:.1rem;width:2r
 .bookf{flex:1 1 100%;margin:.2rem 0 .4rem}
 .bookf .chips{justify-content:flex-start}
 .bookf .row{margin-top:.6rem}
+/* AREA PALCO nel programma */
+details.palco{margin:.7rem 0 0}
+details.palco summary{list-style:none;display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1rem;border-radius:8px;background:#c62828;color:#fff;font-weight:800;letter-spacing:.06em;cursor:pointer}
+details.palco summary::-webkit-details-marker{display:none}
+details.palco summary::after{content:attr(data-n) "  ▾";font-weight:600;letter-spacing:0;opacity:.9;white-space:pre}
+details.palco[open] summary::after{content:attr(data-n) "  ▴"}
+details.palco summary:hover{background:#a91f1f}
+details.palco .hint{margin:.6rem 0 0}
+details.palco .slots time{color:var(--ink)}
+.plan details.palco{grid-column:1/-1;margin-top:0}
