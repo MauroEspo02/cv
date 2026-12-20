@@ -36,7 +36,7 @@ function info() {
   const i = S.info, box = $("#info");
   box.replaceChildren();
   const add = (k, v) => v && box.append(el("dt", { textContent: k }), el("dd", {}, v));
-  add("Quando", "Notte tra il 31 dicembre e il 1° gennaio" + (i.orario ? ", dalle " + i.orario + " in poi" : ""));
+  add("Quando", "31,5 dicembre" + (i.orario ? ", dalle " + i.orario + " in poi" : ""));
   add("Dove", i.luogo);
   if (i.indirizzo) add("Indirizzo", el("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(i.indirizzo), target: "_blank", rel: "noopener", textContent: i.indirizzo }));
   add("Quota", i.quota);
@@ -93,39 +93,41 @@ function people() {
     el("b", { textContent: p.nick || p.name }), el("small", { textContent: p.coming === "Forse" ? (p.nick ? p.name + ", forse" : "forse") : (p.nick ? p.name : "") }))));
 }
 
-let open = "";
+let open = "", stageErr = { block: "", text: "" };
 function stage() {
-  const box = $("#stage"), groups = {};
-  S.stage.forEach((s) => (groups[s.label] = groups[s.label] || []).push(s));
-  box.replaceChildren(...Object.entries(groups).map(([label, list]) => el("div", { className: "block" }, el("h3", { className: "sub", textContent: label }),
-    el("ul", { className: "slots" }, ...list.map((s) => {
+  document.querySelectorAll("details.palco").forEach((d) => {
+    const block = d.dataset.block, box = d.querySelector(".stagebox");
+    const list = S.stage.filter((s) => s.block === block);
+    d.querySelector("summary").dataset.n = list.filter((s) => s.booked).length + "/" + list.length;
+    box.replaceChildren(el("ul", { className: "slots" }, ...list.map((s) => {
       const b = s.booked, li = el("li", { className: b ? "taken" : "" }, el("time", { textContent: s.time }));
       if (b) {
-        li.append(face(b), el("div", { className: "t" }, el("b", { textContent: b.title }), el("small", { textContent: (b.kind === "Karaoke" ? "Karaoke · " : "Presentazione · ") + (b.nick || b.name) })));
-        if (b.mine) li.append(el("button", { className: "link", type: "button", textContent: "Cancella", ariaLabel: "Cancella il tuo turno delle " + s.time, onclick: () => book({ action: "unbook", slot: s.id }) }));
+        li.append(face(b), el("div", { className: "t" }, el("b", { textContent: b.title }), el("small", { textContent: b.kind + " · " + (b.nick || b.name) })));
+        if (b.mine) li.append(el("button", { className: "link", type: "button", textContent: "Cancella", ariaLabel: "Cancella il tuo turno delle " + s.time, onclick: () => book(block, { action: "unbook", slot: s.id }) }));
       } else if (open === s.id) {
         const f = el("form", { className: "bookf" },
           el("div", { className: "chips" }, ...S.options.stage.map((k, i) => el("label", {}, el("input", { type: "radio", name: "kind", value: k, checked: !i }), el("span", { textContent: k })))),
           el("div", { className: "row" }, el("input", { type: "text", name: "title", maxLength: 80, ariaLabel: "Canzone o titolo", placeholder: "Che canzone? O di cosa parli?" }), el("button", { type: "submit", textContent: "Prenota" })),
           el("button", { className: "link", type: "button", textContent: "Annulla", onclick: () => { open = ""; stage(); } }));
-        f.onsubmit = (e) => { e.preventDefault(); const d = new FormData(f); book({ action: "book", slot: s.id, kind: d.get("kind"), title: d.get("title") }); };
+        f.onsubmit = (e) => { e.preventDefault(); const v = new FormData(f); book(block, { action: "book", slot: s.id, kind: v.get("kind"), title: v.get("title") }); };
         li.append(f); setTimeout(() => f.elements.title.focus(), 0);
       } else {
-        li.append(el("span", { className: "t free", textContent: "Libero" }), el("button", { type: "button", textContent: "Prenota", ariaLabel: "Prenota il turno delle " + s.time, onclick: () => { open = s.id; $("#stageMsg").textContent = ""; stage(); } }));
+        li.append(el("span", { className: "t free", textContent: "Libero" }), el("button", { type: "button", textContent: "Prenota", ariaLabel: "Prenota il turno delle " + s.time, onclick: () => { open = s.id; stageErr.text = ""; stage(); } }));
       }
       return li;
-    })))));
+    })), el("p", { className: "msg err", role: "alert", textContent: stageErr.block === block ? stageErr.text : "" }));
+  });
 }
 
-async function book(body) {
-  $("#stageMsg").textContent = "";
+async function book(block, body) {
+  stageErr = { block, text: "" };
   try { S = await api(body); open = ""; stage(); }
-  catch (e) { $("#stageMsg").textContent = reason(e); try { S = await api(); stage(); } catch (_) {} }
+  catch (e) { stageErr.text = reason(e); try { S = await api(); } catch (_) {} stage(); }
 }
 
 function draw() {
   $("#load").hidden = true;
-  $("#lead").textContent = "Notte tra il 31 dicembre e il 1° gennaio" + (S.info.orario ? ", dalle " + S.info.orario + " in poi" : "") + (S.total ? `. Risposte arrivate: ${S.answered} su ${S.total}` : "");
+  $("#lead").textContent = "31,5 dicembre" + (S.info.orario ? ", dalle " + S.info.orario + " in poi" : "") + (S.total ? `. Risposte arrivate: ${S.answered} su ${S.total}` : "");
   $("#inside").hidden = !S.me;
   if (!S.me) return stop("Per entrare apri il link personale che ti ha mandato Mauro. Se non ce l'hai, chiediglielo.");
   if (!built) { chips(); built = true; }
