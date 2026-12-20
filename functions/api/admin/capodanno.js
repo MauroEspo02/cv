@@ -1,16 +1,17 @@
 import { isAuthenticated, jsonResponse } from "../../_lib/auth.js";
-import { withCap, newCode, clean, keyOf, readInfo, readActivities, OPTIONS, INFO_KEYS } from "../../_lib/capodanno.js";
+import { withCap, newCode, clean, keyOf, readInfo, readActivities, readStage, OPTIONS, INFO_KEYS } from "../../_lib/capodanno.js";
 
 async function full(env) {
   const { results: bare } = await env.DB.prepare("SELECT id FROM cap_guests WHERE code IS NULL").all();
   if (bare.length) await env.DB.batch(bare.map((g) => env.DB.prepare("UPDATE cap_guests SET code = ? WHERE id = ? AND code IS NULL").bind(newCode(), g.id)));
-  const [info, activities, guests] = await Promise.all([
+  const [info, activities, guests, stage] = await Promise.all([
     readInfo(env),
     readActivities(env),
     env.DB.prepare("SELECT id, name, nick, photo_at, code, sent_at, opened_at, answer, updated_at FROM cap_guests ORDER BY name COLLATE NOCASE").all(),
+    readStage(env),
   ]);
   return {
-    info, activities, options: OPTIONS,
+    info, activities, stage, options: OPTIONS,
     guests: guests.results.map((g) => ({ id: g.id, name: g.name, nick: g.nick || "", photo: g.photo_at || 0, code: g.code, sent: !!g.sent_at, opened: !!g.opened_at, at: g.updated_at, answer: g.answer ? JSON.parse(g.answer) : null })),
   };
 }
@@ -35,9 +36,12 @@ export async function onRequestPost({ request, env }) {
       if (names.length) await env.DB.batch(names.map((n) => env.DB.prepare("INSERT OR IGNORE INTO cap_guests (name, key) VALUES (?, ?)").bind(n, keyOf(n))));
     } else if (b.action === "removeGuest") {
       await env.DB.batch([
+        env.DB.prepare("DELETE FROM cap_stage WHERE guest_id = ?").bind(id),
         env.DB.prepare("DELETE FROM cap_votes WHERE guest_id = ?").bind(id),
         env.DB.prepare("DELETE FROM cap_guests WHERE id = ?").bind(id),
       ]);
+    } else if (b.action === "unbookStage") {
+      await env.DB.prepare("DELETE FROM cap_stage WHERE slot = ?").bind(String(b.slot || "")).run();
     } else if (b.action === "clearProfile") {
       await env.DB.prepare("UPDATE cap_guests SET nick = NULL, photo = NULL, photo_at = NULL WHERE id = ?").bind(id).run();
     } else if (b.action === "sent") {

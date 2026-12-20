@@ -28,6 +28,13 @@ const SCHEMA = [
     PRIMARY KEY (activity_id, guest_id)
   )`,
   `CREATE TABLE IF NOT EXISTS cap_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS cap_stage (
+    slot TEXT PRIMARY KEY,
+    guest_id INTEGER NOT NULL,
+    kind TEXT NOT NULL,
+    title TEXT NOT NULL,
+    at INTEGER NOT NULL
+  )`,
 ];
 
 const FIRST_ACTIVITIES = [
@@ -43,7 +50,8 @@ const FIRST_ACTIVITIES = [
 
 export const OPTIONS = {
   coming: ["Sì", "Forse", "No"],
-  arrival: ["19:00", "20:00", "21:00", "22:00", "23:00", "Dopo mezzanotte"],
+  arrival: ["22:30", "23:00", "23:30", "Dopo mezzanotte", "Dopo l'una"],
+  stage: ["Karaoke", "Presentazione"],
   drinks: ["Vino rosso", "Vino bianco", "Birra", "Spritz", "Gin tonic", "Rum e cola", "Amaro", "Spumante a mezzanotte", "Bibite analcoliche", "Solo acqua"],
   food: ["Antipasti e salumi", "Rustici e fritti", "Pizza", "Panini", "Pasta al forno", "Carne", "Pesce", "Cotechino e lenticchie", "Piatti vegetariani", "Struffoli e dolci"],
   help: ["Spesa", "Cucina", "Montare e decorare", "Musica e casse", "Pulizie del giorno dopo"],
@@ -71,10 +79,10 @@ export async function withCap(env, fn) {
       return await fn();
     }
     if (!/no such table/i.test(msg)) throw e;
-    await env.DB.batch([
-      ...SCHEMA.map((s) => env.DB.prepare(s)),
-      ...FIRST_ACTIVITIES.map((t) => env.DB.prepare("INSERT OR IGNORE INTO cap_activities (title, key) VALUES (?, ?)").bind(t, keyOf(t))),
-    ]);
+    await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s)));
+    /* le attività di partenza solo la prima volta: quelle cancellate dal pannello non tornano */
+    const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM cap_activities").first();
+    if (!n) await env.DB.batch(FIRST_ACTIVITIES.map((t) => env.DB.prepare("INSERT OR IGNORE INTO cap_activities (title, key) VALUES (?, ?)").bind(t, keyOf(t))));
     return await fn();
   }
 }
@@ -99,6 +107,26 @@ export async function readPeople(env) {
     "SELECT id, name, nick, photo_at, json_extract(answer, '$.coming') AS coming FROM cap_guests WHERE answer IS NOT NULL OR nick IS NOT NULL OR photo_at IS NOT NULL"
   ).all();
   return results.map((g) => ({ id: g.id, name: g.name, nick: g.nick || "", photo: g.photo_at || 0, coming: g.coming || "" }));
+}
+
+/* Il palco: turni da 5 minuti negli spazi liberi. Orari indicativi, si possono cambiare qui. */
+const slots = (block, from, n) => Array.from({ length: n }, (_, i) => {
+  const m = from + i * 5;
+  return { id: `${block}-${i}`, block, time: `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}` };
+});
+export const STAGE_BLOCKS = { primo: "Spazio libero delle 3:00", secondo: "Spazio libero dopo l'Asso che fugge" };
+export const SLOTS = [...slots("primo", 180, 9), ...slots("secondo", 270, 9)];
+export const MAX_STAGE = 2;
+
+export async function readStage(env, meId = 0) {
+  const { results } = await env.DB.prepare(
+    "SELECT s.slot, s.kind, s.title, g.id, g.name, g.nick, g.photo_at FROM cap_stage s JOIN cap_guests g ON g.id = s.guest_id"
+  ).all();
+  const taken = Object.fromEntries(results.map((r) => [r.slot, r]));
+  return SLOTS.map((s) => {
+    const b = taken[s.id];
+    return { ...s, label: STAGE_BLOCKS[s.block], booked: b ? { id: b.id, name: b.name, nick: b.nick || "", photo: b.photo_at || 0, kind: b.kind, title: b.title, mine: b.id === meId } : null };
+  });
 }
 
 export async function readInfo(env) {

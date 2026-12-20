@@ -88,3 +88,20 @@ label.big::after{content:"+";position:absolute;right:.1rem;bottom:.1rem;width:2r
 .faces small{color:var(--soft);font-size:.8rem;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
 .faces li.maybe .face{opacity:.55}
 .ans header .face{margin-right:.2rem;align-self:center}
+/* programma e palco */
+.plan{list-style:none;margin:1rem 0 0;padding:0;text-align:left}
+.plan li{display:grid;grid-template-columns:3.6rem 1fr;gap:.9rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.plan li:last-child{border-bottom:1px solid var(--line)}
+.plan time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--pick)}
+.plan p{margin:.15rem 0 0;color:var(--soft);font-size:.97rem}
+.block+.block{margin-top:1.6rem}
+.slots{list-style:none;margin:.4rem 0 0;padding:0;text-align:left}
+.slots li{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:.5rem 0;border-top:1px solid var(--line);min-height:3.3rem}
+.slots li:last-child{border-bottom:1px solid var(--line)}
+.slots time{font-weight:700;font-variant-numeric:tabular-nums;width:3rem}
+.slots .t{flex:1;min-width:0;overflow-wrap:anywhere}.slots small{display:block;color:var(--soft);font-size:.86rem}
+.slots .free{color:var(--soft)}
+.slots .face{width:2.4rem;height:2.4rem;font-size:1rem}
+.bookf{flex:1 1 100%;margin:.2rem 0 .4rem}
+.bookf .chips{justify-content:flex-start}
+.bookf .row{margin-top:.6rem}
