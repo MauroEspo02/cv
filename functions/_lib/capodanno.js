@@ -114,8 +114,8 @@ const slots = (block, from, n) => Array.from({ length: n }, (_, i) => {
   const m = from + i * 5;
   return { id: `${block}-${i}`, block, time: `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}` };
 });
-export const STAGE_BLOCKS = { primo: "Spazio libero delle 3:00", secondo: "Spazio libero dopo l'Asso che fugge" };
-export const SLOTS = [...slots("primo", 180, 9), ...slots("secondo", 270, 9)];
+export const STAGE_BLOCKS = { primo: "Spazio libero 02:30–03:30", secondo: "Spazio libero 04:30–05:30" };
+export const SLOTS = [...slots("primo", 150, 12), ...slots("secondo", 270, 12)];
 export const MAX_STAGE = 2;
 
 export async function readStage(env, meId = 0) {
