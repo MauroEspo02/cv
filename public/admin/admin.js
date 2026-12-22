@@ -102,8 +102,9 @@ function renderHero() {
     <h3 class="sub-h">Tappa attuale</h3>
     ${bilingualField("Città", "hero.current.city", h.current.city)}
     ${bilingualField('Etichetta (es. "Oggi")', "hero.current.when", h.current.when)}
-    <h3 class="sub-h">Prossima tappa (misteriosa)</h3>
-    ${bilingualField('Etichetta (es. "In esplorazione")', "hero.next.when", h.next.when)}
+    <h3 class="sub-h">Prossima tappa</h3>
+    ${bilingualField('Città (lascia vuoto per il "?")', "hero.next.city", h.next.city || { en: "", it: "" })}
+    ${bilingualField('Anno o etichetta (es. "2027" o "In esplorazione")', "hero.next.when", h.next.when)}
   ` + saveFooter("hero");
 }
 

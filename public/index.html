@@ -368,7 +368,7 @@ body[data-scene="clean"] .route .city{background:none;padding:.6rem 0 0;font-fam
   font-weight:700;letter-spacing:.06em;font-size:.8rem}
 body[data-scene="clean"] .route .when{background:none;padding:0;font-style:normal;
   font-family:var(--display);font-size:.95rem}
-body[data-scene="clean"] .route .next .when{font-family:var(--display);font-weight:600;
+body[data-scene="clean"] .route .next:not(.known) .when{font-family:var(--display);font-weight:600;
   font-size:.95rem;color:var(--hot-ink)}
 body[data-scene="clean"] .route .traveler{background:var(--hot)}
 
@@ -864,7 +864,14 @@ function renderRoute(lang){
       ? `<span class="seg dash" style="--seg-delay:${delay}"><span class="traveler"></span></span>`
       : `<span class="seg" style="--seg-delay:${delay}"></span>`;
     return `<li class="${s.cls}"><span class="dot"></span>${seg}<span class="city">${esc(s.city)}</span><span class="when">${esc(s.when)}</span></li>`;
-  }).join("") + `<li class="next"><span class="dot"></span><span class="city">?</span><span class="when">${esc(DATA.hero.next.when[lang])}<span class="ell" aria-hidden="true"></span></span></li>`;
+  }).join("") + nextStop(lang);
+}
+
+/* la prossima tappa: se ha una citta' e' una meta vera, altrimenti resta il "?" in esplorazione */
+function nextStop(lang){
+  const n = DATA.hero.next, city = n.city && n.city[lang];
+  if (city) return `<li class="next known"><span class="dot"></span><span class="city">${esc(city)}</span><span class="when">${esc(n.when[lang])}</span></li>`;
+  return `<li class="next"><span class="dot"></span><span class="city">?</span><span class="when">${esc(n.when[lang])}<span class="ell" aria-hidden="true"></span></span></li>`;
 }
 
 /* projects: built once, text updated by render() */
