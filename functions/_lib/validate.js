@@ -62,6 +62,7 @@ const validators = {
     bilingual(v.current.when, "hero.current.when");
     if (!v.next) fail("hero.next mancante.");
     bilingual(v.next.when, "hero.next.when");
+    if (v.next.city !== undefined) bilingual(v.next.city, "hero.next.city");
     return v;
   },
   links(v) {

@@ -48,14 +48,18 @@
         "it": "Milano"
       },
       "when": {
-        "en": "Today",
-        "it": "Oggi"
+        "en": "2026",
+        "it": "2026"
       }
     },
     "next": {
+      "city": {
+        "en": "Brussels",
+        "it": "Bruxelles"
+      },
       "when": {
-        "en": "Exploring",
-        "it": "In esplorazione"
+        "en": "2027",
+        "it": "2027"
       }
     }
   },
