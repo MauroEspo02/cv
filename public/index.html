@@ -29,6 +29,7 @@ let v;try{v=localStorage.getItem("me-scene")}catch(e){}document.documentElement.
 <meta name="twitter:description" content="Ricerca culturale, comunicazione e graphic design. Progetti su cultura, territorio e partecipazione.">
 <meta name="twitter:image" content="https://mauroesposito19.com/og.png">
 <link rel="preload" as="image" href="/img/caschetto.png" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff" href="/fonts/Ninna-Regular.woff" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -345,6 +346,11 @@ body[data-scene="clean"]{
 body[data-scene="clean"] .hero{padding:clamp(7rem,20vh,11rem) 0 1rem}
 body[data-scene="clean"] .hero h1{font-weight:800;letter-spacing:-.035em;line-height:1.02;
   font-size:clamp(2.6rem,7.2vw,5.6rem)}
+/* la calligrafia di nonna Ninna: saluto del menu e titolo della home */
+@font-face{font-family:"Ninna";src:url(/fonts/Ninna-Regular.woff) format("woff"),url(/fonts/Ninna-Regular.otf) format("opentype");font-display:swap}
+body[data-scene="clean"] .hero h1,
+body[data-scene="clean"] .hero h1 *{font-family:"Ninna",var(--display)!important;font-weight:400!important;font-style:normal!important;letter-spacing:0!important;text-transform:none!important}
+body[data-scene="clean"] .hero h1{font-size:clamp(2.1rem,5.4vw,4.2rem);line-height:1.08}
 body[data-scene="clean"] .hero h1 .d{font-weight:800;text-transform:none;letter-spacing:-.035em}
 body[data-scene="clean"] .hero h1 em{font-family:var(--display);font-style:normal;font-weight:800;
   font-size:1em;color:var(--accent);letter-spacing:-.035em}
@@ -575,6 +581,12 @@ html.gate-on,html.gate-on body{overflow:hidden}
 .gate-hello{margin:0;font-weight:800;letter-spacing:-.045em;line-height:.98;min-width:0;
   font-size:clamp(1.6rem,4.6cqw,3rem);font-family:inherit}
 .gate-hello em{display:block;margin-top:.42em;font-style:italic;font-weight:600;letter-spacing:-.035em}
+.gate-hello>span,.gate-hello>em{font-family:"Ninna",var(--display);font-weight:400;font-style:normal;letter-spacing:0}
+.gate-hello{font-size:clamp(1.35rem,3.8cqw,2.5rem);line-height:1.05}
+.gate-hello em{margin-top:.3em}
+.gate-font{display:inline-block;margin-top:1.1rem;font-size:.8rem;font-weight:500;line-height:1.3;font-family:Figtree,system-ui,sans-serif;
+  color:var(--gate-faint);text-decoration:none;border-bottom:1px solid currentColor;letter-spacing:.01em}
+.gate-font:hover,.gate-font:focus-visible{color:var(--gate-accent)}
 .gate-pick{margin:clamp(1.8rem,4.5cqw,2.8rem) 0 0;
   display:flex;flex-direction:column;text-align:left}
 .gate-lab{margin:0 0 1rem;font-weight:800;letter-spacing:-.02em;color:var(--gate-accent);
@@ -615,7 +627,7 @@ html.gate-on,html.gate-on body{overflow:hidden}
 /* schermi poco alti (portatili, tablet): tutto entra senza scorrere */
 @media (max-height:820px){
   .gate-nonna{height:clamp(4.2rem,16vh,8.5rem)}
-  .gate-hello{font-size:clamp(1.5rem,3.6cqw,2.3rem)}
+  .gate-hello{font-size:clamp(1.3rem,3.2cqw,2rem)}
   .gate-pick{margin-top:1.3rem}
   .gate-opt{padding:.85rem .2rem}
   .gate-opt .ln{margin-top:.6rem}
@@ -662,7 +674,7 @@ html.gate-on,html.gate-on body{overflow:hidden}
   </div>
   <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateHi" tabindex="-1">
     <div class="gate-inner">
-      <h2 class="gate-hello" id="gateHi"><span data-gate="hi"></span><em data-gate="iam"></em></h2>
+      <h2 class="gate-hello" id="gateHi"><span data-gate="hi"></span><em data-gate="iam"></em><a class="gate-font" href="/ninna/" data-track="link:ninna"><span aria-hidden="true">✎ </span><span data-gate="font"></span> →</a></h2>
       <div class="gate-nonna" role="img" aria-label="Ritratto di Mauro disegnato da sua nonna"></div>
       <div class="gate-pick">
         <p class="gate-lab" data-gate="lab"></p>
@@ -1455,7 +1467,7 @@ fetch("/api/content")
     document.querySelector(".hero").insertAdjacentHTML("beforeend", '<p class="state-msg">Contenuto non disponibile al momento. Riprova più tardi.</p>');
   });
 </script>
-<script src="/menu.js?v=10" defer></script>
+<script src="/menu.js?v=110" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09fb650318bc4744b3683de9bfae88e6"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/track.js?v=1" defer></script>
 </body>

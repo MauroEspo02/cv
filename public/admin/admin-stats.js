@@ -1,9 +1,9 @@
 /* Scheda Statistiche del pannello admin */
 (() => {
-  const PAGE = { "/": "Home", "/cv/": "CV", "/materiali/": "Materiali", "/music-piracy/": "Music piracy", "/mpaemea/": "MPA EMEA", "altro": "Altro" };
+  const PAGE = { "/": "Home", "/cv/": "CV", "/materiali/": "Materiali", "/music-piracy/": "Music piracy", "/mpaemea/": "MPA EMEA", "/ninna/": "Font Ninna", "altro": "Altro" };
   const GATE = { clean: "Guarda il sito", cv: "Curriculum", materiali: "Materiali universitari", pixel: "Carditopoli", close: "Chiuso il menu (×)" };
   const PANEL = { about: "About", projects: "Projects", work: "Work", skills: "Skills", passions: "Passions" };
-  const LINK = { email: "Email", linkedin: "LinkedIn", carditopoli: "Carditopoli", github: "GitHub", phone: "Telefono" };
+  const LINK = { email: "Email", linkedin: "LinkedIn", carditopoli: "Carditopoli", github: "GitHub", ninna: "Nota sul font di Ninna", phone: "Telefono" };
   const BUCKETS = ["0-10s", "10-30s", "30s-2m", "2-5m", "5m+"];
   const BUCKET_LABEL = { "0-10s": "meno di 10 secondi", "10-30s": "10–30 secondi", "30s-2m": "30 secondi – 2 minuti", "2-5m": "2–5 minuti", "5m+": "più di 5 minuti" };
 

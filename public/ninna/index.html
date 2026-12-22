@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(()=>{let t,l;try{t=localStorage.getItem("me-theme");l=localStorage.getItem("me-lang")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";const d=document.documentElement;d.dataset.theme=t;d.lang=l==="en"?"en":"it"})()</script>
+<meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Ninna Regular — la calligrafia di nonna Ninna</title>
+<meta name="description" content="Il font Ninna Regular nasce dalla calligrafia di nonna Ninna: un modulo compilato a mano, lettera per lettera, trasformato in un font. Come l'abbiamo fatto.">
+<link rel="canonical" href="https://mauroesposito19.com/ninna/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mauroesposito19.com/ninna/">
+<meta property="og:site_name" content="Mauro Esposito">
+<meta property="og:title" content="Ninna Regular — la calligrafia di nonna Ninna">
+<meta property="og:description" content="Un modulo compilato a mano, lettera per lettera, trasformato in un font.">
+<link rel="preload" as="font" type="font/woff" href="/fonts/Ninna-Regular.woff" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Ninna";src:url(/fonts/Ninna-Regular.woff) format("woff"),url(/fonts/Ninna-Regular.otf) format("opentype");font-display:swap}
+:root{
+  --bg:#FAF7F0; --paper:#FFFDF8; --ink:#1C1A16; --body:#3A362E; --muted:#6B6457;
+  --accent:#0000FE; --on-accent:#FFFFFF; --warm:#9A3B22; --rule:#E7E0D2; --shadow:rgba(40,30,10,.10);
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --hand:"Ninna","Figtree",cursive;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#14130F; --paper:#1C1A16; --ink:#F3EEE3; --body:#D8D1C3; --muted:#A39B8B;
+  --accent:#8C8CFF; --on-accent:#0B0B12; --warm:#E38B6A; --rule:#2E2B24; --shadow:rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14130F; --paper:#1C1A16; --ink:#F3EEE3; --body:#D8D1C3; --muted:#A39B8B;
+  --accent:#8C8CFF; --on-accent:#0B0B12; --warm:#E38B6A; --rule:#2E2B24; --shadow:rgba(0,0,0,.4); color-scheme:dark}}
+*{box-sizing:border-box}
+html:lang(it) [lang="en"],html:lang(en) [lang="it"]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--body);font:400 1.06rem/1.65 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{width:min(100% - 2rem,44rem);margin-inline:auto}
+.wide{width:min(100% - 2rem,60rem);margin-inline:auto}
+
+/* barra uguale a quella del CV */
+.bar{position:fixed;top:max(.75rem,env(safe-area-inset-top));right:.75rem;z-index:10;display:flex;gap:.15rem;padding:.3rem;
+  background:var(--paper);border:1.5px solid var(--rule);border-radius:999px;box-shadow:0 6px 24px var(--shadow)}
+.bar button,.bar a{appearance:none;border:0;background:none;cursor:pointer;color:var(--ink);
+  font:700 .8rem/1 var(--font);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;
+  padding:.55rem .7rem;border-radius:999px;display:inline-flex;align-items:center;gap:.35rem}
+.bar button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.bar :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header{padding:clamp(5.5rem,14vh,8rem) 0 2.5rem}
+.kicker{font:700 .78rem/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--warm);margin:0 0 1.2rem}
+h1{font:400 clamp(3rem,11vw,6.2rem)/1 var(--hand);color:var(--ink);margin:0}
+.lead{font-size:clamp(1.1rem,2.4vw,1.3rem);color:var(--body);margin:1.4rem 0 0;max-width:36rem}
+
+/* prova il font */
+.try{margin:2rem 0 0;background:var(--paper);border:1.5px solid var(--rule);border-radius:1.1rem;box-shadow:0 10px 30px var(--shadow);overflow:hidden}
+.try label{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.8rem 1.1rem;border-bottom:1.5px solid var(--rule);
+  font:600 .8rem/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.try label span{font-weight:500;text-transform:none;letter-spacing:0}
+.try textarea{display:block;width:100%;min-height:9rem;resize:vertical;border:0;background:transparent;color:var(--ink);
+  font:400 clamp(1.7rem,5vw,2.7rem)/1.25 var(--hand);padding:1.1rem 1.1rem 1.4rem;outline:none}
+.try:focus-within{border-color:var(--accent)}
+
+/* il campionario */
+.specimen{margin:3.5rem auto 0;padding:1.6rem 0;border-block:1.5px solid var(--rule);font:400 clamp(1.35rem,3.8vw,2.1rem)/1.45 var(--hand);color:var(--ink);overflow-wrap:anywhere}
+.specimen p{margin:0}
+
+/* come l'abbiamo fatto */
+h2{font:800 clamp(1.5rem,3.6vw,2rem)/1.15 var(--font);letter-spacing:-.025em;color:var(--ink);margin:4rem 0 .4rem}
+.steps{list-style:none;margin:1.6rem 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 1.9rem 3.4rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-.15rem;width:2.3rem;height:2.3rem;border-radius:50%;
+  display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font:400 1.3rem/1 var(--hand)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:1.1rem;top:2.4rem;bottom:.4rem;width:2px;background:var(--rule)}
+.steps h3{font:700 1.1rem/1.3 var(--font);color:var(--ink);margin:0 0 .3rem}
+.steps p{margin:0}
+.hand{font-family:var(--hand);font-size:1.35em;line-height:1;color:var(--ink)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.8rem;margin:2rem 0 0}
+.fact{background:var(--paper);border:1.5px solid var(--rule);border-radius:.9rem;padding:1rem 1.1rem}
+.fact b{display:block;font:400 2.4rem/1 var(--hand);color:var(--ink)}
+.fact span{font-size:.88rem;color:var(--muted)}
+
+footer{margin:5rem 0 0;padding:2rem 0 3rem;border-top:1.5px solid var(--rule);font-size:.92rem;color:var(--muted)}
+footer .sign{font:400 1.9rem/1.2 var(--hand);color:var(--ink);margin:0 0 .6rem}
+@media (max-width:540px){.steps li{padding-left:3rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Navigazione">
+  <a href="/"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M7 3 2 8l5 5 1.2-1.2L5.4 9H14V7H5.4l2.8-2.8z"/></svg><span lang="it">Sito</span><span lang="en">Site</span></a>
+  <button type="button" data-set-lang="it">IT</button>
+  <button type="button" data-set-lang="en">EN</button>
+</nav>
+
+<main>
+  <header class="wrap">
+    <p class="kicker"><span lang="it">Un font di famiglia</span><span lang="en">A family font</span></p>
+    <h1>Ninna Regular</h1>
+    <p class="lead" lang="it">Il saluto con cui si apre questo sito è scritto con la calligrafia di mia nonna, Ninna. L'abbiamo trasformata in un font vero, che si installa e si usa come qualsiasi altro.</p>
+    <p class="lead" lang="en">The greeting that opens this site is written in my grandmother Ninna's handwriting. We turned it into a real font that installs and works like any other.</p>
+
+    <div class="try">
+      <label for="tryText"><span lang="it">Prova a scrivere</span><span lang="en">Type something</span></label>
+      <textarea id="tryText" spellcheck="false">Ciao, ti penso sempre e ti voglio bene!</textarea>
+    </div>
+  </header>
+
+  <section class="wide specimen" aria-label="Campionario">
+    <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+    <p>abcdefghijklmnopqrstuvwxyz</p>
+    <p>0123456789 àèéìòù ÀÈÉÌÒÙ</p>
+    <p>. , ; : ! ? ' " - ( ) [ ] / @ # % + = * € « » _</p>
+  </section>
+
+  <section class="wrap">
+    <h2><span lang="it">Come l'abbiamo fatto</span><span lang="en">How we made it</span></h2>
+    <ol class="steps">
+      <li>
+        <h3><span lang="it">Il modulo</span><span lang="en">The form</span></h3>
+        <p lang="it">Ho preparato un modulo da stampare, con un riquadro per ogni carattere: maiuscole, minuscole, numeri, lettere accentate, punteggiatura e qualche frase da scrivere per intero.</p>
+        <p lang="en">I made a printable form with one box per character: capitals, lowercase, numbers, accented letters, punctuation and a few full sentences to write out.</p>
+      </li>
+      <li>
+        <h3><span lang="it">A mano, lettera per lettera</span><span lang="en">By hand, letter by letter</span></h3>
+        <p lang="it">Nonna Ninna l'ha compilato a penna, un riquadro alla volta. È l'unico passaggio che nessun programma può fare al posto suo.</p>
+        <p lang="en">Nonna Ninna filled it in with a pen, one box at a time. It's the one step no software can do for her.</p>
+      </li>
+      <li>
+        <h3><span lang="it">Dalla carta al vettore</span><span lang="en">From paper to vector</span></h3>
+        <p lang="it">Il modulo scansionato è stato tagliato riquadro per riquadro con Claude. Ogni lettera è diventata una forma vettoriale: tolte le lettere stampate del modulo, ripulita e messa sulla stessa linea di base delle altre, così le parole non saltellano.</p>
+        <p lang="en">The scanned form was cut box by box with Claude. Each letter became a vector shape: stripped of the form's printed guide letters, cleaned up and set on the same baseline as the others, so words don't bounce.</p>
+      </li>
+      <li>
+        <h3><span lang="it">Le correzioni</span><span lang="en">The corrections</span></h3>
+        <p lang="it">Qualche scelta l'abbiamo fatta a mano. Sul foglio la <span class="hand">O</span> maiuscola era un cerchio ripassato due volte, quindi al suo posto c'è il suo zero. Puntini e accenti lei li scrive molto in alto: li abbiamo avvicinati alla lettera. La <span class="hand">M</span> maiuscola non era venuta bene, e l'ho corretta io a mano.</p>
+        <p lang="en">Some choices were made by hand. On paper the capital <span class="hand">O</span> was a circle traced twice, so her zero stands in for it. She writes dots and accents very high: we moved them closer to the letter. The capital <span class="hand">M</span> came out wrong, so I fixed it by hand.</p>
+      </li>
+      <li>
+        <h3><span lang="it">Il font</span><span lang="en">The font</span></h3>
+        <p lang="it">Il risultato è un file OTF che si installa con un doppio clic. Sul sito lo trovi nel saluto del menu d'ingresso e nel titolo della home.</p>
+        <p lang="en">The result is an OTF file that installs with a double click. On this site it's in the entry menu's greeting and in the home page title.</p>
+      </li>
+    </ol>
+
+    <div class="facts">
+      <div class="fact"><b>99</b><span lang="it">caratteri disegnati da lei</span><span lang="en">characters she drew</span></div>
+      <div class="fact"><b>1</b><span lang="it">modulo compilato a penna</span><span lang="en">form filled in by pen</span></div>
+      <div class="fact"><b>&amp;</b><span lang="it">manca ancora: il suo riquadro era rimasto vuoto</span><span lang="en">still missing: its box was left empty</span></div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <p class="sign">Ti mando un grande abbraccio!</p>
+    <p lang="it">Una delle frasi del modulo, scritta con il suo font. ← <a href="/">Torna al sito</a></p>
+    <p lang="en">One of the sentences from the form ("Sending you a big hug!"), set in her font. ← <a href="/">Back to the site</a></p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const d = document.documentElement;
+  const set = (l) => {
+    d.lang = l;
+    document.querySelectorAll("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === l)));
+    document.title = l === "en" ? "Ninna Regular — nonna Ninna's handwriting" : "Ninna Regular — la calligrafia di nonna Ninna";
+    try { localStorage.setItem("me-lang", l); } catch (e) {}
+  };
+  document.querySelectorAll("[data-set-lang]").forEach((b) => b.addEventListener("click", () => set(b.dataset.setLang)));
+  set(d.lang === "en" ? "en" : "it");
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09fb650318bc4744b3683de9bfae88e6"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/track.js?v=1" defer></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 import { withTable, romeDay } from "../_lib/stats.js";
 
-const PAGES = new Set(["/", "/cv/", "/materiali/", "/music-piracy/", "/mpaemea/"]);
+const PAGES = new Set(["/", "/cv/", "/materiali/", "/music-piracy/", "/mpaemea/", "/ninna/"]);
 const NAME = /^[a-z0-9:/._-]{1,80}$/;
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|curl|wget|python|node-fetch/i;
 const HOSTS = /^(?:www\.)?mauroesposito19\.com$|\.pages\.dev$|^localhost$|^127\.0\.0\.1$/;

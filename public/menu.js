@@ -7,7 +7,7 @@
 
   const T = {
     it: {
-      hi: "Ciao!", iam: "Sono Mauro",
+      hi: "Ciao!", iam: "Sono Mauro", font: "Scritto con la calligrafia di nonna Ninna",
       lab: "Cosa cerchi?",
       opts: {
         cv:        ["Vedi il curriculum", "Stai assumendo? Esperienza, formazione e competenze in due minuti."],
@@ -17,7 +17,7 @@
       }
     },
     en: {
-      hi: "Hi!", iam: "I'm Mauro",
+      hi: "Hi!", iam: "I'm Mauro", font: "Written in nonna Ninna's handwriting",
       lab: "What are you after?",
       opts: {
         cv:        ["See the CV", "Hiring? Experience, education and skills in two minutes."],
