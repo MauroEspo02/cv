@@ -82,6 +82,10 @@ h2{font:800 clamp(1.5rem,3.6vw,2rem)/1.15 var(--font);letter-spacing:-.025em;col
 .steps li:not(:last-child)::after{content:"";position:absolute;left:1.1rem;top:2.4rem;bottom:.4rem;width:2px;background:var(--rule)}
 .steps h3{font:700 1.1rem/1.3 var(--font);color:var(--ink);margin:0 0 .3rem}
 .steps p{margin:0}
+/* la frase vera, ritagliata dal modulo: prende il colore del testo anche in scuro */
+.scan{margin:1rem 0 .2rem;width:min(100%,26rem);aspect-ratio:1542/337;background:var(--ink);
+  -webkit-mask:url(/ninna/mauro-esposito-cultura-e-musica.png) left center/contain no-repeat;
+          mask:url(/ninna/mauro-esposito-cultura-e-musica.png) left center/contain no-repeat}
 .hand{font-family:var(--hand);font-size:1.35em;line-height:1;color:var(--ink)}
 
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.8rem;margin:2rem 0 0}
@@ -156,8 +160,9 @@ footer .sign{font:400 1.9rem/1.2 var(--hand);color:var(--ink);margin:0 0 .6rem}
       </li>
       <li>
         <h3><span lang="it">A mano, lettera per lettera</span><span lang="en">By hand, letter by letter</span></h3>
-        <p lang="it">Nonna Ninna l'ha compilato a penna, un riquadro alla volta. È l'unico passaggio che nessun programma può fare al posto suo. Nella riga per una frase a scelta ha scritto: <span class="hand">Mauro Esposito, cultura e musica</span>.</p>
-        <p lang="en">Nonna Ninna filled it in with a pen, one box at a time. It's the one step no software can do for her. On the line for a sentence of her choice she wrote: <span class="hand">Mauro Esposito, cultura e musica</span>.</p>
+        <p lang="it">Nonna Ninna l'ha compilato a penna, un riquadro alla volta. È l'unico passaggio che nessun programma può fare al posto suo. Nella riga per una frase a scelta ha scritto così:</p>
+        <p lang="en">Nonna Ninna filled it in with a pen, one box at a time. It's the one step no software can do for her. On the line for a sentence of her choice she wrote:</p>
+        <div class="scan" role="img" aria-label="Mauro Esposito, cultura e musica: scritto a mano da nonna Ninna"></div>
       </li>
       <li>
         <h3><span lang="it">Dalla carta al vettore</span><span lang="en">From paper to vector</span></h3>
