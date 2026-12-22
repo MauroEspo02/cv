@@ -582,11 +582,11 @@ html.gate-on,html.gate-on body{overflow:hidden}
   font-size:clamp(1.6rem,4.6cqw,3rem);font-family:inherit}
 .gate-hello em{display:block;margin-top:.42em;font-style:italic;font-weight:600;letter-spacing:-.035em}
 .gate-hello>span,.gate-hello>em{font-family:"Ninna",var(--display);font-weight:400;font-style:normal;letter-spacing:0}
-.gate-hello{font-size:clamp(1.35rem,3.8cqw,2.5rem);line-height:1.05}
+.gate-hello{font-size:clamp(1.9rem,7.5cqw,2.5rem);line-height:1.05}
 .gate-hello em{margin-top:.3em}
 /* nota a piè di pagina sul "Mauro": porta alla storia del font */
 .gate-note{position:relative;display:inline-block;margin-left:.08em;vertical-align:super;text-decoration:none;color:var(--gate-accent);
-  font:700 .38em/1 Figtree,system-ui,sans-serif;letter-spacing:0;padding:.1em .15em;border-radius:.3em}
+  font:700 .45em/1 Figtree,system-ui,sans-serif;letter-spacing:0;padding:.1em .15em;border-radius:.3em}
 .gate-note::after{content:"";position:absolute;inset:-.7em -.6em}
 .gate-note sup{font-size:1em;vertical-align:baseline;line-height:1}
 .gate-note:hover sup,.gate-note:focus-visible sup{text-decoration:underline;text-underline-offset:.15em}
@@ -637,7 +637,7 @@ html.gate-on,html.gate-on body{overflow:hidden}
 /* schermi poco alti (portatili, tablet): tutto entra senza scorrere */
 @media (max-height:820px){
   .gate-nonna{height:clamp(4.2rem,16vh,8.5rem)}
-  .gate-hello{font-size:clamp(1.3rem,3.2cqw,2rem)}
+  .gate-hello{font-size:clamp(1.8rem,6.5cqw,2.2rem)}
   .gate-pick{margin-top:1.3rem}
   .gate-opt{padding:.85rem .2rem}
   .gate-opt .ln{margin-top:.6rem}
@@ -645,7 +645,7 @@ html.gate-on,html.gate-on body{overflow:hidden}
 /* telefono ruotato: schermo basso, tutto piu' compatto */
 @media (orientation:landscape) and (max-height:620px){
   .gate-card{place-items:start center;padding-top:3.8rem}
-  .gate-hello{font-size:clamp(1.3rem,4.2cqw,2.1rem)}
+  .gate-hello{font-size:clamp(1.5rem,4.2cqw,2.1rem)}
   .gate-hello em{margin-top:.25em}
   .gate-nonna{height:clamp(3.4rem,16vh,5.5rem);margin-bottom:.5rem}
   .gate-pick{margin-top:1.4rem}
@@ -1477,7 +1477,7 @@ fetch("/api/content")
     document.querySelector(".hero").insertAdjacentHTML("beforeend", '<p class="state-msg">Contenuto non disponibile al momento. Riprova più tardi.</p>');
   });
 </script>
-<script src="/menu.js?v=111" defer></script>
+<script src="/menu.js?v=112" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09fb650318bc4744b3683de9bfae88e6"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/track.js?v=1" defer></script>
 </body>
