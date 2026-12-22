@@ -17,6 +17,8 @@
 <meta property="og:site_name" content="Mauro Esposito">
 <meta property="og:title" content="Ninna Regular — la calligrafia di nonna Ninna">
 <meta property="og:description" content="Un modulo compilato a mano, lettera per lettera, trasformato in un font.">
+<meta property="og:image" content="https://mauroesposito19.com/ninna/nonna-modulo.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff" href="/fonts/Ninna-Regular.woff" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,6 +89,24 @@ h2{font:800 clamp(1.5rem,3.6vw,2rem)/1.15 var(--font);letter-spacing:-.025em;col
 .fact b{display:block;font:400 2.4rem/1 var(--hand);color:var(--ink)}
 .fact span{font-size:.88rem;color:var(--muted)}
 
+/* foto e modulo */
+.photo{margin:2.6rem auto 0}
+.photo img{display:block;width:100%;height:auto;border-radius:1.1rem;box-shadow:0 14px 40px var(--shadow)}
+figcaption{margin:.7rem .2rem 0;font-size:.9rem;color:var(--muted)}
+.form{margin:3.5rem auto 0}
+.form-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.form-head h2{margin:0}
+.pdf{font:700 .8rem/1 var(--font);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--on-accent);
+  background:var(--accent);padding:.7rem 1rem;border-radius:999px;white-space:nowrap}
+.pages{display:grid;grid-auto-flow:column;grid-auto-columns:min(70%,15rem);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:1.2rem .2rem 1rem;margin:0;list-style:none;-webkit-overflow-scrolling:touch}
+.pages li{scroll-snap-align:start}
+.pages a{display:block;text-decoration:none;color:var(--muted);font-size:.85rem}
+.pages img{display:block;width:100%;height:auto;aspect-ratio:1157/1626;object-fit:cover;background:#fff;border:1.5px solid var(--rule);
+  border-radius:.6rem;box-shadow:0 8px 22px var(--shadow);transition:transform .2s}
+.pages a:hover img,.pages a:focus-visible img{transform:translateY(-3px)}
+.pages a>span{display:block;margin-top:.55rem}
+@media (min-width:900px){.pages{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible}}
 footer{margin:5rem 0 0;padding:2rem 0 3rem;border-top:1.5px solid var(--rule);font-size:.92rem;color:var(--muted)}
 footer .sign{font:400 1.9rem/1.2 var(--hand);color:var(--ink);margin:0 0 .6rem}
 @media (max-width:540px){.steps li{padding-left:3rem}}
@@ -114,6 +134,11 @@ footer .sign{font:400 1.9rem/1.2 var(--hand);color:var(--ink);margin:0 0 .6rem}
     </div>
   </header>
 
+  <figure class="wide photo">
+    <img src="/ninna/nonna-modulo.jpg" width="1800" height="1350" loading="lazy" alt="Le mani di nonna Ninna che compila a penna la pagina delle lettere maiuscole del modulo">
+    <figcaption><span lang="it">Nonna Ninna mentre compila la prima pagina del modulo, quella delle maiuscole.</span><span lang="en">Nonna Ninna filling in the first page of the form, the capitals.</span></figcaption>
+  </figure>
+
   <section class="wide specimen" aria-label="Campionario">
     <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
     <p>abcdefghijklmnopqrstuvwxyz</p>
@@ -126,13 +151,13 @@ footer .sign{font:400 1.9rem/1.2 var(--hand);color:var(--ink);margin:0 0 .6rem}
     <ol class="steps">
       <li>
         <h3><span lang="it">Il modulo</span><span lang="en">The form</span></h3>
-        <p lang="it">Ho preparato un modulo da stampare, con un riquadro per ogni carattere: maiuscole, minuscole, numeri, lettere accentate, punteggiatura e qualche frase da scrivere per intero.</p>
-        <p lang="en">I made a printable form with one box per character: capitals, lowercase, numbers, accented letters, punctuation and a few full sentences to write out.</p>
+        <p lang="it">Ho preparato un modulo da stampare di cinque pagine, con un riquadro per ogni carattere: maiuscole, minuscole, numeri e lettere accentate, punteggiatura e simboli, e in fondo qualche frase da scrivere per intero.</p>
+        <p lang="en">I made a five-page printable form with one box per character: capitals, lowercase, numbers and accented letters, punctuation and symbols, and a few full sentences to write out at the end.</p>
       </li>
       <li>
         <h3><span lang="it">A mano, lettera per lettera</span><span lang="en">By hand, letter by letter</span></h3>
-        <p lang="it">Nonna Ninna l'ha compilato a penna, un riquadro alla volta. È l'unico passaggio che nessun programma può fare al posto suo.</p>
-        <p lang="en">Nonna Ninna filled it in with a pen, one box at a time. It's the one step no software can do for her.</p>
+        <p lang="it">Nonna Ninna l'ha compilato a penna, un riquadro alla volta. È l'unico passaggio che nessun programma può fare al posto suo. Nella riga per una frase a scelta ha scritto: <span class="hand">Mauro Esposito, cultura e musica</span>.</p>
+        <p lang="en">Nonna Ninna filled it in with a pen, one box at a time. It's the one step no software can do for her. On the line for a sentence of her choice she wrote: <span class="hand">Mauro Esposito, cultura e musica</span>.</p>
       </li>
       <li>
         <h3><span lang="it">Dalla carta al vettore</span><span lang="en">From paper to vector</span></h3>
@@ -151,17 +176,34 @@ footer .sign{font:400 1.9rem/1.2 var(--hand);color:var(--ink);margin:0 0 .6rem}
       </li>
     </ol>
 
+  </section>
+
+  <section class="wide form">
+    <div class="form-head">
+      <h2><span lang="it">Il modulo compilato</span><span lang="en">The filled-in form</span></h2>
+      <a class="pdf" href="/ninna/modulo/Regular_Ninna.pdf" target="_blank" rel="noopener" data-track="action:ninna-pdf"><span lang="it">Apri il PDF</span><span lang="en">Open the PDF</span></a>
+    </div>
+    <ol class="pages">
+      <li><a href="/ninna/modulo/pagina-1.jpg" target="_blank" rel="noopener"><img src="/ninna/modulo/pagina-1.jpg" width="1157" height="1626" loading="lazy" alt="Pagina 1 del modulo compilato: lettere maiuscole"><span>1/5 · <span lang="it">Lettere maiuscole</span><span lang="en">Capitals</span></span></a></li>
+      <li><a href="/ninna/modulo/pagina-2.jpg" target="_blank" rel="noopener"><img src="/ninna/modulo/pagina-2.jpg" width="1157" height="1626" loading="lazy" alt="Pagina 2 del modulo compilato: lettere minuscole"><span>2/5 · <span lang="it">Lettere minuscole</span><span lang="en">Lowercase</span></span></a></li>
+      <li><a href="/ninna/modulo/pagina-3.jpg" target="_blank" rel="noopener"><img src="/ninna/modulo/pagina-3.jpg" width="1157" height="1626" loading="lazy" alt="Pagina 3 del modulo compilato: numeri e lettere accentate"><span>3/5 · <span lang="it">Numeri e lettere accentate</span><span lang="en">Numbers and accents</span></span></a></li>
+      <li><a href="/ninna/modulo/pagina-4.jpg" target="_blank" rel="noopener"><img src="/ninna/modulo/pagina-4.jpg" width="1157" height="1626" loading="lazy" alt="Pagina 4 del modulo compilato: punteggiatura e simboli"><span>4/5 · <span lang="it">Punteggiatura e simboli</span><span lang="en">Punctuation and symbols</span></span></a></li>
+      <li><a href="/ninna/modulo/pagina-5.jpg" target="_blank" rel="noopener"><img src="/ninna/modulo/pagina-5.jpg" width="1157" height="1626" loading="lazy" alt="Pagina 5 del modulo compilato: la tua scrittura naturale"><span>5/5 · <span lang="it">La tua scrittura naturale</span><span lang="en">Her natural handwriting</span></span></a></li>
+    </ol>
+  </section>
+
+  <section class="wrap">
     <div class="facts">
       <div class="fact"><b>99</b><span lang="it">caratteri disegnati da lei</span><span lang="en">characters she drew</span></div>
-      <div class="fact"><b>1</b><span lang="it">modulo compilato a penna</span><span lang="en">form filled in by pen</span></div>
+      <div class="fact"><b>5</b><span lang="it">pagine compilate a penna</span><span lang="en">pages filled in by pen</span></div>
       <div class="fact"><b>&amp;</b><span lang="it">manca ancora: il suo riquadro era rimasto vuoto</span><span lang="en">still missing: its box was left empty</span></div>
     </div>
   </section>
 
   <footer class="wrap">
     <p class="sign">Ti mando un grande abbraccio!</p>
-    <p lang="it">Una delle frasi del modulo, scritta con il suo font. ← <a href="/">Torna al sito</a></p>
-    <p lang="en">One of the sentences from the form ("Sending you a big hug!"), set in her font. ← <a href="/">Back to the site</a></p>
+    <p lang="it">Una delle frasi che ha scritto sul modulo, qui nel suo font. ← <a href="/">Torna al sito</a></p>
+    <p lang="en">One of the sentences she wrote on the form ("Sending you a big hug!"), here in her font. ← <a href="/">Back to the site</a></p>
   </footer>
 </main>
 
