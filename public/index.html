@@ -584,9 +584,19 @@ html.gate-on,html.gate-on body{overflow:hidden}
 .gate-hello>span,.gate-hello>em{font-family:"Ninna",var(--display);font-weight:400;font-style:normal;letter-spacing:0}
 .gate-hello{font-size:clamp(1.35rem,3.8cqw,2.5rem);line-height:1.05}
 .gate-hello em{margin-top:.3em}
-.gate-font{display:inline-block;margin-top:1.1rem;font-size:.8rem;font-weight:500;line-height:1.3;font-family:Figtree,system-ui,sans-serif;
-  color:var(--gate-faint);text-decoration:none;border-bottom:1px solid currentColor;letter-spacing:.01em}
-.gate-font:hover,.gate-font:focus-visible{color:var(--gate-accent)}
+/* nota a piè di pagina sul "Mauro": porta alla storia del font */
+.gate-note{position:relative;display:inline-block;margin-left:.08em;vertical-align:super;text-decoration:none;color:var(--gate-accent);
+  font:700 .38em/1 Figtree,system-ui,sans-serif;letter-spacing:0;padding:.1em .15em;border-radius:.3em}
+.gate-note::after{content:"";position:absolute;inset:-.7em -.6em}
+.gate-note sup{font-size:1em;vertical-align:baseline;line-height:1}
+.gate-note:hover sup,.gate-note:focus-visible sup{text-decoration:underline;text-underline-offset:.15em}
+.gate-note:focus-visible{outline:2px solid var(--gate-accent);outline-offset:2px}
+.gate-tip{position:absolute;left:calc(100% + .5rem);top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;
+  font-size:.8rem;font-weight:500;font-family:Figtree,system-ui,sans-serif;line-height:1.3;color:var(--gate-ink);
+  background:var(--gate-bg,#fff);border:1px solid var(--gate-line,rgba(0,0,0,.12));border-radius:.5rem;padding:.4rem .6rem;
+  box-shadow:0 6px 20px rgba(0,0,0,.12);opacity:0;visibility:hidden;transition:opacity .15s}
+.gate-note:hover .gate-tip,.gate-note:focus-visible .gate-tip{opacity:1;visibility:visible}
+@media (hover:none){.gate-tip{display:none}}
 .gate-pick{margin:clamp(1.8rem,4.5cqw,2.8rem) 0 0;
   display:flex;flex-direction:column;text-align:left}
 .gate-lab{margin:0 0 1rem;font-weight:800;letter-spacing:-.02em;color:var(--gate-accent);
@@ -674,7 +684,7 @@ html.gate-on,html.gate-on body{overflow:hidden}
   </div>
   <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateHi" tabindex="-1">
     <div class="gate-inner">
-      <h2 class="gate-hello" id="gateHi"><span data-gate="hi"></span><em data-gate="iam"></em><a class="gate-font" href="/ninna/" data-track="link:ninna"><span aria-hidden="true">✎ </span><span data-gate="font"></span> →</a></h2>
+      <h2 class="gate-hello" id="gateHi"><span data-gate="hi"></span><em><span data-gate="iam"></span><a class="gate-note" href="/ninna/" data-track="link:ninna"><sup aria-hidden="true">1</sup><span class="gate-tip" data-gate="font"></span></a></em></h2>
       <div class="gate-nonna" role="img" aria-label="Ritratto di Mauro disegnato da sua nonna"></div>
       <div class="gate-pick">
         <p class="gate-lab" data-gate="lab"></p>
@@ -1467,7 +1477,7 @@ fetch("/api/content")
     document.querySelector(".hero").insertAdjacentHTML("beforeend", '<p class="state-msg">Contenuto non disponibile al momento. Riprova più tardi.</p>');
   });
 </script>
-<script src="/menu.js?v=110" defer></script>
+<script src="/menu.js?v=111" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "09fb650318bc4744b3683de9bfae88e6"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/track.js?v=1" defer></script>
 </body>
