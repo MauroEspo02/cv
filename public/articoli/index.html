@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Schermo attivo</title>
+<style>
+/* Tutti gli stili del componente sono isolati tramite .screen-keeper. */
+.screen-keeper {
+  --sk-text: #e9eee9; --sk-muted: #a4b0ab; --sk-surface: #182121;
+  --sk-edge: #344542; --sk-accent: #d7f68b; --sk-ink: #16220a;
+  box-sizing: border-box; width: min(100%, 440px); margin: 0 auto;
+  padding: clamp(22px, 5vw, 36px); border: 1px solid var(--sk-edge);
+  border-radius: 24px; background: var(--sk-surface); color: var(--sk-text);
+  font-family: system-ui, sans-serif; text-align: center;
+}
+.screen-keeper *, .screen-keeper *::before, .screen-keeper *::after { box-sizing: border-box; }
+.screen-keeper h1 { margin: 0; font-size: 1.65rem; letter-spacing: -.04em; font-weight: 650; }
+.screen-keeper .sk-desc { margin: 8px 0 25px; color: var(--sk-muted); font-size: .94rem; line-height: 1.5; }
+.screen-keeper .sk-indicator { display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--sk-muted); font-size: .88rem; }
+.screen-keeper .sk-dot { width: 9px; height: 9px; border-radius: 50%; background: #89918f; }
+.screen-keeper[data-state="active"] .sk-dot { background: var(--sk-accent); box-shadow: 0 0 14px #d7f68770; }
+.screen-keeper[data-state="waiting"] .sk-dot { background: #f0c775; }
+.screen-keeper .sk-time { font-size: clamp(35px, 11vw, 60px); font-weight: 300; letter-spacing: -.06em; font-variant-numeric: tabular-nums; margin: 13px 0 25px; }
+.screen-keeper .sk-button { width: 100%; padding: 16px 20px; border-radius: 12px; border: 1px solid transparent; background: var(--sk-accent); color: var(--sk-ink); cursor: pointer; font: inherit; font-weight: 650; transition: background .15s, transform .15s; }
+.screen-keeper .sk-button:hover { filter: brightness(1.05); }
+.screen-keeper .sk-button:active { transform: scale(.99); }
+.screen-keeper .sk-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.screen-keeper .sk-button:disabled { opacity: .5; cursor: not-allowed; }
+.screen-keeper[data-state="active"] .sk-button, .screen-keeper[data-state="waiting"] .sk-button { color: var(--sk-text); background: transparent; border-color: var(--sk-edge); }
+.screen-keeper .sk-note { min-height: 2.8em; margin: 18px 0 0; color: var(--sk-muted); font-size: .82rem; line-height: 1.4; }
+</style>
+<!--
+INTEGRAZIONE:
+- Inserire il blocco <section class="screen-keeper"> nel sito.
+- Copiare lo stile precedente nel CSS del progetto e il JS in un modulo o script.
+- Lo script espone window.mountScreenKeeper(element), che restituisce una
+  funzione di cleanup da chiamare quando il componente viene rimosso.
+- Per un'app React/Vue/Svelte, montare nel lifecycle e richiamare cleanup
+  allo smontaggio. Non avviare automaticamente il Wake Lock.
+- Servire tramite HTTPS (localhost e altri secure contexts possono funzionare).
+- Se in un iframe cross-origin, configurare allow="screen-wake-lock"
+  e una Permissions-Policy compatibile sulla pagina ospitante.
+- Non sono richiesti server, librerie, account o API keys.
+-->
+</head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#101717;">
+<section class="screen-keeper" data-state="idle" aria-label="Controllo schermo attivo">
+  <h1>Schermo attivo</h1>
+  <p class="sk-desc">Impedisci allo schermo di spegnersi mentre questa pagina è visibile.</p>
+  <div class="sk-indicator" role="status" aria-live="polite">
+    <span class="sk-dot" aria-hidden="true"></span>
+    <span data-sk-status>Non attivo</span>
+  </div>
+  <div class="sk-time" data-sk-time aria-label="Tempo di mantenimento attivo">00:00:00</div>
+  <button type="button" class="sk-button" data-sk-toggle>Attiva</button>
+  <p class="sk-note" data-sk-note aria-live="polite">Mantieni questa scheda visibile. Puoi interrompere quando vuoi.</p>
+</section>
+<script>
+(() => {
+  'use strict';
+  function mountScreenKeeper(root) {
+    const button = root.querySelector('[data-sk-toggle]');
+    const status = root.querySelector('[data-sk-status]');
+    const note = root.querySelector('[data-sk-note]');
+    const clock = root.querySelector('[data-sk-time]');
+    let requested = false, disposed = false, pending = false;
+    let lock = null, activeSince = null, elapsed = 0, generation = 0;
+    const supported = window.isSecureContext && 'wakeLock' in navigator;
+
+    function updateClock() {
+      const ms = elapsed + (activeSince === null ? 0 : performance.now() - activeSince);
+      const seconds = Math.floor(ms / 1000);
+      clock.textContent = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+        .map(n => String(n).padStart(2, '0')).join(':');
+    }
+
+    function pauseClock() {
+      if (activeSince !== null) {
+        elapsed += performance.now() - activeSince;
+        activeSince = null;
+      }
+      updateClock();
+    }
+
+    function render(state, message = '') {
+      if (disposed) return;
+      root.dataset.state = state;
+      status.textContent = {
+        idle: 'Non attivo', active: 'Schermo protetto',
+        waiting: 'In pausa', error: 'Non disponibile'
+      }[state];
+      button.textContent = requested ? 'Disattiva' : 'Attiva';
+      button.disabled = !supported || pending;
+      note.textContent = message;
+    }
+
+    async function acquire() {
+      if (disposed || !requested || pending || lock || document.visibilityState !== 'visible') return;
+      const attempt = generation;
+      pending = true;
+      render('waiting', 'Richiesta di attivazione...');
+      try {
+        const sentinel = await navigator.wakeLock.request('screen');
+        if (disposed || !requested || attempt !== generation || document.visibilityState !== 'visible') {
+          await sentinel.release().catch(() => {});
+          if (requested && !disposed) render('waiting', 'Scheda nascosta. Riprenderà al ritorno.');
+          return;
+        }
+        lock = sentinel;
+        const onRelease = () => {
+          if (lock !== sentinel) return;
+          lock = null;
+          pauseClock();
+          if (requested && document.visibilityState === 'visible') {
+            requested = false;
+            render('error', 'Il dispositivo ha interrotto la protezione. Premi Attiva per riprovare.');
+          } else if (requested) {
+            render('waiting', 'Scheda nascosta. Riprenderà al ritorno.');
+          }
+        };
+        sentinel.addEventListener('release', onRelease, { once: true });
+        if (sentinel.released) {
+          onRelease();
+          return;
+        }
+        activeSince = performance.now();
+        render('active', 'La protezione è attiva finché questa scheda rimane visibile.');
+      } catch (error) {
+        if (disposed || attempt !== generation) return;
+        if (document.visibilityState !== 'visible' && requested) {
+          render('waiting', 'Scheda nascosta. Riprenderà al ritorno.');
+        } else {
+          requested = false;
+          render('error', 'Il browser o il dispositivo ha negato la richiesta. Puoi riprovare.');
+        }
+      } finally {
+        pending = false;
+        if (!disposed) {
+          button.disabled = !supported;
+          if (requested && !lock && document.visibilityState === 'visible' && attempt !== generation) acquire();
+        }
+      }
+    }
+
+    function releaseLock() {
+      const old = lock;
+      lock = null;
+      pauseClock();
+      if (old) old.release().catch(() => {});
+    }
+
+    function toggle() {
+      if (!supported || pending || disposed) return;
+      generation++;
+      if (requested) {
+        requested = false;
+        releaseLock();
+        render('idle', 'Protezione disattivata.');
+      } else {
+        requested = true;
+        elapsed = 0;
+        updateClock();
+        acquire();
+      }
+    }
+
+    function onVisibilityChange() {
+      if (!requested || disposed) return;
+      if (document.visibilityState !== 'visible') {
+        generation++;
+        releaseLock();
+        render('waiting', 'Scheda nascosta. Riprenderà al ritorno.');
+      } else {
+        acquire();
+      }
+    }
+
+    button.addEventListener('click', toggle);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    const interval = setInterval(updateClock, 250);
+    render(supported ? 'idle' : 'error', supported
+      ? 'Mantieni questa scheda visibile. Puoi interrompere quando vuoi.'
+      : 'Screen Wake Lock non supportato oppure pagina non in HTTPS.');
+
+    return () => {
+      disposed = true;
+      requested = false;
+      generation++;
+      releaseLock();
+      clearInterval(interval);
+      button.removeEventListener('click', toggle);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }
+
+  window.mountScreenKeeper = mountScreenKeeper;
+  document.querySelectorAll('.screen-keeper').forEach(mountScreenKeeper);
+})();
+</script>
+</body>
+</html>
