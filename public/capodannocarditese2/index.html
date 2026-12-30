@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
+<link rel="preload" as="font" type="font/woff" href="/fonts/Ninna-Regular.woff" crossorigin>
+<link rel="stylesheet" href="/capodannocarditese/spesa.css?v=3">
+<link rel="stylesheet" href="/capodannocarditese2/soldi.css?v=2">
+<title>Soldi · Capodanno Carditese</title>
+</head>
+<body>
+<main>
+  <h1>Capodanno Carditese</h1>
+  <p class="lead">Chi ha dato i soldi</p>
+
+  <section class="sum" aria-live="polite">
+    <div><span>Incassato</span><b id="tIn">–</b></div>
+    <div><span>Mancano</span><b id="tLeft">–</b></div>
+    <div><span>Hanno pagato</span><b id="tPaid">–</b></div>
+    <div><span>Spesa</span><b id="tSpesa">–</b></div>
+  </section>
+  <p class="people"><label for="quota">Quota a testa €</label>
+    <input id="quota" type="text" inputmode="decimal" value="6"></p>
+  <p class="hint" id="hint"></p>
+  <p class="hint"><button type="button" class="link" id="useSpesa" hidden>Usa la quota della lista spesa</button></p>
+
+  <div class="filter" role="group" aria-label="Mostra">
+    <button type="button" data-f="all" aria-pressed="true">Tutti</button>
+    <button type="button" data-f="no" aria-pressed="false">Da pagare</button>
+    <button type="button" data-f="yes" aria-pressed="false">Pagato</button>
+  </div>
+  <p class="hint" id="empty" hidden>La lista è vuota: incolla qui sotto i nomi, uno per riga, e premi Aggiungi.</p>
+  <ul class="pay" id="list"></ul>
+
+  <form class="add" id="add">
+    <textarea id="newName" rows="2" placeholder="Aggiungi persone, una per riga" aria-label="Nuove persone"></textarea>
+    <button type="submit">Aggiungi</button>
+  </form>
+  <button type="button" class="print" id="copy">Copia chi deve ancora pagare</button>
+
+  <p class="status" id="status" role="status"></p>
+  <form class="login" id="login" hidden>
+    <p class="hint">Per salvare accedi con la password del pannello. Senza accesso le modifiche restano solo su questo telefono.</p>
+    <div class="row"><input type="password" id="pw" autocomplete="current-password" aria-label="Password"><button type="submit">Accedi</button></div>
+  </form>
+  <p class="hint small">Tocca il nome per segnare che ha pagato la quota. Se ha dato un'altra cifra, scrivila nel campo accanto.</p>
+</main>
+<script src="/capodannocarditese2/soldi.js?v=2"></script>
+</body>
+</html>
