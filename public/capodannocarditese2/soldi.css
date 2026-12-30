@@ -1,0 +1,14 @@
+.filter{display:flex;justify-content:center;gap:.4rem;margin:1.2rem 0 0}
+.filter button{font-family:"Ninna",Figtree,sans-serif;font-size:1.1rem}
+.filter button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pay{list-style:none;margin:1rem 0 0;padding:0}
+.pay li{display:flex;align-items:center;gap:.6rem;border-top:1px solid var(--line);padding:.45rem 0}
+.pay li:last-child{border-bottom:1px solid var(--line)}
+.who{flex:1;min-width:0;display:flex;align-items:center;gap:.7rem;border:0;background:none;padding:.25rem 0;text-align:left;font-family:"Ninna",Figtree,sans-serif;font-size:1.35rem;line-height:1.1;min-height:2.75rem}
+.who .tick{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid #8b919b;display:grid;place-items:center;font-family:Figtree,sans-serif;font-size:1rem;color:#fff}
+.pay li.ok .tick{background:var(--pick);border-color:var(--pick)}
+.pay li.ok .who span:last-child{color:var(--soft)}
+.pay input{width:5.2rem;text-align:right}
+.pay .x{border:0;padding:.2rem;min-height:2.6rem;width:2.2rem;color:var(--soft);font-size:1.2rem}
+button.link{border:0;padding:0;min-height:auto;text-decoration:underline;text-underline-offset:3px;background:none;font-family:"Ninna",Figtree,sans-serif;font-size:1.1rem}
+.add textarea{flex:1;min-width:0;font:inherit;border:1px solid #8b919b;border-radius:8px;padding:.5rem .55rem;resize:vertical}
