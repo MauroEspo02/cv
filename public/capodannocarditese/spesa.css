@@ -50,3 +50,28 @@ h1{font-weight:400;font-size:clamp(2.4rem,10vw,3.3rem);letter-spacing:0}
 .del{font-size:1.05rem}
 button{font-weight:400;font-size:1.15rem}
 .meta{font-family:Figtree,system-ui,sans-serif}
+/* scontrino */
+button.print{display:block;width:100%;margin-top:1.6rem;padding:.9rem;background:var(--ink);color:#fff;font-size:1.35rem}
+.receipt-wrap{position:fixed;inset:0;z-index:20;background:rgba(20,20,25,.72);overflow:auto;padding:1.5rem 1rem 6rem;display:flex;flex-direction:column;align-items:center}
+.receipt-wrap[hidden]{display:none}
+.receipt{width:min(19rem,100%);background:#fbfaf6;color:#222;font:400 .82rem/1.35 "Courier New",ui-monospace,monospace;padding:1.4rem 1rem 1.6rem;box-shadow:0 10px 30px rgba(0,0,0,.35);position:relative;margin:10px 0}
+.receipt hr{border:0;border-top:1px dashed #777;margin:.55rem 0}
+.rh{text-align:center;margin-bottom:.4rem}.rh b{font-size:1.05rem;letter-spacing:.06em}
+.rc{text-align:center;margin:.35rem 0}.rc.small{font-size:.72rem}
+.rl,.rt{display:flex;justify-content:space-between;gap:.6rem}
+.rl span:first-child{overflow-wrap:anywhere}
+.ri{margin:.2rem 0}.rq{color:#555;white-space:pre-wrap}
+.rt{font-weight:700;font-size:1.05rem;margin:.3rem 0}
+.bars{display:flex;justify-content:center;height:2.6rem;margin:.8rem 0 .2rem}.bars i{display:block;background:#222}
+.receipt-tools{display:flex;gap:.6rem;margin-top:1rem}
+.receipt-tools button{background:#fff;min-width:7rem}
+@media print{
+  body.show-receipt main{display:none}
+  body.show-receipt .receipt-wrap{position:static;background:none;padding:0}
+  body.show-receipt .receipt-tools{display:none}
+  body.show-receipt .receipt{box-shadow:none;width:72mm}
+}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:10px;background:linear-gradient(135deg,#fbfaf6 50%,transparent 50%) 0 0/12px 10px repeat-x,linear-gradient(225deg,#fbfaf6 50%,transparent 50%) 0 0/12px 10px repeat-x}
+.receipt::before{top:-10px;transform:scaleY(-1)}
+.receipt::after{bottom:-10px}
+@media print{.receipt::before,.receipt::after{display:none}}

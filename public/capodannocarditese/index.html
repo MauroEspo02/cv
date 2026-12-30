@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
 <link rel="preload" as="font" type="font/woff" href="/fonts/Ninna-Regular.woff" crossorigin>
-<link rel="stylesheet" href="/capodannocarditese/spesa.css?v=2">
+<link rel="stylesheet" href="/capodannocarditese/spesa.css?v=3">
 <title>Spesa · Capodanno Carditese</title>
 </head>
 <body>
@@ -37,6 +37,8 @@
     <button type="submit">Aggiungi</button>
   </form>
 
+  <button type="button" class="print" id="printBtn">🧾 Stampa scontrino</button>
+
   <p class="status" id="status" role="status"></p>
   <form class="login" id="login" hidden>
     <p class="hint">Per salvare le modifiche accedi con la password del pannello. Senza accesso le modifiche restano solo su questo telefono.</p>
@@ -44,6 +46,10 @@
   </form>
   <p class="hint small">"Stima" = quantità × prezzo stimato. "Speso" = quello che hai pagato davvero: dove non lo scrivi, conta la stima. Prezzi indicativi da supermercato.</p>
 </main>
-<script src="/capodannocarditese/spesa.js?v=2"></script>
+<div class="receipt-wrap" id="receiptWrap" hidden>
+  <div class="receipt" id="receipt" role="document" aria-label="Scontrino della spesa"></div>
+  <div class="receipt-tools"><button type="button" id="doPrint">Stampa</button><button type="button" id="closeR">Chiudi</button></div>
+</div>
+<script src="/capodannocarditese/spesa.js?v=3"></script>
 </body>
 </html>

@@ -99,6 +99,54 @@ async function save() {
   } catch (e) { say("Non salvato: controlla la connessione.", true); }
 }
 
+/* lo scontrino: per ogni riga conta il pagato se c'è, altrimenti la stima */
+function receipt() {
+  const now = new Date();
+  const pad = (s, n) => String(s).padEnd(n).slice(0, n);
+  const money = (n) => n.toFixed(2).replace(".", ",");
+  const line = (l, r) => el("div", { className: "rl" }, el("span", { textContent: l }), el("span", { textContent: r }));
+  let tot = 0, est = 0, drinks = 0, pieces = 0;
+  const rows = D.items.filter((i) => i.qty > 0).map((i) => {
+    const e = i.qty * i.price, v = i.real == null ? e : i.real;
+    tot += v; est += e; drinks += i.qty * i.drinks; pieces += i.qty;
+    return el("div", { className: "ri" },
+      line(i.name.toUpperCase(), money(v)),
+      el("div", { className: "rq", textContent: `  ${String(i.qty).replace(".", ",")} ${i.unit} x ${money(i.qty ? v / i.qty : 0)}${i.real == null ? "  (stima)" : ""}` }));
+  });
+  const code = Array.from({ length: 13 }, () => Math.floor(Math.random() * 10)).join("");
+  const bars = el("div", { className: "bars", ariaHidden: "true" }, ...code.repeat(3).split("").map((d) => el("i", { style: `width:${1 + (d % 3)}px;margin-right:${1 + ((d * 7) % 3)}px` })));
+  $("#receipt").replaceChildren(
+    el("div", { className: "rh" }, el("b", { textContent: "CAPODANNO CARDITESE" }), el("div", { textContent: "Via Pio La Torre 12 - Cardito (NA)" }), el("div", { textContent: "Festa del 31,5 dicembre 2026" })),
+    el("div", { className: "rc", textContent: "DOCUMENTO NON FISCALE" }),
+    el("hr"),
+    line("DESCRIZIONE", "EURO"),
+    ...rows,
+    el("hr"),
+    line(`ARTICOLI ${String(Math.round(pieces))}`, ""),
+    el("div", { className: "rt" }, el("span", { textContent: "TOTALE EURO" }), el("span", { textContent: money(tot) })),
+    line("di cui stimati", money(D.items.filter((i) => i.qty > 0 && i.real == null).reduce((s, i) => s + i.qty * i.price, 0))),
+    line("stima iniziale", money(est)),
+    line(tot > est ? "sforamento" : "risparmio", money(Math.abs(tot - est))),
+    el("hr"),
+    line(`PERSONE ${D.people}`, ""),
+    line("QUOTA A TESTA", money(tot / Math.max(1, D.people))),
+    line("DRINK ALCOLICI", String(Math.round(drinks))),
+    line("DRINK A TESTA", (drinks / Math.max(1, D.people)).toFixed(1).replace(".", ",")),
+    el("hr"),
+    line(now.toLocaleDateString("it-IT"), now.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })),
+    line("CASSA 1  OPERATORE MAURO", ""),
+    bars,
+    el("div", { className: "rc small", textContent: code }),
+    el("div", { className: "rc", textContent: "GRAZIE E BUON ANNO!" }),
+    el("div", { className: "rc small", textContent: "Conservare fino al 1° gennaio" }));
+  $("#receiptWrap").hidden = false;
+  document.body.classList.add("show-receipt");
+}
+$("#printBtn").onclick = receipt;
+$("#doPrint").onclick = () => print();
+$("#closeR").onclick = () => { $("#receiptWrap").hidden = true; document.body.classList.remove("show-receipt"); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#receiptWrap").hidden) $("#closeR").click(); });
+
 $("#people").oninput = () => { D.people = Math.max(1, parseInt($("#people").value, 10) || 1); changed(); };
 document.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { D.people = Math.max(1, D.people + +b.dataset.p); $("#people").value = D.people; changed(); }));
 $("#add").onsubmit = (e) => {
