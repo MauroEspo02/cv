@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
+<link rel="preload" as="font" type="font/woff" href="/fonts/Ninna-Regular.woff" crossorigin>
+<link rel="stylesheet" href="/fotocup/fotocup.css?v=1">
+<title>Foto Cup · Giuria</title>
+</head>
+<body>
+<main>
+  <h1>Foto Cup</h1>
+  <p class="lead" id="lead">La giuria</p>
+  <p class="msg" id="msg" role="status">Apro le foto…</p>
+  <div id="judge" hidden>
+    <p class="count"><b id="count">0</b>/12 foto scelte</p>
+    <p class="hint">Tocca una foto per guardarla in grande e scegliere con la stella. Le altre giurie non vedono le tue scelte.</p>
+    <ul class="grid" id="grid"></ul>
+  </div>
+  <div id="admin" hidden>
+    <p class="hint" id="adminHint"></p>
+    <ol class="rank" id="rank"></ol>
+    <div class="tools"><button type="button" id="dlTop">Scarica le 12 più votate</button><button type="button" id="dlAll">Scarica tutte</button></div>
+  </div>
+</main>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Foto a schermo intero">
+  <img id="big" alt="">
+  <div class="vbar">
+    <button type="button" id="prev" aria-label="Foto precedente">‹</button>
+    <span id="pos"></span>
+    <button type="button" class="star" id="star" aria-pressed="false">☆ Scegli</button>
+    <button type="button" id="next" aria-label="Foto successiva">›</button>
+  </div>
+  <button type="button" class="close" id="close" aria-label="Chiudi">×</button>
+</div>
+<script src="/fotocup/fotocup.js?v=1"></script>
+</body>
+</html>

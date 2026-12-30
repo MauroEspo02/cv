@@ -6,3 +6,4 @@ Disallow: /capodannocarditese/
 Disallow: /capodannocarditese2/
 
 Sitemap: https://mauroesposito19.com/sitemap.xml
+Disallow: /fotocup/
