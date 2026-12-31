@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" as="font" type="font/woff" href="/fonts/Ninna-Regular.woff" crossorigin>
+<title>La mostra · Foto Cup</title>
+<style>
+@font-face{font-family:"Ninna";src:url(/fonts/Ninna-Regular.woff) format("woff");font-display:swap}
+html,body{margin:0;height:100%;background:#fff;color:#1d1d1f;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+canvas{display:block;width:100vw;height:100dvh}
+h1{position:fixed;top:max(14px,env(safe-area-inset-top));left:0;right:0;margin:0;text-align:center;font:400 2rem "Ninna",system-ui,sans-serif;pointer-events:none}
+.hint{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:400 1.15rem "Ninna",system-ui,sans-serif;color:#8a8a8e;pointer-events:none;transition:opacity .6s}
+.msg{position:fixed;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;font:400 1.4rem "Ninna",system-ui,sans-serif;color:#6b6b70}
+.big{position:fixed;inset:0;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:20px;touch-action:auto}
+.big img{max-width:100%;max-height:calc(100dvh - 40px);box-shadow:0 0 0 10px #fff,0 0 0 11px #ddd}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>La mostra</h1>
+<canvas id="c" aria-label="Una galleria in pixel: cammina a destra e a sinistra per vedere le foto"></canvas>
+<p class="hint" id="hint">Tieni premuto a destra o a sinistra per camminare · tocca una foto</p>
+<p class="msg" id="msg" hidden></p>
+<div class="big" id="big" hidden><img id="bigImg" alt=""></div>
+<script src="/mostra/mostra.js?v=1"></script>
+</body>
+</html>
