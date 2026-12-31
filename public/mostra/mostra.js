@@ -1,4 +1,4 @@
-/* La mostra: una galleria in pixel dove si cammina tra le foto della Foto Cup che non sono state stampate.
+/* La mostra: una galleria in pixel dove si cammina tra tutte le foto della Foto Cup.
    Le foto sono cifrate; la chiave arriva solo dal QR (dopo il #). Più ti avvicini, meno la foto è pixelata. */
 const $ = (s) => document.querySelector(s);
 const KEY = "mostra-code";
