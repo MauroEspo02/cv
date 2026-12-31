@@ -5,13 +5,13 @@ const KEY = "mostra-code";
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const cv = $("#c"), g = cv.getContext("2d");
 
-/* l'omino del sito (omino.js), con due passi per camminare */
+/* Giuleppe: la faccia è la sua foto (cifrata in g.bin), il corpo è in pixel, con due passi per camminare */
 const BODY = [
-  "....hhhhhh....", "..hhhhhhhhhh..", ".hhhhhhhhhhhh.", ".hhhhhhhhhhhh.", ".hhffffffffhh.", ".hhfeffffefhh.",
-  ".hhffffffffhh.", ".hhffmmmmffhh.", "..hffffffffh..", "...ffffffff...", "....ssssss....", "..ssssssssss..",
-  ".assssssssssa.", ".assssssssssa.", ".assssssssssa.", "..ssssssssss.."];
+  "...gggggggg...", "..kkggggggkk..", ".kkkkkggkkkkk.", ".kkkkkkkkkkkk.",
+  ".akkkkkkkkkka.", ".akkkkkkkkkka.", ".akkkkkkkkkka.", "..kkkkkkkkkk.."];
 const LEGS = [["...pppppppp...", "...pppppppp..."], ["...ppp..ppp...", "..ppp....ppp.."], ["....pppppp....", "....pp..pp...."]];
-const COL = { h: "#E3A93C", f: "#F0C49A", e: "#2B2118", m: "#C9775F", s: "#F2F3F7", a: "#F0C49A", p: "#1B2A4A" };
+const COL = { k: "#202024", g: "#8d8d93", a: "#EBC3A6", p: "#3a3a40" };
+let FACE = null;
 const FINE = ["Se sei arrivato fino alla fine e non hai mandato foto.", "Mettiti scuorno.", "LOTA."];
 const LEVELS = [10, 14, 20, 28, 40, 56, 80, 120, 180, 0]; /* larghezza in pixel della foto; 0 = nitida */
 
@@ -56,7 +56,7 @@ function level(p, lw) {
 
 function draw(t) {
   const dt = Math.min(50, t - last || 16); last = t;
-  const unit = Math.max(3, Math.round(H * 0.0085));
+  const unit = Math.max(3, Math.round(H * 0.0072));
   const speed = W * 0.00042 + 0.18;
   if (dir) { px = Math.min(END, Math.max(start, px + dir * speed * dt)); face = dir; step += dt; idle = 0; } else { step = 0; idle += dt; }
 
@@ -115,6 +115,12 @@ function draw(t) {
       if (c) { g.fillStyle = c; g.fillRect(ox + x * unit, oy + y * unit, unit, unit); }
     }
   });
+  if (FACE) {
+    const hw = 12 * unit, hh = hw * FACE.height / FACE.width;
+    g.imageSmoothingEnabled = true;
+    g.drawImage(FACE, Math.round(px - camX - hw / 2), Math.round(oy - hh + 1.5 * unit), hw, hh);
+    g.imageSmoothingEnabled = false;
+  }
   if (moved) $("#hint").style.opacity = idle > 6000 ? 1 : 0;
   requestAnimationFrame(draw);
 }
@@ -175,6 +181,7 @@ const say = (t) => { $("#msg").hidden = false; $("#msg").textContent = t; };
       p.img = await createImageBitmap(blob);
     }));
     photos = photos.filter((p) => p.img);
+    try { FACE = await createImageBitmap(new Blob([await dec(await (await fetch("/mostra/g.bin?v=1", { cache: "no-store" })).arrayBuffer())], { type: "image/png" })); } catch (e) {}
     layout();
     try { await document.fonts.load("30px Ninna"); } catch (e) {}
     requestAnimationFrame(draw);
