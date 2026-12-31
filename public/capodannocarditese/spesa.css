@@ -8,7 +8,7 @@ h1{font-size:clamp(1.9rem,8vw,2.6rem);letter-spacing:-.03em;line-height:1.05;mar
 .sum div{border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem}
 .sum span{display:block;color:var(--soft);font-size:.85rem}
 .sum b{font-size:1.45rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-@media(min-width:620px){.sum{grid-template-columns:repeat(4,1fr)}}
+
 .people{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:1rem 0 .3rem;font-weight:600}
 .people input{width:4.5rem;text-align:center}
 .hint{color:var(--soft);font-size:.92rem;text-align:center;margin:.2rem 0}
@@ -28,7 +28,7 @@ button.step{width:2.6rem;padding:0;font-size:1.2rem}
 .name{font-weight:700;overflow-wrap:anywhere}
 .meta{color:var(--soft);font-size:.85rem;font-weight:400;display:block}
 .est{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
-.fields{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr 1fr;gap:.5rem;align-items:end}
+.fields{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:.5rem;align-items:end}
 .fields label{font-size:.78rem;color:var(--soft);display:block;margin-bottom:.15rem}
 .qty{display:flex;gap:.3rem}
 .qty input{width:4.2rem;text-align:center}

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
 <link rel="preload" as="font" type="font/woff" href="/fonts/Ninna-Regular.woff" crossorigin>
-<link rel="stylesheet" href="/capodannocarditese/spesa.css?v=3">
+<link rel="stylesheet" href="/capodannocarditese/spesa.css?v=4">
 <title>Spesa · Capodanno Carditese</title>
 </head>
 <body>
@@ -18,17 +18,9 @@
   <p class="lead">La lista della spesa</p>
 
   <section class="sum" aria-live="polite">
-    <div><span>Stima</span><b id="tEst">–</b></div>
-    <div><span>Speso</span><b id="tReal">–</b></div>
-    <div><span>A testa</span><b id="tHead">–</b></div>
-    <div><span>Drink alcolici</span><b id="tDrinks">–</b></div>
+    <div><span>Pagato</span><b id="tReal">–</b></div>
+    <div><span>Oggetti</span><b id="tPieces">–</b></div>
   </section>
-  <p class="people"><label for="people">Persone</label>
-    <button type="button" class="step" data-p="-1" aria-label="Una persona in meno">−</button>
-    <input id="people" type="number" inputmode="numeric" min="1" value="40">
-    <button type="button" class="step" data-p="1" aria-label="Una persona in più">+</button></p>
-  <p class="hint" id="perDrink"></p>
-  <p class="hint" id="diff"></p>
 
   <ul class="items" id="items"></ul>
 
@@ -44,12 +36,11 @@
     <p class="hint">Per salvare le modifiche accedi con la password del pannello. Senza accesso le modifiche restano solo su questo telefono.</p>
     <div class="row"><input type="password" id="pw" autocomplete="current-password" aria-label="Password"><button type="submit">Accedi</button></div>
   </form>
-  <p class="hint small">"Stima" = quantità × prezzo stimato. "Speso" = quello che hai pagato davvero: dove non lo scrivi, conta la stima. Prezzi indicativi da supermercato.</p>
 </main>
 <div class="receipt-wrap" id="receiptWrap" hidden>
   <div class="receipt" id="receipt" role="document" aria-label="Scontrino della spesa"></div>
   <div class="receipt-tools"><button type="button" id="doPrint">Stampa</button><button type="button" id="closeR">Chiudi</button></div>
 </div>
-<script src="/capodannocarditese/spesa.js?v=3"></script>
+<script src="/capodannocarditese/spesa.js?v=4"></script>
 </body>
 </html>
