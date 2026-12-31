@@ -12,9 +12,10 @@ const BODY = [
   ".assssssssssa.", ".assssssssssa.", ".assssssssssa.", "..ssssssssss.."];
 const LEGS = [["...pppppppp...", "...pppppppp..."], ["...ppp..ppp...", "..ppp....ppp.."], ["....pppppp....", "....pp..pp...."]];
 const COL = { h: "#E3A93C", f: "#F0C49A", e: "#2B2118", m: "#C9775F", s: "#F2F3F7", a: "#F0C49A", p: "#1B2A4A" };
+const FINE = ["Se sei arrivato fino alla fine e non hai mandato foto.", "Mettiti scuorno.", "LOTA."];
 const LEVELS = [10, 14, 20, 28, 40, 56, 80, 120, 180, 0]; /* larghezza in pixel della foto; 0 = nitida */
 
-let W = 0, H = 0, D = 1, photos = [], px = 0, dir = 0, face = 1, step = 0, last = 0, SP = 0, start = 0, moved = false, idle = 0;
+let END = 0, W = 0, H = 0, D = 1, photos = [], px = 0, dir = 0, face = 1, step = 0, last = 0, SP = 0, start = 0, moved = false, idle = 0;
 
 function size() {
   D = Math.min(window.devicePixelRatio || 1, 2);
@@ -37,7 +38,8 @@ function layout() {
     p.w = w; p.h = hh; p.x = x + w / 2;
     x += w + Math.max(110, W * 0.22);
   }
-  SP = x - Math.max(110, W * 0.22) + Math.max(W * 0.5, 160);
+  END = x + W * 0.15;
+  SP = END + W / 2;
   if (!px) px = start;
 }
 
@@ -56,7 +58,7 @@ function draw(t) {
   const dt = Math.min(50, t - last || 16); last = t;
   const unit = Math.max(3, Math.round(H * 0.0085));
   const speed = W * 0.00042 + 0.18;
-  if (dir) { px = Math.min(SP - W * 0.2, Math.max(start, px + dir * speed * dt)); face = dir; step += dt; idle = 0; } else { step = 0; idle += dt; }
+  if (dir) { px = Math.min(END, Math.max(start, px + dir * speed * dt)); face = dir; step += dt; idle = 0; } else { step = 0; idle += dt; }
 
   const floor = Math.round(H * 0.8);
   const camX = Math.max(0, Math.min(SP - W, px - W / 2));
@@ -82,6 +84,24 @@ function draw(t) {
     g.fillStyle = "#1d1d1f"; g.fillRect(sx - 3 * unit, y0 - b - 3 * unit, 6 * unit, unit);
     g.fillStyle = "#c9c9cd"; g.fillRect(sx - 2 * unit, y0 + p.h + b + 3 * unit, 4 * unit, 2 * unit);
     p.box = [x0, y0, p.w, p.h];
+  }
+
+  /* il cartello finale */
+  const ex = END - camX;
+  if (ex > -W && ex < 2 * W) {
+    const maxW = Math.min(W * 0.84, 520);
+    let fs = Math.min(40, Math.max(22, W * 0.065));
+    const lines = [];
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#1d1d1f";
+    g.font = `${fs}px Ninna, system-ui, sans-serif`;
+    for (const para of FINE) {
+      let cur = "";
+      for (const w of para.split(" ")) { const t = cur ? cur + " " + w : w; if (g.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+      lines.push(cur, "");
+    }
+    lines.pop();
+    const lh = fs * 1.25, top = cy - ((lines.length - 1) * lh) / 2;
+    lines.forEach((l, i) => { g.font = `${l === "LOTA." ? fs * 1.8 : fs}px Ninna, system-ui, sans-serif`; g.fillText(l, ex, top + i * lh + (l === "LOTA." ? fs * 0.35 : 0)); });
   }
 
   /* l'omino */
@@ -156,6 +176,7 @@ const say = (t) => { $("#msg").hidden = false; $("#msg").textContent = t; };
     }));
     photos = photos.filter((p) => p.img);
     layout();
+    try { await document.fonts.load("30px Ninna"); } catch (e) {}
     requestAnimationFrame(draw);
   } catch (e) { say("Non c'è connessione. Riprova."); }
 })();
