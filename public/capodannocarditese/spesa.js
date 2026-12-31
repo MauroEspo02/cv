@@ -24,30 +24,16 @@ const START = { people: 40, items: [
 let D = null, admin = false, timer = 0;
 
 function totals() {
-  let est = 0, real = 0, drinks = 0, paid = 0;
-  for (const i of D.items) {
-    const e = i.qty * i.price;
-    est += e; drinks += i.qty * i.drinks;
-    real += i.real == null ? e : i.real;
-    if (i.real != null) paid += i.real;
-  }
-  $("#tEst").textContent = eur(est);
+  let paid = 0, pieces = 0;
+  for (const i of D.items) { pieces += i.qty; if (i.real != null) paid += i.real; }
   $("#tReal").textContent = eur(paid);
-  $("#tHead").textContent = eur(real / Math.max(1, D.people));
-  $("#tDrinks").textContent = Math.round(drinks);
-  $("#perDrink").textContent = `Circa ${(drinks / Math.max(1, D.people)).toFixed(1).replace(".", ",")} drink alcolici a testa. Spesa prevista: ${eur(real)}.`;
-  const filled = D.items.filter((i) => i.real != null);
-  const d = filled.reduce((s, i) => s + i.real - i.qty * i.price, 0);
-  $("#diff").textContent = filled.length ? `Su ${filled.length} prodotti già pagati hai speso ${eur(Math.abs(d))} ${d > 0 ? "più" : "meno"} della stima.` : "";
-  $("#diff").className = "hint" + (d > 0 ? " over" : "");
+  $("#tPieces").textContent = String(Math.round(pieces * 100) / 100).replace(".", ",");
 }
 
 function row(i) {
-  const est = el("span", { className: "est" });
   const meta = el("span", { className: "meta" });
   const paint = () => {
-    est.textContent = eur(i.qty * i.price);
-    meta.textContent = `${i.qty} ${i.unit}` + (i.drinks ? ` · ${Math.round(i.qty * i.drinks)} drink` : "");
+    meta.textContent = `${String(i.qty).replace(".", ",")} ${i.unit}`;
     li.classList.toggle("done", i.done);
   };
   const num = (v) => { const n = parseFloat(String(v).replace(",", ".")); return Number.isFinite(n) && n >= 0 ? n : 0; };
@@ -55,18 +41,14 @@ function row(i) {
   qty.oninput = () => { i.qty = num(qty.value); paint(); changed(); };
   const step = (d) => el("button", { type: "button", className: "step", textContent: d > 0 ? "+" : "−", ariaLabel: (d > 0 ? "Aumenta " : "Diminuisci ") + i.name,
     onclick: () => { i.qty = Math.max(0, Math.round((i.qty + d) * 100) / 100); qty.value = i.qty; paint(); changed(); } });
-  const price = el("input", { type: "text", inputMode: "decimal", value: String(i.price).replace(".", ","), ariaLabel: "Prezzo stimato per unità di " + i.name });
-  price.oninput = () => { i.price = num(price.value); paint(); changed(); };
   const real = el("input", { type: "text", inputMode: "decimal", placeholder: "€ pagati", value: i.real == null ? "" : String(i.real).replace(".", ","), ariaLabel: "Prezzo reale pagato per " + i.name });
   real.oninput = () => { i.real = real.value.trim() === "" ? null : num(real.value); changed(); };
   const box = el("input", { type: "checkbox", checked: i.done, ariaLabel: "Comprato: " + i.name });
   box.onchange = () => { i.done = box.checked; paint(); changed(); };
   const li = el("li", {},
     el("div", { className: "top" }, box, el("span", { className: "name", textContent: i.name }, meta)),
-    est,
     el("div", { className: "fields" },
       el("div", {}, el("label", { textContent: "Quantità" }), el("div", { className: "qty" }, step(-1), qty, step(1))),
-      el("div", {}, el("label", { textContent: "€ a unità" }), price),
       el("div", {}, el("label", { textContent: "Pagato (€)" }), real)),
     el("button", { type: "button", className: "del", textContent: "Togli dalla lista", onclick: () => { D.items = D.items.filter((x) => x !== i); draw(); changed(); } }));
   paint();
@@ -74,7 +56,6 @@ function row(i) {
 }
 
 function draw() {
-  $("#people").value = D.people;
   $("#items").replaceChildren(...D.items.map(row));
   totals();
 }
@@ -105,13 +86,13 @@ function receipt() {
   const pad = (s, n) => String(s).padEnd(n).slice(0, n);
   const money = (n) => n.toFixed(2).replace(".", ",");
   const line = (l, r) => el("div", { className: "rl" }, el("span", { textContent: l }), el("span", { textContent: r }));
-  let tot = 0, est = 0, drinks = 0, pieces = 0;
+  let tot = 0, pieces = 0;
   const rows = D.items.filter((i) => i.qty > 0).map((i) => {
-    const e = i.qty * i.price, v = i.real == null ? e : i.real;
-    tot += v; est += e; drinks += i.qty * i.drinks; pieces += i.qty;
+    const v = i.real || 0;
+    tot += v; pieces += i.qty;
     return el("div", { className: "ri" },
-      line(i.name.toUpperCase(), money(v)),
-      el("div", { className: "rq", textContent: `  ${String(i.qty).replace(".", ",")} ${i.unit} x ${money(i.qty ? v / i.qty : 0)}${i.real == null ? "  (stima)" : ""}` }));
+      line(i.name.toUpperCase(), i.real == null ? "–" : money(v)),
+      el("div", { className: "rq", textContent: `  ${String(i.qty).replace(".", ",")} ${i.unit}` + (i.real ? ` x ${money(v / i.qty)}` : "") }));
   });
   const code = Array.from({ length: 13 }, () => Math.floor(Math.random() * 10)).join("");
   const bars = el("div", { className: "bars", ariaHidden: "true" }, ...code.repeat(3).split("").map((d) => el("i", { style: `width:${1 + (d % 3)}px;margin-right:${1 + ((d * 7) % 3)}px` })));
@@ -124,14 +105,6 @@ function receipt() {
     el("hr"),
     line(`ARTICOLI ${String(Math.round(pieces))}`, ""),
     el("div", { className: "rt" }, el("span", { textContent: "TOTALE EURO" }), el("span", { textContent: money(tot) })),
-    line("di cui stimati", money(D.items.filter((i) => i.qty > 0 && i.real == null).reduce((s, i) => s + i.qty * i.price, 0))),
-    line("stima iniziale", money(est)),
-    line(tot > est ? "sforamento" : "risparmio", money(Math.abs(tot - est))),
-    el("hr"),
-    line(`PERSONE ${D.people}`, ""),
-    line("QUOTA A TESTA", money(tot / Math.max(1, D.people))),
-    line("DRINK ALCOLICI", String(Math.round(drinks))),
-    line("DRINK A TESTA", (drinks / Math.max(1, D.people)).toFixed(1).replace(".", ",")),
     el("hr"),
     line(now.toLocaleDateString("it-IT"), now.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })),
     line("CASSA 1  OPERATORE MAURO", ""),
@@ -147,8 +120,7 @@ $("#doPrint").onclick = () => print();
 $("#closeR").onclick = () => { $("#receiptWrap").hidden = true; document.body.classList.remove("show-receipt"); };
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#receiptWrap").hidden) $("#closeR").click(); });
 
-$("#people").oninput = () => { D.people = Math.max(1, parseInt($("#people").value, 10) || 1); changed(); };
-document.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { D.people = Math.max(1, D.people + +b.dataset.p); $("#people").value = D.people; changed(); }));
+if ($("#people")) $("#people").oninput = () => { D.people = Math.max(1, parseInt($("#people").value, 10) || 1); changed(); };
 $("#add").onsubmit = (e) => {
   e.preventDefault();
   const name = $("#newName").value.trim();
