@@ -17,6 +17,10 @@ h1{position:fixed;top:max(14px,env(safe-area-inset-top));left:0;right:0;margin:0
 .msg{position:fixed;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;font:400 1.4rem "Ninna",system-ui,sans-serif;color:#6b6b70}
 .big{position:fixed;inset:0;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:20px;touch-action:auto}
 .big img{max-width:100%;max-height:calc(100dvh - 40px);box-shadow:0 0 0 10px #fff,0 0 0 11px #ddd}
+.pop{position:fixed;inset:0;background:rgba(255,255,255,.9);display:grid;place-items:center;padding:24px;touch-action:auto}
+.pop div{max-width:360px;background:#fff;border:3px solid #1d1d1f;box-shadow:6px 6px 0 #1d1d1f;padding:22px 22px 18px;text-align:center;font:400 1.35rem/1.35 "Ninna",system-ui,sans-serif}
+.pop p{margin:0 0 16px}
+.pop button{font:inherit;background:#1d1d1f;color:#fff;border:0;padding:8px 26px;cursor:pointer}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -26,6 +30,10 @@ h1{position:fixed;top:max(14px,env(safe-area-inset-top));left:0;right:0;margin:0
 <p class="hint" id="hint">Tieni premuto a destra o a sinistra per camminare · tocca una foto</p>
 <p class="msg" id="msg" hidden></p>
 <div class="big" id="big" hidden><img id="bigImg" alt=""></div>
-<script src="/mostra/mostra.js?v=3"></script>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popText"><div>
+  <p id="popText">Per rispetto delle vostre foto e dei vostri dati, il sito e tutte le immagini saranno cancellati il 2 gennaio mattina!<br><br>Tranquilli, ho pieno rispetto di voi e del copyright.</p>
+  <button type="button" id="popOk">Ok</button>
+</div></div>
+<script src="/mostra/mostra.js?v=4"></script>
 </body>
 </html>

@@ -146,6 +146,7 @@ addEventListener("keyup", (e) => { if (keys[e.key] === dir) dir = 0; });
 addEventListener("resize", size);
 addEventListener("contextmenu", (e) => e.preventDefault());
 
+$("#popOk").onclick = () => { $("#pop").hidden = true; };
 const say = (t) => { $("#msg").hidden = false; $("#msg").textContent = t; };
 
 (async () => {
